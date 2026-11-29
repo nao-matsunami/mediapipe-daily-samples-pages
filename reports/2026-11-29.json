@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-29",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "遅れて届く推論と、表示中のマスクを分離する",
+  "headlineEn": "Separate late inference from the mask currently on display",
+  "summary": "公式のMediaPipe更新とWebサンプルを参照し、Task切替後の遅延結果を捨てる本命と、完成したマスクだけを表示へswapする派生の自作ミニ試作2本を制作しました。",
+  "summaryEn": "Two original prototypes make stale task results and front/back mask presentation visible for MediaPipe Web experiences.",
+  "keyTopics": [
+    "MediaPipe v0.10.35はVite WorkerでのMP Taskファイル利用を可能にし、Web実装のasset境界を扱いやすくした。",
+    "同リリースはGPUカテゴリマスク出力を追加し、推論結果の表示・コピー・寿命設計をより重要にした。",
+    "v1.2.3はWebを含むTasks API名の整合とWebAssembly資産の継続更新を進めている。",
+    "非同期推論では、正しい結果でも古いTask世代や古いframeなら画面に採用しない契約が必要になる。"
+  ],
+  "keyTopicsEn": [
+    "v0.10.35 enables MP Task files in Vite workers.",
+    "The release adds GPU category-mask output.",
+    "v1.2.3 continues cross-platform Task API alignment and WebAssembly updates.",
+    "Async inference needs an epoch and frame freshness contract."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Result Epoch Switchyard",
+      "url": "../outputs/2026-11-29_result_epoch_switchyard.html"
+    },
+    {
+      "label": "Today's derivative: Mask Swap Stage",
+      "url": "../outputs/2026-11-29_mask_swap_stage.html"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe repository",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "v0.10.35のVite Worker対応とGPUカテゴリマスク出力は、推論器を画面と別の実行単位へ置き、結果をGPUから表示へ渡す現実的な構成に近づけます。そこで問題になるのは推論精度だけではなく、切替前の結果をいつ捨てるか、途中のマスクをいつ見せるかです。",
+      "bodyEn": "Vite Worker support and GPU category masks make result ordering and presentation lifetimes first-class Web ML concerns.",
+      "links": [
+        {
+          "label": "Official MediaPipe v0.10.35 release",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v0.10.35"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命はepochとframe IDを信号機の分岐として描き、遅れた結果を『失敗』ではなく安全にDROPしたイベントとして示します。派生はfront/backの二重舞台にして、紫の次候補が完成するまで緑の前景を保つことで、更新と安定表示を分離します。",
+      "bodyEn": "One prototype turns stale-result drops into visible routing; the other makes front/back mask swaps tangible."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "frame ID、capture/render timestamp、Task epoch、推論時間、discard理由、mask swap時刻、しきい値、推定メモリ量を時系列で残せます。Hand/Pose/Face LandmarkerやImage Segmenter、Web Worker、Performance API、IndexedDB、Web Audio、XR注釈と結べば、体験の遅延とちらつきを同じログで比較できます。",
+      "bodyEn": "Frame IDs, epochs, timing, discard reasons, mask swaps, thresholds, and memory estimates can join Tasks, Workers, performance traces, storage, audio, and XR."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "TaskまたはWorkerを作り直すたびにepochを増やし、発行時のepochとframe/timestampを結果に添えます。受信側はactive epoch不一致、既採用frameより古い、最大年齢超過を描画前に捨てます。マスクは描画済みfrontを保持し、backをコピー/変換して完成した時だけswapします。Task.close、Worker terminate、結果ハンドルの所有境界も明示します。",
+      "bodyEn": "Increment epochs on task recreation; reject mismatched, old, or stale results before rendering; swap a completed back mask into front and close owned resources."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのWorker利用例、Viteの.task asset処理、Image SegmenterのGPU/category mask API、WebGPU描画、結果リスナーのzero-copy境界、Task.closeとAbortControllerの実装例を追います。",
+      "bodyEn": "Watch Worker patterns, Vite task assets, Image Segmenter GPU masks, WebGPU, zero-copy boundaries, and cleanup APIs."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命でストリームを開始し、結果が戻る前にTask/Workerを切り替えます。旧epochの紫DROPが表示され、新epoch以外が採用されないことを見ます。派生では更新間隔を長く、フェードを短くして、frontの安定と結果年齢の交換を観察します。",
+      "bodyEn": "Switch the task mid-stream, then trade mask update interval against fade duration."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式リリース、公式リポジトリ、公式Webサンプル。設計: 非同期結果の世代/順序と、maskのfront/backを分離。実装: 自作の分岐台帳とswap舞台をHTMLだけで制作。公開: 日付ページとindexを再生成しPagesへpushして確認します。",
+      "bodyEn": "Research primary sources, separate result admission from presentation, build two originals, publish, and verify."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの表示は最新の推論を急いで描くことより、いまの画面と同じ世界から来た結果だけを採用することが大切です。epochは切替の境界、front/backは表示の境界であり、小さな二つの境界がWorker・GPU・複数Taskへ拡張したときの安定性を守ります。",
+      "bodyEn": "Epochs protect execution boundaries; front/back buffers protect presentation boundaries as Web ML scales."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Result Epoch Switchyard（outputs/2026-11-29_result_epoch_switchyard.html）は、疑似非同期結果をepochとframe IDで採用/破棄します。次に足すなら実Task、Worker、timestamp、Task.closeです。派生 Mask Swap Stage（outputs/2026-11-29_mask_swap_stage.html）は、完成したbackだけをfrontへswapして疑似マスクを安定表示します。次に足すならImage Segmenterの実mask、GPU描画、ImageBitmap、メモリ計測です。",
+      "bodyEn": "Result Epoch Switchyard gates asynchronous results; Mask Swap Stage swaps only completed synthetic masks.",
+      "links": [
+        {
+          "label": "Open Result Epoch Switchyard",
+          "url": "../outputs/2026-11-29_result_epoch_switchyard.html"
+        },
+        {
+          "label": "Open Mask Swap Stage",
+          "url": "../outputs/2026-11-29_mask_swap_stage.html"
+        }
+      ]
+    }
+  ]
+}
