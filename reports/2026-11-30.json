@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-30",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "空ランドマークを、体験の途切れではなく遷移として扱う",
+  "headlineEn": "Treat empty landmarks as an interaction transition, not a broken experience",
+  "summary": "MediaPipeの公式リリースと公式Webサンプルを参照し、検出欠落時の表示ポリシーを比べる本命と、再取得候補へ安全に橋を架ける派生の自作ミニ試作2本を制作しました。",
+  "summaryEn": "Two original prototypes compare empty-landmark display policies and safe reacquisition transitions for Web ML interactions.",
+  "keyTopics": [
+    "MediaPipe v0.10.35は空ランドマークの扱いを平滑化計算器で構成可能にし、欠落時のUI方針を設計対象にした。",
+    "v1.2.3はWebを含むMediaPipe Tasks API名の整合とWebAssembly資産の更新を進めている。",
+    "公式Webサンプルはブラウザ内でVision・Audio・Text・Decision・RetrievalのTaskを実行する実装の出発点になる。",
+    "検出の欠落と再取得は失敗処理ではなく、表示・信頼度・入力を一緒に設計するインタラクション状態である。"
+  ],
+  "keyTopicsEn": [
+    "v0.10.35 adds configurable handling for empty landmarks in smoothing calculators.",
+    "v1.2.3 continues API alignment and WebAssembly updates for Tasks Web.",
+    "Official Web samples span Vision, Audio, Text, Decision, and Retrieval tasks.",
+    "Loss and reacquisition are interaction states, not merely errors."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Landmark Gap Choreographer",
+      "url": "../outputs/2026-11-30_landmark_gap_choreographer.html"
+    },
+    {
+      "label": "Today's derivative: Reacquisition Bridge",
+      "url": "../outputs/2026-11-30_reacquisition_bridge.html"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "v0.10.35には空ランドマークを平滑化計算器で扱うための構成可能な方針が含まれます。これは『検出がないなら何も描かない』だけでは足りず、最後の値を保持するか、消すか、短く予測するかを体験ごとに選べるということです。公式Webサンプルが多様なTaskをブラウザで動かす現在、この小さな状態設計がカメラ体験の信頼感を左右します。",
+      "bodyEn": "Configurable empty-landmark smoothing makes the presentation policy an intentional part of a browser ML experience.",
+      "links": [
+        {
+          "label": "Official MediaPipe v0.10.35 release",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v0.10.35"
+        },
+        {
+          "label": "Official MediaPipe Web Tasks demos",
+          "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は黄色の最終確定、桃色の空入力中、緑の観測を重ね、HOLD/FADE/PREDICTの差を身体的な軌跡として見せます。派生は再取得候補と表示中の点の間に距離の橋を描き、候補が遠すぎる・信頼が低いときは移動させないことで、突然の人物/手の入替を可視化します。",
+      "bodyEn": "The main prototype makes hold, fade, and prediction legible; the derivative turns reacquisition into a distance-and-confidence bridge."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "各フレームのlandmark、presence、空入力回数、最後の有効timestamp、速度、再取得距離、採否理由、表示alphaを時系列として蓄積できます。Hand/Pose/Face Landmarker、Gesture Recognizer、Performance API、Web Audio、WebHID、XRのアンカー、IndexedDBと結べば、どの入力条件で誤操作や違和感が増えるかを体験ログとして検証できます。",
+      "bodyEn": "Landmarks, presence, gap counts, age, velocity, admission reasons, and alpha can join Tasks, performance traces, audio, XR, and local persistence."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "結果ごとにtimestampとpresenceを保持し、空入力を受けたら『保持開始時刻』『許容予測時間』『表示alpha』を明示します。再取得は前回の重心との距離、速度、handedness/track ID、連続成功数で判定し、許容内なら短いeaseで表示を接続します。切替や終了時はTask.close、MediaStream track停止、Worker terminate、AbortControllerを所有境界ごとに実行します。",
+      "bodyEn": "Keep timestamps and presence; make hold age and alpha explicit; gate reacquisition by continuity before a short display blend and clean up owned resources."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "空ランドマーク方針を使う上流Task、Webのper-landmark presence、Gesture Recognizerの追跡設定、公式WebサンプルのTask切替、WebAssembly更新、WebGPU/Canvas描画時の結果寿命を追います。",
+      "bodyEn": "Watch empty-landmark APIs, per-landmark presence, tracking options, task switching, WebAssembly updates, and WebGPU/Canvas lifetimes."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命でPREDICTを選び、長い欠落を入れて予測が古くなる様子を見た後、FADEへ切り替えてください。派生では候補を許容円の内外へクリックし、同じ候補でも距離と信頼度で表示が動く/動かない差を確かめます。",
+      "bodyEn": "Compare prediction and fade during a long gap, then click candidates inside and outside the reacquisition radius."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式リリース、公式MediaPipe Samples、公式Webデモ。設計: 欠落と再取得を別の状態として定義。実装: 空入力ポリシー比較と距離ベースの再取得ブリッジをHTMLのみで制作。公開: 日付ページとindexを再生成し、Pagesへpushして公開URLを確認します。",
+      "bodyEn": "Research primary sources, separate loss from reacquisition, build two originals, then publish and verify."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの不安定さはモデルの誤りだけから来ません。観測が途切れた瞬間に画面が何を信じ、いつ次の観測へ移るかが、利用者にとっての一貫性になります。空はゼロではなく時間を持つ状態であり、再取得は単なる復帰ではなく同一性を問い直す境界です。",
+      "bodyEn": "A missing observation has time and semantics; reacquisition is an identity boundary, not merely a return."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Landmark Gap Choreographer（outputs/2026-11-30_landmark_gap_choreographer.html）は、疑似ランドマーク欠落でHOLD/FADE/PREDICTを比較します。次に足すなら実Hand/Pose Landmarker、presence、timestamp、連続欠落ログです。派生 Reacquisition Bridge（outputs/2026-11-30_reacquisition_bridge.html）は、距離と信頼度で再取得候補を採否し、許容時だけ表示をブレンドします。次に足すなら実landmark centroid、handedness、track ID、保存された採否理由です。",
+      "bodyEn": "Landmark Gap Choreographer compares gap policies; Reacquisition Bridge admits and blends only credible nearby candidates.",
+      "links": [
+        {
+          "label": "Open Landmark Gap Choreographer",
+          "url": "../outputs/2026-11-30_landmark_gap_choreographer.html"
+        },
+        {
+          "label": "Open Reacquisition Bridge",
+          "url": "../outputs/2026-11-30_reacquisition_bridge.html"
+        }
+      ]
+    }
+  ]
+}
