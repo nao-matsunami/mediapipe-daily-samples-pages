@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-01",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "現在の映像と推論結果の合意を、操作の条件として設計する",
+  "headlineEn": "Make agreement between live video and inference an interaction condition",
+  "summary": "公式のWeb連続動画ガイドを参照し、推論結果の年齢と空間的なズレを操作許可へ接続する本命と、ジェスチャーを入る・保つ・離すの句として確定する派生の自作試作2本を制作しました。",
+  "summaryEn": "Two original prototypes turn video-result agreement and gesture phrasing into explicit interaction policies.",
+  "keyTopics": [
+    "Gesture RecognizerのWeb VIDEO例は、動画時刻の変化を確認しながら単調なtimestampで推論を呼ぶ。",
+    "Hand Landmarkerは画像座標・world座標・handednessを出力し、表示と操作の判定に別々の根拠を持たせられる。",
+    "MediaPipe v1.2.3はWebを含むTasks APIの名称整合を進め、実装境界を追いやすくしている。",
+    "操作の安全性はカテゴリ確率だけでなく、結果年齢・画面上の連続性・保持と解放の文脈で決まる。"
+  ],
+  "keyTopicsEn": [
+    "The Web VIDEO example gates inference on changing video time and monotonic timestamps.",
+    "Hand Landmarker exposes image/world landmarks and handedness.",
+    "v1.2.3 continues Tasks API alignment across platforms.",
+    "Safe interaction needs freshness, continuity, and phrase context beyond a category score."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Frame Agreement Dial",
+      "url": "../outputs/2026-12-01_frame_agreement_dial.html"
+    },
+    {
+      "label": "Today's derivative: Gesture Phrase Sequencer",
+      "url": "../outputs/2026-12-01_gesture_phrase_sequencer.html"
+    },
+    {
+      "label": "Official Gesture Recognizer Web guide",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer?tab=Web"
+    },
+    {
+      "label": "Official Hand Landmarker Web guide",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Gesture RecognizerのWeb動画例は、video.currentTimeが変化したときだけrecognizeForVideoを呼び、performance.now()をtimestampとして渡します。これは単なるループ最適化ではなく、画面の現在と結果が表す過去を分けて扱う基礎です。本日の本命はこの差を年齢と空間的ズレとして見せ、操作を許す条件にします。",
+      "bodyEn": "The official VIDEO loop makes the distinction between the current frame and an inference result explicit.",
+      "links": [
+        {
+          "label": "Official Gesture Recognizer Web guide",
+          "url": "https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer?tab=Web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は緑の現在位置と黄の推論位置の間に赤い不一致線を引き、遅延・鮮度・しきい値を動かしてADMIT/HOLDの切替を観察します。派生は、リングへ入る、静止して保つ、外へ出るという短い身体的な句を、一回だけのコミットに編集します。",
+      "bodyEn": "One prototype exposes agreement; the other turns enter-hold-release into a single commit."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "frame timestamp、result timestamp、result age、landmarkの重心差、presence、カテゴリ確率、速度、保持時間、採否理由を時系列にできます。Hand/Gesture Recognizer、Performance API、Web Audio、WebHID、WebXR、IndexedDBを結べば、どの遅延や動きで誤操作が増えるかをローカルな体験ログとして比較できます。",
+      "bodyEn": "Timing, drift, presence, confidence, velocity, dwell, and decisions can join Tasks, performance traces, audio, XR, and local storage."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "VIDEOモードでは前回のvideo.currentTimeを保持し、変化したフレームだけを推論します。各結果にはTask/Worker epochとtimestampを添え、古い結果は描画や操作に渡しません。ジェスチャーはカテゴリの単発判定で確定せず、presence、速度、連続成功数、release、cooldownを状態機械として記録します。終了時はTask.close、MediaStream track停止、Worker terminateを所有単位で実行します。",
+      "bodyEn": "Gate video frames, attach epoch and timestamps, reject stale results, and model a gesture phrase as an explicit state machine."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのAPI・WASM更新、Gesture Recognizerの結果形式と追跡設定、Hand Landmarkerのworld landmark/handedness、公式Webサンプルのカメラ切替とcleanup、WebGPU/Canvasでの結果寿命を追います。",
+      "bodyEn": "Watch Tasks Web updates, gesture tracking, hand outputs, camera cleanup, and WebGPU/Canvas result lifetimes."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で遅延を大きくしてから許容年齢を短くし、同じ推論位置でもHOLDへ切り替わる境界を観察してください。派生ではリングへゆっくり入り、保持後に出て1回だけCOMMITされることを試します。",
+      "bodyEn": "Raise delay and tighten freshness, then perform a slow enter-hold-release phrase."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式Webガイド、公式リリース、公式サンプル。設計: 結果鮮度とジェスチャー句を別の状態として定義。実装: 合意ダイヤルと句シーケンサーをHTMLだけで制作。公開: 日付ページとindexを再生成し、Pagesへpushして公開URLを確認します。",
+      "bodyEn": "Research primary sources, define two interaction states, build two originals, publish, and verify."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの操作感は『何を検出したか』だけで決まりません。いつの観測を、いまの画面と同一視するか、いつ一連の動きを意図とみなすかが、人とモデルの間にある時間のデザインになります。",
+      "bodyEn": "Interaction quality depends on when an observation is treated as present and when motion becomes intent."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Frame Agreement Dial（outputs/2026-12-01_frame_agreement_dial.html）は、疑似推論の年齢と位置ズレからADMIT/HOLDを切り替えます。次に足すなら実Hand/Gesture結果、video timestamp、presence、採否ログです。派生 Gesture Phrase Sequencer（outputs/2026-12-01_gesture_phrase_sequencer.html）は、入る・保つ・離すを一度だけの確定へ編集します。次に足すなら実カテゴリ確率、handedness、確認音、cooldownです。",
+      "bodyEn": "Frame Agreement Dial gates interaction by result agreement; Gesture Phrase Sequencer commits a deliberate phrase once.",
+      "links": [
+        {
+          "label": "Open Frame Agreement Dial",
+          "url": "../outputs/2026-12-01_frame_agreement_dial.html"
+        },
+        {
+          "label": "Open Gesture Phrase Sequencer",
+          "url": "../outputs/2026-12-01_gesture_phrase_sequencer.html"
+        }
+      ]
+    }
+  ]
+}
