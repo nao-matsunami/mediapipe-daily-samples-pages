@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-02",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "左右としきい値を、推論結果ではなく操作契約として設計する",
+  "headlineEn": "Design handedness and thresholds as interaction contracts",
+  "summary": "公式MediaPipeのWeb・リリース情報を参照し、handednessの座標契約を分解する本命と、検出・presence・追跡のしきい値を別々に調律する派生の自作試作2本を制作しました。",
+  "summaryEn": "Two original prototypes make handedness contracts and tracking thresholds explicit interaction policies.",
+  "keyTopics": [
+    "MediaPipeのhandednessは被写体の左右を指し、水平反転した入力では結果も反転する。",
+    "Web Tasks SDKはnon-SIMD WebAssemblyビルドを廃止しており、配布資産・対応環境を確認する必要がある。",
+    "Gesture/Handの操作設計では検出、presence、追跡を一つのスコアにせず、失敗コストに合わせて扱う。",
+    "公式Webサンプル群はブラウザ内でVision、Audio、TextなどのTaskを動かす一次参照になる。"
+  ],
+  "keyTopicsEn": [
+    "Handedness is subject-relative and flips with horizontally mirrored input.",
+    "The Web SDK removed non-SIMD WASM builds.",
+    "Detection, presence, and tracking deserve distinct policies.",
+    "Official Web samples remain a primary browser-task reference."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Handedness Contract Console",
+      "url": "../outputs/2026-12-02_handedness_contract_console.html"
+    },
+    {
+      "label": "Today's derivative: Tracking Threshold Tuner",
+      "url": "../outputs/2026-12-02_tracking_threshold_tuner.html"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe repository",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式リリースはHandLandmarkerResultとGestureRecognizerResultのLeft/Rightを被写体基準と明記し、水平反転した画像を渡せば出力が反転すると説明します。カメラを鏡像表示するUIでは、モデル入力、表示、アクションが指す左右は同じではありません。本命はこの契約を三段階に分け、どこで反転が起きるかを触って確認できるようにしました。",
+      "bodyEn": "The release clarifies subject-relative handedness and mirrored-input inversion; the prototype separates input, view, and action contracts.",
+      "links": [
+        {
+          "label": "Official MediaPipe releases",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命では緑の手を三列に描き、モデル値、被写体、画面の左右を比較します。派生では各フレームのdetect、presence、trackを縦棒にして、三条件を通ったフレームだけを帯で残します。『左右の意味』と『いつ結果を使うか』を、数値ではなく操作の言葉へ翻訳します。",
+      "bodyEn": "The main visualizes three handedness frames; the derivative shows three independent frame gates."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "画像/世界landmark、handedness、ミラー設定、CSS変換、detect/presence/trackスコア、採否理由、照明や距離をローカルログに残せます。Hand/Gesture Recognizer、Performance API、IndexedDB、WebHID、Web Audio、WebXRを結べば、利用者ごと・環境ごとに誤操作が起きる条件を比較し、代替入力や確認音も設計できます。",
+      "bodyEn": "Landmarks, orientation contracts, scores, decisions, and environment can join Tasks, local storage, performance, HID, audio, and XR."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "カメラの表示をCSSで反転しても、モデルへ渡す映像を反転するかは別に決めます。結果には入力変換とTask epochを添え、アクション層で被写体基準か画面基準かを明示します。閾値は検出、presence、追跡を別々に記録し、照明・距離・移動量別の評価セットで採否を比較します。Web SDKのWASM資産はSIMD対応を前提に配布・フォールバック方針を確認します。",
+      "bodyEn": "Keep view and model transforms separate, persist the contract, evaluate independent gates, and plan for SIMD WASM."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのWASM/API更新、Hand/Gestureの出力名とmirroringの記述、公式samples-webの実カメラ切替とcleanup、WorkerでのTask資産読込、WebGPU結果の寿命を追います。",
+      "bodyEn": "Watch Web API/WASM changes, handedness documentation, camera cleanup, worker assets, and WebGPU lifetimes."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で『モデル入力を水平反転』と『鏡像表示』を一つずつ切り替え、被写体基準と画面基準のアクションが異なる瞬間を見てください。派生はpresenceを高くして、検出だけ良いフレームが採用されなくなる理由を観察します。",
+      "bodyEn": "Toggle input and view mirroring separately, then raise presence to see why detection alone is insufficient."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式リリース、一次リポジトリ、公式Web samples。設計: 左右と三種のしきい値を契約へ分解。実装: 座標コンソールとチューナーをHTMLだけで制作。次: 実Task結果、カメラ、評価ログ、代替入力を接続。",
+      "bodyEn": "Research primary sources, separate contracts, build two originals, then connect live Tasks and evaluation logs."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLで『Left』や『0.7』は、そのまま利用者の意図ではありません。どの視点で左右を読むか、どの失敗を避けたいかをアプリ側が決め、見える形で説明できて初めて操作の部品になります。",
+      "bodyEn": "A label or score becomes interaction only after the app specifies viewpoint and failure cost."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Handedness Contract Console（outputs/2026-12-02_handedness_contract_console.html）は、モデル入力・鏡像表示・アクション基準の左右を可視化します。鏡像の練習や非接触UIで、表示と指示を安全に揃えるのに役立ちます。次に足すなら実Hand Landmarker、両手ID、設定保存、誤作動ログです。派生 Tracking Threshold Tuner（outputs/2026-12-02_tracking_threshold_tuner.html）は、detect/presence/trackの採否を分けて調整します。現場UIの誤発火を説明・調整するのに役立ちます。次に足すなら実スコア、環境別評価、校正、代替操作です。",
+      "bodyEn": "Handedness Contract Console aligns mirrored UI instructions; Tracking Threshold Tuner explains separate acceptance gates.",
+      "links": [
+        {
+          "label": "Open Handedness Contract Console",
+          "url": "../outputs/2026-12-02_handedness_contract_console.html"
+        },
+        {
+          "label": "Open Tracking Threshold Tuner",
+          "url": "../outputs/2026-12-02_tracking_threshold_tuner.html"
+        }
+      ]
+    }
+  ]
+}
