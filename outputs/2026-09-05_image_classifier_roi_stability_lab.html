@@ -41,7 +41,7 @@
     .value { color: #ecba4e; font-variant-numeric: tabular-nums; }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; margin-top: 14px; }
     .panel { padding: 14px; min-width: 0; }
-    canvas { width: 100%; aspect-ratio: 16 / 10; display: block; background: #10171c; border: 1px solid rgba(247, 243, 232, .12); cursor: crosshair; }
+    canvas { width: 100%; aspect-ratio: 16 / 10; display: block; background: #10171c; border: 1px solid rgba(247, 243, 232, .12); cursor: crosshair; touch-action: none; }
     .meters { display: grid; gap: 10px; }
     .meter { padding: 12px; }
     .meter h2 { margin: 0 0 8px; font-size: 1rem; letter-spacing: 0; }
@@ -260,6 +260,7 @@
       canvas.onpointermove = updateRoi;
     });
     canvas.addEventListener("pointerup", () => { canvas.onpointermove = null; });
+    canvas.addEventListener("pointercancel", () => { canvas.onpointermove = null; });
 
     let timer = 0;
     function loop() {
