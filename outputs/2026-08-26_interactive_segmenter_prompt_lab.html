@@ -473,6 +473,6 @@
     });
 
     seedCanvas();
-  </script>
-</body>
+  let cameraDraw=false;addEventListener('camera-input',e=>{const d=e.detail.frame;const enabled=d&&(d.mode==='dual'||d.pinch<(cameraDraw?.55:.35));if(enabled){const p={x:d.x*W,y:d.y*H};if(!cameraDraw){activeStroke={mode:els.brushMode.value,points:[p]};cameraDraw=true}else if(activeStroke){const last=activeStroke.points.at(-1);if(Math.hypot(p.x-last.x,p.y-last.y)>8)activeStroke.points.push(p)}draw()}else if(cameraDraw){const commit=!!d||e.detail.reason==='release';cameraDraw=false;if(commit&&activeStroke){prompts.push(activeStroke);activeStroke=null;segmentFromPrompts()}else{activeStroke=null;draw()}}});</script>
+<script type='module'>import {mountHandInput} from './live-hand-input.mjs';mountHandInput(document.querySelector('main'),(frame,meta)=>dispatchEvent(new CustomEvent('camera-input',{detail:{frame,reason:meta?.reason}})));</script></body>
 </html>

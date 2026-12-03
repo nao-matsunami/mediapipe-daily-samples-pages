@@ -302,6 +302,6 @@ $("clear").addEventListener("click", () => { state.strokes = []; state.draft = n
 document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", () => { labels(); render(); }));
 labels();
 addSeed();
-</script>
-</body>
+let cameraDraw=false;addEventListener('camera-input',e=>{const d=e.detail.frame;const enabled=d&&(d.mode==='dual'||d.pinch<(cameraDraw?.55:.35));if(enabled){const p={x:d.x*canvas.width,y:d.y*canvas.height};if(!cameraDraw){cameraDraw=true;state.drawing=true;state.dragStart=p;state.draft={mode:$('mode').value,points:[p],radius:Number($('radius').value)}}else if(state.draft){if(state.draft.mode==='box')state.draft.points=[state.dragStart,p];else if(Math.hypot(p.x-state.draft.points.at(-1).x,p.y-state.draft.points.at(-1).y)>12)state.draft.points.push(p)}render()}else if(cameraDraw){const commit=!!d||e.detail.reason==='release';cameraDraw=false;if(commit&&state.draft)state.strokes.push(state.draft);state.draft=null;state.drawing=false;render()}});</script>
+<script type='module'>import {mountHandInput} from './live-hand-input.mjs';mountHandInput(document.querySelector('main'),(frame,meta)=>dispatchEvent(new CustomEvent('camera-input',{detail:{frame,reason:meta?.reason}})));</script></body>
 </html>

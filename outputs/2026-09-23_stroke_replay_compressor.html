@@ -256,6 +256,6 @@ $("clear").addEventListener("click", () => { clearInterval(state.replayTimer); s
 document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", () => { labels(); render(); }));
 labels();
 loadDemo();
-</script>
-</body>
+let cameraDraw=false;addEventListener('camera-input',e=>{const d=e.detail.frame;const enabled=d&&(d.mode==='dual'||d.pinch<(cameraDraw?.55:.35));if(enabled){const p={x:d.x*raw.width,y:d.y*raw.height};if(!cameraDraw){cameraDraw=true;state.drawing=true;state.draft={mode:$('mode').value,points:[p]}}else if(state.draft)state.draft.points.push(p);render()}else if(cameraDraw){const commit=!!d||e.detail.reason==='release';cameraDraw=false;if(commit&&state.draft)state.strokes.push(state.draft);state.draft=null;state.drawing=false;render()}});</script>
+<script type='module'>import {mountHandInput} from './live-hand-input.mjs';mountHandInput(document.querySelector('main'),(frame,meta)=>dispatchEvent(new CustomEvent('camera-input',{detail:{frame,reason:meta?.reason}})));</script></body>
 </html>

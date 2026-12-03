@@ -222,6 +222,6 @@
       age.textContent = `${Math.round(performance.now() - createdAt)} ms`;
     }, 120);
     generateMask();
-  </script>
-</body>
+  addEventListener('camera-input',e=>{const d=e.detail.frame;if(d&&!frozen){roi.x=d.x*canvas.width;roi.y=d.y*canvas.height;render()}});</script>
+<script type='module'>import {mountHandInput} from './live-hand-input.mjs';mountHandInput(document.querySelector('main'),(frame,meta)=>dispatchEvent(new CustomEvent('camera-input',{detail:{frame,reason:meta?.reason}})));</script></body>
 </html>
