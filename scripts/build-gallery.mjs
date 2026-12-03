@@ -100,6 +100,8 @@ function pageShell(title, body, basePath = "") {
     .badge { border: 1px solid rgba(141, 242, 200, .32); color: #f4fbff; background: rgba(141, 242, 200, .09); padding: 4px 8px; font-size: .72rem; text-transform: uppercase; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .actions a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 11px; text-decoration: none; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
     .sample-list { display: grid; gap: 8px; margin-top: 12px; }
     .sample-list a { border-top: 1px solid rgba(194, 244, 224, .14); padding-top: 8px; text-decoration: none; color: #f4fbff; }
     .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
@@ -118,12 +120,11 @@ function pageShell(title, body, basePath = "") {
 </html>`;
 }
 
-function renderIndex(days, basePath = "") {
+function renderIndex(days, basePath = "", pageNumber = 1, totalPages = 1, totalDays = days.length) {
   const categories = [...new Set(days.flatMap((day) => [categoryOf(day), ...day.samples.map(sampleCategory)]))].sort();
   const categorySummary = categories.map((category) => `<span class="badge">${escapeHtml(category)}</span>`).join("");
   const cards = days.map((day) => {
     const sample = primarySample(day);
-    const extras = secondarySamples(day);
     return `<article class="card">
       <p class="meta"><span class="date">${escapeHtml(day.date)}</span><span class="badge">${escapeHtml(categoryOf(day))}</span></p>
       <h2>${escapeHtml(day.report?.headline || sample.title)}</h2>
@@ -133,10 +134,12 @@ function renderIndex(days, basePath = "") {
         <a href="${basePath}days/${escapeHtml(day.date)}.html">日付ページ</a>
         <a href="${basePath}outputs/${encodeURIComponent(sample.fileName)}">サンプル</a>
       </div>
-      ${extras.length ? renderSampleLinks(extras, basePath) : ""}
+      <p class="en">この日のサンプル ${day.samples.length} 本</p>
     </article>`;
   }).join("");
-  return pageShell("Browser Vision Daily Samples", `<header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。</p><p class="meta">${categorySummary}</p></div><p class="date">${days.length} samples</p></header><div class="grid">${cards}</div>`, basePath);
+  const pageUrl = (number) => number === 1 ? `${basePath}index.html` : `${basePath}pages/${number}.html`;
+  const navigation = `<nav class="pagination" aria-label="一覧ページ">${pageNumber > 1 ? `<a href="${pageUrl(pageNumber - 1)}">← 新しい日付</a>` : ""}<span> ${pageNumber} / ${totalPages} ページ</span>${pageNumber < totalPages ? `<a href="${pageUrl(pageNumber + 1)}">過去の日付 →</a>` : ""}</nav>`;
+  return pageShell("Browser Vision Daily Samples", `<header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta">${categorySummary}</p></div><p class="date">${totalDays} days</p></header><div class="grid">${cards}</div>${navigation}`, basePath);
 }
 
 function renderDay(day) {
@@ -166,11 +169,11 @@ async function main() {
     day.report = await readJson(path.join(reportsDir, `${day.date}.json`));
     await fs.writeFile(path.join(daysDir, `${day.date}.html`), renderDay(day), "utf8");
   }
-  await fs.writeFile(indexPath, renderIndex(days), "utf8");
   const totalPages = Math.ceil(days.length / pageSize);
+  await fs.writeFile(indexPath, renderIndex(days.slice(0, pageSize), "", 1, totalPages, days.length), "utf8");
   for (let i = 2; i <= totalPages; i += 1) {
     const pageDays = days.slice((i - 1) * pageSize, i * pageSize);
-    await fs.writeFile(path.join(pagesDir, `${i}.html`), renderIndex(pageDays, "../"), "utf8");
+    await fs.writeFile(path.join(pagesDir, `${i}.html`), renderIndex(pageDays, "../", i, totalPages, days.length), "utf8");
   }
   console.log(`Built ${days.length} browser vision daily page(s).`);
 }
