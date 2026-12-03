@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-03",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "複数ランドマークを、万能スコアではなく用途別の採用理由へ翻訳する",
+  "headlineEn": "Translate multi-landmark signals into use-case-specific admission reasons",
+  "summary": "公式MediaPipeのリリースとWeb samplesを参照し、顔・手・姿勢と結果鮮度を用途別に混ぜる本命、利用者に一つの改善理由を返す派生の自作試作2本を制作しました。",
+  "summaryEn": "Two original prototypes turn multi-signal landmark results into explicit admission policies and actionable feedback.",
+  "keyTopics": [
+    "公式Web samplesはFace、Hand、Poseを同時追跡するHolistic Landmarkerを含み、ブラウザ内でVision・Audio・Text・Retrievalを動かす一次参照になる。",
+    "MediaPipe v1.1.0はWeb Tasks APIでランドマークごとのpresence scoreを公開し、重複WASM embedding呼び出しの抑制も進めた。",
+    "v0.10.35は空ランドマーク時のsmoothing方針を設定可能にし、観測欠損をUIの採用方針として設計する余地を示す。",
+    "複数モダリティの値は単一の正解スコアではなく、案内・確定操作・安全停止など用途別の失敗コストに合わせる必要がある。"
+  ],
+  "keyTopicsEn": [
+    "Official Web samples include Holistic Landmarker alongside browser-native tasks.",
+    "Web Tasks exposes per-landmark presence and guards against overlapping WASM embedding calls.",
+    "Configurable empty-landmark smoothing makes absence a policy decision.",
+    "Multi-modal scores need policies matched to each action's failure cost."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Holistic Attention Mixer",
+      "url": "../outputs/2026-12-03_holistic_attention_mixer.html"
+    },
+    {
+      "label": "Today's derivative: Feedback Reason Ribbon",
+      "url": "../outputs/2026-12-03_feedback_reason_ribbon.html"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式のmediapipe-samples-webはHolistic Landmarkerを含むVision、Audio、Text、RetrievalのTaskをブラウザ内で動かします。顔・手・姿勢が同時に取れるからといって、すべてを同じ重みで足す必要はありません。本命は、案内なら多少の欠損を許し、確定操作なら手の意図と鮮度を強く要求する差を触って確認できるようにしました。",
+      "bodyEn": "The official browser samples include Holistic Landmarker; this prototype gives the same signals different weights for guidance versus committed action.",
+      "links": [
+        {
+          "label": "Official MediaPipe Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は顔・手・姿勢・結果鮮度を4本の帯にし、用途切替でADMIT/HOLDが変わるミキサーです。派生は保留時にscore、静止、鮮度のうち利用者が次に直せる理由を一つだけ選び、フレームのリボンに残します。見えない推論の不確かさを、待つ・止める・もう一度動かすという行為に変換します。",
+      "bodyEn": "A four-band mixer changes policy by use case, while a ribbon offers one actionable reason per rejected frame."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "顔/手/姿勢のpresence、landmark速度、video timestamp、採否と理由、利用モードを端末内に蓄積できます。Holistic/Hand/Gesture Landmarker、Performance API、Web Audio、SpeechSynthesis、IndexedDB、WebXRを結べば、遅延・照明・姿勢ごとの失敗を可視化し、音声や物理ボタンなど代替入力へ安全に切り替えられます。",
+      "bodyEn": "Presence, velocity, timestamps, decisions, and mode can join Tasks, performance, audio, local storage, and XR for safer fallback interaction."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "推論結果にはTask epoch、入力timestamp、推論完了時刻、各ランドマークのpresenceを添えます。描画は最新結果を保てますが、確定操作は結果年齢・連続性・用途ごとの閾値を通すべきです。空ランドマークは直前値を無期限に保持せず、短い予測、fade、再取得のどれかを明記します。重いWeb WASM呼び出しは重複させず、処理中は最新フレームだけを残す方針も測定します。",
+      "bodyEn": "Attach lineage to results, apply age and continuity gates, define empty-landmark behavior, and bound overlapping WASM work."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのWASM/API更新、Holistic/Hand/Gestureの出力契約、samples-webの実カメラ切替とcleanup、空ランドマークsmoothingの実装、WebGPU結果の寿命とWorker資産読込を追います。",
+      "bodyEn": "Watch Web API/WASM changes, landmark contracts, sample cleanup, empty-landmark smoothing, GPU result lifetime, and worker assets."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で顔は高いまま手のpresenceか結果鮮度を下げ、案内表示では通るが確定操作では止まる瞬間を見てください。派生では一度に悪い条件を二つ作り、最初に返す一つの理由が利用者にとって実行可能かを確認します。",
+      "bodyEn": "Lower hand presence or freshness to compare policies, then see whether one feedback reason remains actionable when several conditions fail."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式リリース、公式Web samples、一次samples。設計: 多数の観測値を用途別の失敗コストへ分離。実装: ミキサーと理由リボンをHTMLだけで制作。次: 実Holistic結果、カメラ、音声フィードバック、環境別評価ログ、代替操作へ接続。",
+      "bodyEn": "Research primary sources, separate failure costs, build two originals, then connect live Tasks, feedback, evaluation, and fallback input."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの複数出力は、精度を上げるためだけの部品ではありません。どの結果なら案内を出せるか、どの結果なら確認を求めるか、待つ間に何を説明するかを分けると、欠損と遅延を隠さずに安心して使える対話になります。",
+      "bodyEn": "Multiple outputs become humane interaction when they distinguish guidance, confirmation, and an explanation for waiting."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Holistic Attention Mixer（outputs/2026-12-03_holistic_attention_mixer.html）は、顔・手・姿勢・鮮度を用途ごとに採否へ変換します。展示案内や運動コーチで、誤作動を抑えつつ待機理由を説明したい制作者と利用者に役立ちます。次に足すなら実Holistic Landmarker、timestamp、校正、代替入力です。派生 Feedback Reason Ribbon（outputs/2026-12-03_feedback_reason_ribbon.html）は、保留の理由を一つだけ返します。公共端末やリハビリで、次に何を直せばよいかを短く示すのに役立ちます。次に足すなら実Gesture Recognizer、音声/多言語、連続失敗時の別経路です。",
+      "bodyEn": "Holistic Attention Mixer maps signals to policy; Feedback Reason Ribbon returns one actionable rejection reason.",
+      "links": [
+        {
+          "label": "Open Holistic Attention Mixer",
+          "url": "../outputs/2026-12-03_holistic_attention_mixer.html"
+        },
+        {
+          "label": "Open Feedback Reason Ribbon",
+          "url": "../outputs/2026-12-03_feedback_reason_ribbon.html"
+        }
+      ]
+    }
+  ]
+}
