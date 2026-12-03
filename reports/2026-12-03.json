@@ -3,7 +3,7 @@
   "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
   "headline": "複数ランドマークを、万能スコアではなく用途別の採用理由へ翻訳する",
   "headlineEn": "Translate multi-landmark signals into use-case-specific admission reasons",
-  "summary": "公式MediaPipeのリリースとWeb samplesを参照し、顔・手・姿勢と結果鮮度を用途別に混ぜる本命、利用者に一つの改善理由を返す派生の自作試作2本を制作しました。",
+  "summary": "手の実カメラ映像でピンチ操作を試すLive Pinch Lightboardと、顔・手・姿勢の疑似データを扱う自作試作2本を収録しています。",
   "summaryEn": "Two original prototypes turn multi-signal landmark results into explicit admission policies and actionable feedback.",
   "keyTopics": [
     "公式Web samplesはFace、Hand、Poseを同時追跡するHolistic Landmarkerを含み、ブラウザ内でVision・Audio・Text・Retrievalを動かす一次参照になる。",
@@ -18,6 +18,10 @@
     "Multi-modal scores need policies matched to each action's failure cost."
   ],
   "links": [
+    {
+      "label": "Live camera sample: Pinch Lightboard",
+      "url": "../outputs/2026-12-03_live_pinch_lightboard.html"
+    },
     {
       "label": "Today's main sample: Holistic Attention Mixer",
       "url": "../outputs/2026-12-03_holistic_attention_mixer.html"
@@ -97,7 +101,7 @@
     {
       "title": "今日のミニ試作候補",
       "titleEn": "Today's mini prototype candidate",
-      "body": "本命 Holistic Attention Mixer（outputs/2026-12-03_holistic_attention_mixer.html）は、顔・手・姿勢・鮮度を用途ごとに採否へ変換します。展示案内や運動コーチで、誤作動を抑えつつ待機理由を説明したい制作者と利用者に役立ちます。次に足すなら実Holistic Landmarker、timestamp、校正、代替入力です。派生 Feedback Reason Ribbon（outputs/2026-12-03_feedback_reason_ribbon.html）は、保留の理由を一つだけ返します。公共端末やリハビリで、次に何を直せばよいかを短く示すのに役立ちます。次に足すなら実Gesture Recognizer、音声/多言語、連続失敗時の別経路です。",
+      "body": "実カメラ版 Live Pinch Lightboard（outputs/2026-12-03_live_pinch_lightboard.html）は、MediaPipe Hand Landmarkerで親指と人差し指を追跡し、ピンチごとに画面の光を切り替えます。非接触の展示操作を試したい人に役立ちます。次に足すなら端末ごとの検出精度評価、しきい値調整と代替入力です。本命 Holistic Attention Mixer（outputs/2026-12-03_holistic_attention_mixer.html）は、顔・手・姿勢・鮮度の疑似値を用途ごとに採否へ変換します。次に足すなら実Holistic Landmarker、timestamp、校正、代替入力です。派生 Feedback Reason Ribbon（outputs/2026-12-03_feedback_reason_ribbon.html）は、疑似データの保留理由を一つ返します。公共端末で次の操作を示すのに役立ちます。次に足すなら実Gesture Recognizer、音声/多言語、別経路です。",
       "bodyEn": "Holistic Attention Mixer maps signals to policy; Feedback Reason Ribbon returns one actionable rejection reason.",
       "links": [
         {
