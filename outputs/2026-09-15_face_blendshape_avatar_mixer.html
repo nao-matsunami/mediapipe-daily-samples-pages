@@ -258,13 +258,13 @@
       renderMeters();
     }
 
+    let cameraMode=false,faceValues=null;
     let last = performance.now();
     function tick(now) {
       const dt = Math.min(80, now - last);
       last = now;
       if (state.running) {
-        syntheticBlendshapes(dt);
-        decideExpression();
+        if(cameraMode){state.t+=dt/1000;if(faceValues){state.raw.mouthSmile=((faceValues.mouthSmileLeft||0)+(faceValues.mouthSmileRight||0))/2;state.raw.browInnerUp=faceValues.browInnerUp||0;state.raw.jawOpen=faceValues.jawOpen||0;state.raw.eyeBlink=((faceValues.eyeBlinkLeft||0)+(faceValues.eyeBlinkRight||0))/2;const alpha=1-Number($("smoothing").value)/100;for(const key of keys)state.smooth[key]+=(state.raw[key]-state.smooth[key])*alpha;decideExpression()}else{state.active="neutral";state.dwell=0}}else{syntheticBlendshapes(dt);decideExpression();}
       }
       draw();
       requestAnimationFrame(tick);
@@ -285,6 +285,6 @@
     renderMeters();
     log("ready: map Face Landmarker blendshape scores into stable avatar commands");
     requestAnimationFrame(tick);
-  </script>
-</body>
+  addEventListener('live-face-frame',e=>{cameraMode=e.detail.reason!=='stop';faceValues=e.detail.frame});</script>
+<script type='module'>import {mountFaceInput} from './live-face-input.mjs';mountFaceInput(document.querySelector('main'),(frame,meta)=>dispatchEvent(new CustomEvent('live-face-frame',{detail:{frame,reason:meta?.reason}})));</script></body>
 </html>

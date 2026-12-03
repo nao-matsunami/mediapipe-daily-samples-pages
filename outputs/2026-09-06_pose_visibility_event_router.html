@@ -62,7 +62,7 @@
   <main>
     <header>
       <h1>Pose Visibility Event Router</h1>
-      <p>A derivative prototype that turns synthetic Pose Landmarker landmark visibility and world-depth hints into small app events.</p>
+      <p>姿勢の可視度と奥行きから腕上げなどのイベントを試します。カメラ停止中は疑似データ、開始中は実Pose Landmarkerを使います。</p>
     </header>
 
     <section class="toolbar">
@@ -108,6 +108,7 @@
       tempo: $("tempo")
     };
     const bones = [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [1, 6], [6, 7], [7, 8], [6, 9], [9, 10], [10, 11]];
+    let cameraMode=false;
     let state = { running: false, frame: 0, lastEvent: "idle", streak: 0, stable: "idle" };
 
     function syncLabels() {
@@ -236,6 +237,7 @@
 
     function frame(verbose = false) {
       state.frame += 1;
+      if(cameraMode)return;
       const p = pose();
       const result = classify(p);
       render(result);
@@ -270,6 +272,6 @@
     syncLabels();
     log("ready: route pose visibility and depth into app events");
     frame(false);
-  </script>
-</body>
+  addEventListener('live-pose-frame',e=>{const d=e.detail.frame;cameraMode=e.detail.reason!=='stop';if(!d){state.streak=0;state.lastEvent='idle';state.stable='idle';$('stable').textContent='idle';$('reason').textContent='姿勢の検出待ち';return}const l=d.landmarks,w=d.world;const point=n=>[(1-l[n].x)*canvas.width,l[n].y*canvas.height,l[n].visibility??0];const avg=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(a[2],b[2])];const shoulder=avg(point(11),point(12));const z=w?((w[11].z+w[12].z-w[23].z-w[24].z)/2):0;const p={lean:z/.42,points:[point(0),shoulder,point(11),point(15),point(12),point(16),point(23),point(25),point(27),point(24),point(26),point(28)]};state.frame++;const r=classify(p);render(r);draw(p,r)});</script>
+<script type='module'>import {mountPoseInput} from './live-pose-input.mjs';mountPoseInput(document.querySelector('main'),(frame,meta)=>dispatchEvent(new CustomEvent('live-pose-frame',{detail:{frame,reason:meta?.reason}})));</script></body>
 </html>
