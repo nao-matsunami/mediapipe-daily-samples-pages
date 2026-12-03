@@ -103,7 +103,7 @@ function pageShell(title, body, basePath = "") {
     .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
     .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
     .sample-list { display: grid; gap: 8px; margin-top: 12px; }
-    .sample-list a { border-top: 1px solid rgba(194, 244, 224, .14); padding-top: 8px; text-decoration: none; color: #f4fbff; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
     .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
     iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
     .sample-frame { margin-top: 18px; }
@@ -131,24 +131,23 @@ function renderIndex(days, basePath = "", pageNumber = 1, totalPages = 1, totalD
       ${day.report?.headlineEn ? `<p class="en">${escapeHtml(day.report.headlineEn)}</p>` : ""}
       <p>${escapeHtml(day.report?.summary || sample.description)}</p>
       <div class="actions">
-        <a href="${basePath}days/${escapeHtml(day.date)}.html">日付ページ</a>
-        <a href="${basePath}outputs/${encodeURIComponent(sample.fileName)}">サンプル</a>
+        <a href="${basePath}days/${escapeHtml(day.date)}.html#samples">${day.samples.length}本のサンプルとレポート</a>
+        <a href="${basePath}outputs/${encodeURIComponent(sample.fileName)}">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル ${day.samples.length} 本</p>
     </article>`;
   }).join("");
   const pageUrl = (number) => number === 1 ? `${basePath}index.html` : `${basePath}pages/${number}.html`;
   const navigation = `<nav class="pagination" aria-label="一覧ページ">${pageNumber > 1 ? `<a href="${pageUrl(pageNumber - 1)}">← 新しい日付</a>` : ""}<span> ${pageNumber} / ${totalPages} ページ</span>${pageNumber < totalPages ? `<a href="${pageUrl(pageNumber + 1)}">過去の日付 →</a>` : ""}</nav>`;
-  return pageShell("Browser Vision Daily Samples", `<header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta">${categorySummary}</p></div><p class="date">${totalDays} days</p></header><div class="grid">${cards}</div>${navigation}`, basePath);
+  return pageShell("Browser Vision Daily Samples", `<header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta">${categorySummary}</p></div><p class="date">${totalDays} days</p></header>${navigation}<div class="grid">${cards}</div>${navigation}`, basePath);
 }
 
 function renderDay(day) {
   const sample = primarySample(day);
-  const extras = secondarySamples(day);
   const topics = day.report?.keyTopics?.map((topic, index) => `<li>${escapeHtml(topic)}${day.report.keyTopicsEn?.[index] ? `<p class="en">${escapeHtml(day.report.keyTopicsEn[index])}</p>` : ""}</li>`).join("") || "";
   const sections = day.report?.sections?.map((section) => `<section class="block"><h2>${escapeHtml(section.title)}</h2>${section.titleEn ? `<p class="en">${escapeHtml(section.titleEn)}</p>` : ""}${section.body ? `<p>${escapeHtml(section.body)}</p>` : ""}${section.bodyEn ? `<p class="en">${escapeHtml(section.bodyEn)}</p>` : ""}${renderLinks(section.links)}</section>`).join("") || "";
-  const extraBlock = extras.length ? `<section class="block"><h2>追加サンプル</h2>${renderSampleLinks(extras, "../")}</section>` : "";
-  return pageShell(`${day.report?.headline || sample.title} | ${day.date}`, `<header><div><p class="meta"><span class="date">${escapeHtml(day.date)}</span><span class="badge">${escapeHtml(categoryOf(day))}</span></p><h1>${escapeHtml(day.report?.headline || sample.title)}</h1>${day.report?.headlineEn ? `<p class="en">${escapeHtml(day.report.headlineEn)}</p>` : ""}<p>${escapeHtml(day.report?.summary || sample.description)}</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/${encodeURIComponent(sample.fileName)}">代表サンプルを開く</a></div></header><section class="sample-frame"><iframe src="../outputs/${encodeURIComponent(sample.fileName)}" title="${escapeHtml(sample.title)}"></iframe></section>${extraBlock}<section class="block"><h2>今日の重要トピック</h2><ol>${topics}</ol>${renderLinks(day.report?.links)}</section>${sections}`, "../");
+  const sampleBlock = `<section class="block" id="samples"><h2>この日のサンプル ${day.samples.length}本</h2><p>選んで開けます。レポートはプレビューの下にあります。</p>${renderSampleLinks([sample, ...secondarySamples(day)], "../")}</section>`;
+  return pageShell(`${day.report?.headline || sample.title} | ${day.date}`, `<header><div><p class="meta"><span class="date">${escapeHtml(day.date)}</span><span class="badge">${escapeHtml(categoryOf(day))}</span></p><h1>${escapeHtml(day.report?.headline || sample.title)}</h1>${day.report?.headlineEn ? `<p class="en">${escapeHtml(day.report.headlineEn)}</p>` : ""}<p>${escapeHtml(day.report?.summary || sample.description)}</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/${encodeURIComponent(sample.fileName)}">代表サンプルを開く</a></div></header>${sampleBlock}<section class="sample-frame"><iframe src="../outputs/${encodeURIComponent(sample.fileName)}" title="${escapeHtml(sample.title)}"></iframe></section><section class="block"><h2>今日の重要トピック</h2><ol>${topics}</ol>${renderLinks(day.report?.links)}</section>${sections}`, "../");
 }
 
 async function main() {

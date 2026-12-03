@@ -24,7 +24,7 @@
     .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
     .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
     .sample-list { display: grid; gap: 8px; margin-top: 12px; }
-    .sample-list a { border-top: 1px solid rgba(194, 244, 224, .14); padding-top: 8px; text-decoration: none; color: #f4fbff; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
     .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
     iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
     .sample-frame { margin-top: 18px; }
@@ -35,14 +35,14 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
 <body>
   <main>
-    <header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta"><span class="badge">MediaPipe</span><span class="badge">MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML</span></p></div><p class="date">120 days</p></header><div class="grid"><article class="card">
+    <header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta"><span class="badge">MediaPipe</span><span class="badge">MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML</span></p></div><p class="date">120 days</p></header><nav class="pagination" aria-label="一覧ページ"><a href="../pages/2.html">← 新しい日付</a><span> 3 / 10 ページ</span><a href="../pages/4.html">過去の日付 →</a></nav><div class="grid"><article class="card">
       <p class="meta"><span class="date">2026-11-07</span><span class="badge">MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML</span></p>
       <h2>手の左右、鏡像、ジェスチャー操作を別々の契約にする</h2>
       <p class="en">Make handedness, mirroring, and gesture actions separate contracts</p>
       <p>MediaPipe Tasks WebのGesture Recognizer公式実装と、Webカメラの鏡像・左右ラベルに関する公開議論を手掛かりに、見た目の左右と推論結果を混同しない本命試作、分類結果を安全に操作へ接続する派生試作を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-07.html">日付ページ</a>
-        <a href="../outputs/2026-11-07_handedness_mirror_contract.html">サンプル</a>
+        <a href="../days/2026-11-07.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-07_handedness_mirror_contract.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -51,8 +51,8 @@
       <p class="en">Throttle long-running segmentation by freshness and resource pressure</p>
       <p>MediaPipe v1.2.2のSIMD前提化、公式Image SegmenterのWorker/Bitmap処理、継続実行時のGPU資源圧に関する公開Issueを手掛かりに、結果の鮮度と保存方針を別々に試す自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-06.html">日付ページ</a>
-        <a href="../outputs/2026-11-06_long_session_pressure_garden.html">サンプル</a>
+        <a href="../days/2026-11-06.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-06_long_session_pressure_garden.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -61,8 +61,8 @@
       <p class="en">Explain SIMD prerequisites and mask lifetime before startup</p>
       <p>MediaPipe v1.2.2のTasks Webにおけるnon-SIMD WASM削除と公式Worker実装を手掛かりに、互換性ルートとマスク資源寿命を分けて試す自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-05.html">日付ページ</a>
-        <a href="../outputs/2026-11-05_simd_capability_gate_lab.html">サンプル</a>
+        <a href="../days/2026-11-05.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-05_simd_capability_gate_lab.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -71,8 +71,8 @@
       <p class="en">Treat worker results by generation and ownership</p>
       <p>MediaPipe v1.2.0 のWeb Worker検出と公式Image Segmenter Worker実装を手掛かりに、転送後の所有権と遅延結果の世代ガードを分けて確認できる自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-04.html">日付ページ</a>
-        <a href="../outputs/2026-11-04_worker_transfer_generation_lab.html">サンプル</a>
+        <a href="../days/2026-11-04.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-04_worker_transfer_generation_lab.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -81,8 +81,8 @@
       <p class="en">Treat F16 masks as an expressive choice</p>
       <p>MediaPipe 1.2.0 の F16 ImageFrame 対応を手掛かりに、マスクの量子化と用途別フォーマット選択を可視化するネットワーク不要の自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-03.html">日付ページ</a>
-        <a href="../outputs/2026-11-03_f16_matte_precision_loupe.html">サンプル</a>
+        <a href="../days/2026-11-03.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-03_f16_matte_precision_loupe.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -91,8 +91,8 @@
       <p class="en">Make dropped live-inference inputs visible</p>
       <p>MediaPipe Tasks のライブ入力規約と最新 Web Retrieval の一次情報を参照し、結果年齢・背圧・表示保留を体験できるネットワーク不要の自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-02.html">日付ページ</a>
-        <a href="../outputs/2026-11-02_live_stream_freshness_garden.html">サンプル</a>
+        <a href="../days/2026-11-02.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-02_live_stream_freshness_garden.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -101,8 +101,8 @@
       <p class="en">Design worker boundaries and capability checks as result honesty</p>
       <p>MediaPipe v1.2.0と公式Web Image Segmenter実装を参照し、Workerへ渡す結果封筒と、セグメンテーション能力フォールバックを扱うネットワーク不要の自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-11-01.html">日付ページ</a>
-        <a href="../outputs/2026-11-01_worker_result_envelope_lab.html">サンプル</a>
+        <a href="../days/2026-11-01.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-11-01_worker_result_envelope_lab.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -111,8 +111,8 @@
       <p class="en">Treat long-running segmentation as ownership and freshness design</p>
       <p>公式release、Web Vision実装例、公開issueを参照し、結果マスクのフレーム所有権と更新間引きを検証するネットワーク不要の自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-10-31.html">日付ページ</a>
-        <a href="../outputs/2026-10-31_mask_ownership_ledger.html">サンプル</a>
+        <a href="../days/2026-10-31.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-10-31_mask_ownership_ledger.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -121,8 +121,8 @@
       <p class="en">Give inference time, not only values, a rendering contract</p>
       <p>MediaPipeの公式release、API参照、公式Webデモを確認し、単調timestampの採否と結果年齢の表示規約を検証する、ネットワーク不要の自作HTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-10-28.html">日付ページ</a>
-        <a href="../outputs/2026-10-28_monotonic_timestamp_gate.html">サンプル</a>
+        <a href="../days/2026-10-28.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-10-28_monotonic_timestamp_gate.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -131,8 +131,8 @@
       <p class="en">Keep landmark meaning stable when resolution changes</p>
       <p>MediaPipeの公開リリース、Pose Landmarker API参照、公式Web Tasksデモを一次情報として確認し、解像度切替時の平滑化とletterbox座標契約を検証するオリジナルHTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-10-27.html">日付ページ</a>
-        <a href="../outputs/2026-10-27_resolution_switch_smoothing_lab.html">サンプル</a>
+        <a href="../days/2026-10-27.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-10-27_resolution_switch_smoothing_lab.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -141,8 +141,8 @@
       <p class="en">Do not let a transform matrix alone decide face-effect visibility</p>
       <p>MediaPipeの公開リリース、Face Landmarkerの公式API参照、公式Webデモを一次情報として確認し、変換行列を使う表示側の品質・余白・結果年齢を検証するオリジナルHTML 2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-10-26.html">日付ページ</a>
-        <a href="../outputs/2026-10-26_face_effect_safe_zone.html">サンプル</a>
+        <a href="../days/2026-10-26.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-10-26_face_effect_safe_zone.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -151,8 +151,8 @@
       <p class="en">Make empty inference intervals a visible result-age UI contract</p>
       <p>MediaPipeの公開版・公式Webデモ・公開PRを一次情報として参照し、合成ランドマークの欠損を保持期限付きで扱う本命と、結果年齢をoverlayで見せる派生の自作サンプル2本を追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-10-25.html">日付ページ</a>
-        <a href="../outputs/2026-10-25_landmark_timeline_gap_lab.html">サンプル</a>
+        <a href="../days/2026-10-25.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-10-25_landmark_timeline_gap_lab.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article></div><nav class="pagination" aria-label="一覧ページ"><a href="../pages/2.html">← 新しい日付</a><span> 3 / 10 ページ</span><a href="../pages/4.html">過去の日付 →</a></nav>

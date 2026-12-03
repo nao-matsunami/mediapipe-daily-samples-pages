@@ -24,7 +24,7 @@
     .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
     .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
     .sample-list { display: grid; gap: 8px; margin-top: 12px; }
-    .sample-list a { border-top: 1px solid rgba(194, 244, 224, .14); padding-top: 8px; text-decoration: none; color: #f4fbff; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
     .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
     iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
     .sample-frame { margin-top: 18px; }
@@ -35,14 +35,14 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
 <body>
   <main>
-    <header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta"><span class="badge">MediaPipe</span><span class="badge">OpenCV.js</span></p></div><p class="date">120 days</p></header><div class="grid"><article class="card">
+    <header><div><h1>Browser Vision Daily Samples</h1><p>MediaPipe、OpenCV.js、WebGL、XR などの公式情報を参考にした日次の自作ブラウザビジョン最小サンプル集。各日の詳細ページからサンプルを開けます。</p><p class="meta"><span class="badge">MediaPipe</span><span class="badge">OpenCV.js</span></p></div><p class="date">120 days</p></header><nav class="pagination" aria-label="一覧ページ"><a href="../pages/9.html">← 新しい日付</a><span> 10 / 10 ページ</span></nav><div class="grid"><article class="card">
       <p class="meta"><span class="date">2026-08-11</span><span class="badge">MediaPipe</span></p>
       <h2>Image Classifier で生成キャンバスの分類ラベルを観察する</h2>
       <p class="en">Probe generated canvas labels with Image Classifier</p>
       <p>MediaPipe Tasks Image Classifier の Web 実装を参考に、外部写真ではなくブラウザ内で生成した3枚の 224 x 224 キャンバスを分類する自作サンプルを追加しました。初期状態は色・輪郭・密度の fallback スコアで動き、MediaPipe の読み込みに成功すると EfficientNet-Lite0 Image Classifier の上位ラベルと閾値フィルタを確認できます。</p>
       <div class="actions">
-        <a href="../days/2026-08-11.html">日付ページ</a>
-        <a href="../outputs/2026-08-11_image_classifier_canvas_probe.html">サンプル</a>
+        <a href="../days/2026-08-11.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-11_image_classifier_canvas_probe.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -51,8 +51,8 @@
       <p class="en">Compare generated canvas patches with Image Embedder-style similarity</p>
       <p>MediaPipe Tasks Image Embedder の `embed()` と `ImageEmbedder.cosineSimilarity()` を意識した、自作の画像パッチ比較サンプルを追加しました。3枚のキャンバス素材をその場で生成し、fallback の軽量特徴量で即時比較しつつ、環境が許せば公式 MobileNetV3 small Image Embedder に切り替えて cosine similarity を確認できます。</p>
       <div class="actions">
-        <a href="../days/2026-08-10.html">日付ページ</a>
-        <a href="../outputs/2026-08-10_image_embedder_patch_matcher.html">サンプル</a>
+        <a href="../days/2026-08-10.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-10_image_embedder_patch_matcher.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -61,8 +61,8 @@
       <p class="en">Gate multilingual notes line by line with Language Detector</p>
       <p>MediaPipe Tasks Language Detector の `detect(text)` を意識した、自作の多言語メモ仕分けサンプルを追加しました。複数行のテキストを言語コードと確信度で判定し、対象ロケールに一致する行とレビューが必要な行を分けます。環境が許せば公式モデルを任意ロードし、失敗してもローカルの軽量ヒューリスティックで同じ UI を検証できます。</p>
       <div class="actions">
-        <a href="../days/2026-08-09.html">日付ページ</a>
-        <a href="../outputs/2026-08-09_language_detector_locale_gate.html">サンプル</a>
+        <a href="../days/2026-08-09.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-09_language_detector_locale_gate.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -71,8 +71,8 @@
       <p class="en">Visualize short-text proximity with Text Embedder</p>
       <p>MediaPipe Tasks Text Embedder の `embed(text)` と cosine similarity を意識した、自作の短文類似度ボードを追加しました。3つの文章を比較し、類似度行列、ペア順位、共有語を表示します。環境が許せば Universal Sentence Encoder 版 MediaPipe Text Embedder を任意ロードし、失敗してもローカル n-gram fallback が動きます。</p>
       <div class="actions">
-        <a href="../days/2026-08-08.html">日付ページ</a>
-        <a href="../outputs/2026-08-08_text_embedder_similarity_board.html">サンプル</a>
+        <a href="../days/2026-08-08.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-08_text_embedder_similarity_board.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -81,8 +81,8 @@
       <p class="en">Read Audio Classifier inputs with a sound mixer</p>
       <p>MediaPipe Tasks Audio Classifier の `Float32Array` 入力と score threshold を意識した、自作の音イベント最小ラボを追加しました。合成音、波形、粗いスペクトル、簡易分類がすぐ動き、環境が許せば YamNet 版 MediaPipe Audio Classifier も任意ロードできます。</p>
       <div class="actions">
-        <a href="../days/2026-08-07.html">日付ページ</a>
-        <a href="../outputs/2026-08-07_audio_event_threshold_mixer.html">サンプル</a>
+        <a href="../days/2026-08-07.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-07_audio_event_threshold_mixer.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -91,8 +91,8 @@
       <p class="en">Read expression shifts with Face Landmarker</p>
       <p>MediaPipe Tasks Vision Face Landmarker の 478 点ランドマークと blendshape score を、表情メーターとして眺める自作 HTML ラボを追加しました。合成顔、アップロード画像、カメラのフリーズフレームで動き、MediaPipe 読み込みに失敗しても fallback UI を検証できます。</p>
       <div class="actions">
-        <a href="../days/2026-08-06.html">日付ページ</a>
-        <a href="../outputs/2026-08-06_face_landmarker_expression_mirror.html">サンプル</a>
+        <a href="../days/2026-08-06.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-06_face_landmarker_expression_mirror.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -101,8 +101,8 @@
       <p class="en">Read posture balance with Pose Landmarker</p>
       <p>MediaPipe Tasks Vision Pose Landmarker の 33 点ランドマークを使い、肩・腰・足首の左右差から簡易バランス指標を出す自作 HTML ラボを追加しました。アップロード画像、カメラのフリーズフレーム、合成ポーズの fallback で動きます。</p>
       <div class="actions">
-        <a href="../days/2026-08-05.html">日付ページ</a>
-        <a href="../outputs/2026-08-05_pose_landmarker_balance_meter.html">サンプル</a>
+        <a href="../days/2026-08-05.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-05_pose_landmarker_balance_meter.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -111,8 +111,8 @@
       <p class="en">Inspect Object Detector thresholds in one screen</p>
       <p>MediaPipe Tasks Vision の Object Detector を使い、静止画に対する検出ボックス、スコア、scoreThreshold、maxResults の効き方を観察する自作 HTML ラボを追加しました。合成シーン、アップロード画像、カメラのフリーズフレームを扱い、モデル取得に失敗した環境でも合成シーンのフォールバック検出で UI の読み方を確認できます。</p>
       <div class="actions">
-        <a href="../days/2026-08-04.html">日付ページ</a>
-        <a href="../outputs/2026-08-04_object_detector_threshold_lab.html">サンプル</a>
+        <a href="../days/2026-08-04.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-04_object_detector_threshold_lab.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -121,8 +121,8 @@
       <p class="en">Click-target extraction with Interactive Segmenter</p>
       <p>MediaPipe Interactive Image Segmenter の Web API を使い、画像上のクリック点を ROI として渡して対象物マスクを作る自作 HTML ワークベンチを追加しました。合成画像、アップロード画像、カメラのフリーズフレームを扱い、マスク面積、推論時間、オーバーレイ強度を観察できます。</p>
       <div class="actions">
-        <a href="../days/2026-08-03.html">日付ページ</a>
-        <a href="../outputs/2026-08-03_interactive_segmenter_click_studio.html">サンプル</a>
+        <a href="../days/2026-08-03.html#samples">2本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-03_interactive_segmenter_click_studio.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 2 本</p>
     </article><article class="card">
@@ -131,8 +131,8 @@
       <p class="en">Exploring Image Segmenter matte compositing with an original UI</p>
       <p>Google AI Edge の Image Segmenter / Interactive Segmenter / tasks-vision API / 公式 Web デモを確認し、webcam `segmentForVideo()` と synthetic matte の両方で threshold、feather、edge、composite を検証できる自作の segmentation matte ワークベンチを作成しました。</p>
       <div class="actions">
-        <a href="../days/2026-08-02.html">日付ページ</a>
-        <a href="../outputs/2026-08-02_image_segmenter_matte_studio.html">サンプル</a>
+        <a href="../days/2026-08-02.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-02_image_segmenter_matte_studio.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -141,8 +141,8 @@
       <p class="en">Stabilizing Gesture Recognizer results with an action gate</p>
       <p>Google AI Edge の Gesture Recognizer Web guide、GestureRecognizer JS API、公式 samples を確認し、カメラ入力の `recognizeForVideo()` と synthetic stream の両方で、enter / exit threshold、hold frames、cooldown による action gate を試せる自作 HTML サンプルを追加しました。</p>
       <div class="actions">
-        <a href="../days/2026-08-01.html">日付ページ</a>
-        <a href="../outputs/2026-08-01_html_gesture_action_hysteresis_gate.html">サンプル</a>
+        <a href="../days/2026-08-01.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-08-01_html_gesture_action_hysteresis_gate.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article><article class="card">
@@ -151,8 +151,8 @@
       <p class="en">Testing Hand Landmarker with lazy loading and a synthetic hand</p>
       <p>MediaPipe Solutions、Hand Landmarker for Web、Tasks Vision API、MediaPipe Studio、legacy Hands pipeline を確認し、カメラとモデルが使える時は実 MediaPipe、使えない時は合成 21 ランドマークで latency / smoothing / gesture hint を触れる自作 HTML サンプルを作成しました。</p>
       <div class="actions">
-        <a href="../days/2026-07-31.html">日付ページ</a>
-        <a href="../outputs/2026-07-31_html_hand_landmark_latency_probe.html">サンプル</a>
+        <a href="../days/2026-07-31.html#samples">1本のサンプルとレポート</a>
+        <a href="../outputs/2026-07-31_html_hand_landmark_latency_probe.html">代表サンプルを開く</a>
       </div>
       <p class="en">この日のサンプル 1 本</p>
     </article></div><nav class="pagination" aria-label="一覧ページ"><a href="../pages/9.html">← 新しい日付</a><span> 10 / 10 ページ</span></nav>
