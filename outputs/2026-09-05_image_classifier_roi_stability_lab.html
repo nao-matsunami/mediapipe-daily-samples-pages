@@ -297,6 +297,6 @@
     syncLabels();
     drawScene();
     classifySyntheticFrame();
-  </script>
-</body>
+  addEventListener('live-hand-frame',e=>{if(e.detail){state.roi.x=Math.max(.04,Math.min(.96,e.detail.x));state.roi.y=Math.max(.06,Math.min(.94,e.detail.y));drawScene()}});</script>
+<script type='module'>import {mountHandInput} from './live-hand-input.mjs';mountHandInput(document.querySelector('main'),frame=>dispatchEvent(new CustomEvent('live-hand-frame',{detail:frame})));</script></body>
 </html>
