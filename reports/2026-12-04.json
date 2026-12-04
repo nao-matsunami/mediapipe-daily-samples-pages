@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-04",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "ジェスチャーが曖昧な瞬間を、失敗ではなく代替入力への安全な引き渡しにする",
+  "headlineEn": "Turn ambiguous gestures into a safe handoff to fallback input",
+  "summary": "MediaPipeの推論値が不確かな時に、実行・待機・代替操作を用途別に分ける自作サンプル2本です。",
+  "summaryEn": "Two original prototypes turn uncertain MediaPipe-style results into execution, hold, or fallback routes.",
+  "keyTopics": [
+    "公式のMediaPipe Web samplesはVision・Audio・Text・RetrievalのTaskをブラウザ内で実行し、タスク切替時には前のcleanupを呼ぶ実装を持つ。",
+    "MediaPipe v0.10.35は空ランドマークのsmoothing方針を設定可能にし、観測の欠損をUIポリシーとして設計できる。",
+    "MediaPipe v1.2系ではTasks Web SDKの非SIMD WebAssembly buildが削除され、対応環境と初期化・フォールバックの確認がより重要になる。",
+    "ジェスチャーの低信頼を利用者の失敗として扱わず、物理ボタン・キーボード・音声へ明示的に渡すと公共端末や支援用途で安全性を上げられる。"
+  ],
+  "keyTopicsEn": [
+    "Official Web samples run multiple browser-native Tasks and clean up old routes.",
+    "Configurable empty-landmark smoothing makes absence an explicit UI policy.",
+    "Web Tasks deployment requires current WASM capability checks.",
+    "Fallback routes make uncertain gestures safer for public and assistive interactions."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Fallback Handoff Console",
+      "url": "../outputs/2026-12-04_fallback_handoff_console.html"
+    },
+    {
+      "label": "Today's derivative: Reason Telemetry Minimap",
+      "url": "../outputs/2026-12-04_reason_telemetry_minimap.html"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe repository",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式mediapipe-samples-webはVisionからRetrievalまでをブラウザだけで試せ、ルーターでは前のTaskをcleanupしてから次をsetupします。ここから得られる着眼点は、推論精度だけでなく「今の入力経路をいつ終え、どこへ渡すか」も製品の振る舞いだということです。本命は疑似Hand/Gesture値でその引き渡しを触れるようにしました。",
+      "bodyEn": "Official samples explicitly clean up old task routes; this prototype makes the input handoff policy visible.",
+      "links": [
+        {
+          "label": "Official samples-web router",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/main.ts"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命はscore、presence、鮮度、静止性を、確定操作と案内表示で別々に判定します。条件が足りないときはHOLDかHANDOFFを一つだけ表示し、次の入力経路も提示します。派生は画像・landmarkを残さず、引き渡し理由だけを端末内で最小集計します。",
+      "bodyEn": "The main prototype selects admit, hold, or handoff; the derivative aggregates only local reason categories."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "実装時はtimestamp、presence、gesture category、採否理由、選ばれた代替入力を短期・同意付きで結べます。Hand/Gesture Landmarker、Web Speech API、KeyboardEvent、Gamepad API、Web Audio、IndexedDBの保持期限、WebXRのコントローラ入力を組み合わせれば、カメラが苦手な利用者にも同じ行為を提供できます。",
+      "bodyEn": "Consent-bound timestamps and reasons can connect Tasks with keyboard, speech, gamepad, audio, storage, and XR fallback."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "VIDEO modeでは入力timestampと結果年齢を必ず追跡し、Task切替時はTask.close、media track停止、Worker終了、AbortControllerを明示します。空landmarkを無期限に保持せず、短いfade後に代替経路を提示します。WASMの対応可否・初期化失敗も、操作不能ではなく通常UIへの切替として扱います。",
+      "bodyEn": "Track result age, clean up tasks/resources, bound empty-landmark behavior, and make initialization failure a normal fallback."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのWASM/API更新、公式Web samplesのcleanup、Hand/Gesture/Holistic出力契約、empty-landmark smoothing、WebGPU/Workerの結果寿命、アクセシビリティ入力の相互運用を追います。",
+      "bodyEn": "Watch Tasks Web updates, cleanup, landmark contracts, smoothing, worker lifetimes, and accessible input interoperability."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で結果鮮度を上げるかpresenceを下げ、確定操作がHANDOFFへ変わる瞬間を確認してください。次に派生で20フレームを追加し、どの理由が多いかだけで照明・カメラ位置・UIサイズの改善仮説を立ててみてください。",
+      "bodyEn": "Raise age or lower presence, then use the reason-only distribution to form an environment improvement hypothesis."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式リリースとbrowser samples。設計: 不確かな推論をadmit/hold/handoffへ分類。実装: ポリシーコンソールと最小テレメトリ。次: 実Task結果、代替入力実装、同意と保存設計、当事者テスト、環境別評価。",
+      "bodyEn": "Research, policy design, two prototypes, then live tasks, fallbacks, consent, user testing, and environmental evaluation."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの良い対話は、カメラが読めた時だけ速いことではありません。読めない時にも利用者が何をすれば前へ進めるかを示し、別経路を同じ目的へ接続することです。理由を最小化したログは、監視ではなく環境改善の手掛かりになります。",
+      "bodyEn": "A humane Web ML interaction makes progress possible even when the camera cannot read the gesture."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Fallback Handoff Console（outputs/2026-12-04_fallback_handoff_console.html）は、疑似Hand/Gestureのscore・presence・鮮度・静止性から実行、待機、キーボード/大ボタンへの引き渡しを選びます。非接触展示、作業現場、支援機器の設計者に、誤作動よりも次の行動を明確にする役に立ちます。実用化には実Landmarker、timestamp、校正、フォーカス管理、代替入力の当事者評価が必要です。派生 Reason Telemetry Minimap（outputs/2026-12-04_reason_telemetry_minimap.html）は、画像を保持せず引き渡し理由だけを端末内集計します。展示運営者が改善箇所を知る助けになります。次は同意、保持期限、匿名化、実結果との安全な連結を足します。",
+      "bodyEn": "Fallback Handoff Console routes uncertain gesture input; Reason Telemetry Minimap stores only local reason categories.",
+      "links": [
+        {
+          "label": "Open Fallback Handoff Console",
+          "url": "../outputs/2026-12-04_fallback_handoff_console.html"
+        },
+        {
+          "label": "Open Reason Telemetry Minimap",
+          "url": "../outputs/2026-12-04_reason_telemetry_minimap.html"
+        }
+      ]
+    }
+  ]
+}
