@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-05",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "近い検索結果を、根拠つきの利用者確認へ変える",
+  "headlineEn": "Turn close retrieval results into evidence-backed user confirmation",
+  "summary": "Web Retrievalを想定し、類似度だけでは自動採用しない自作の最小サンプル2本です。",
+  "summaryEn": "Two original minimal prototypes avoid auto-adopting retrieval results based on similarity alone.",
+  "keyTopics": [
+    "公式MediaPipe Web samplesは、ブラウザ内でVision・Audio・Text・RetrievalのTaskを実行する実装を公開している。",
+    "MediaPipeのWeb Tasks更新ではUniversalEmbedderとSemanticRetrieverが追加され、Web上の検索体験を組み立てられる。",
+    "Tasks Web VisionのREADMEは、入力処理がオンデバイスで行われGoogleサーバーに入力を送らないと説明している。",
+    "検索の近さ、順位差、根拠、鮮度を分けると、似た候補の誤採用を減らせる。"
+  ],
+  "keyTopicsEn": [
+    "Official Web samples cover browser-native Vision, Audio, Text, and Retrieval tasks.",
+    "Web Tasks adds UniversalEmbedder and SemanticRetriever.",
+    "Tasks Web processes inputs on device.",
+    "Similarity, margin, evidence, and freshness should be separate interaction signals."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Retrieval Evidence Ladder",
+      "url": "../outputs/2026-12-05_retrieval_evidence_ladder.html"
+    },
+    {
+      "label": "Today's derivative: Retrieval Scope Cards",
+      "url": "../outputs/2026-12-05_retrieval_scope_cards.html"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe repository and releases",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    },
+    {
+      "label": "Official Tasks Web Vision README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式mediapipe-samples-webは、VisionだけでなくRetrievalを含む複数Taskをブラウザで試せる一次実装です。検索結果を返せることは出発点で、製品では『どの根拠で、どの範囲から出た候補か』を利用者が追えることが重要です。本命はその確認段階を、疑似値ながら操作できる形にしました。",
+      "bodyEn": "Official samples make browser-native task composition concrete; this prototype makes the confirmation step tangible.",
+      "links": [
+        {
+          "label": "Official mediapipe-samples-web",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は類似度・順位差・根拠充足・鮮度の4軸で、再検索、候補比較、根拠確認、明示確認を選びます。派生は検索スコープを利用者が切り替え、現行・端末内・アーカイブの違いをカードの更新日と条件で見せます。",
+      "bodyEn": "The main prototype separates four confidence signals; the derivative makes scope and recency visible."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "実装では、queryの由来、embeddingの版、文書ID、引用区間、更新日、権限、採否だけを最小ログにできます。UniversalEmbedderとSemanticRetrieverに、IndexedDB、File System Access、Web Speech API、WebXRの空間ラベル、LLMの要約（必ず引用表示）を組み合わせると、現場の手順探索や展示案内を育てられます。",
+      "bodyEn": "Minimal provenance, version, citation, recency, permission, and decision logs can connect retrieval with local storage, speech, XR, and cited summaries."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "ベクトル近傍の距離を正しさと同一視せず、top-1/top-2の差、資料の失効、権限、索引時刻を別検査にします。オンデバイス処理でも保存・同期・分析は別のプライバシー境界です。結果カードには出典と更新日を常時添え、空結果にはキーワード検索や人への問い合わせを用意します。",
+      "bodyEn": "Treat distance, margin, freshness, permission, and indexing time as separate checks; local inference does not eliminate storage privacy design."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "MediaPipe TasksのWeb Retrieval API、UniversalEmbedderのWebGPU挙動、公式sampleのTask切替とcleanup、ベクトル検索の重複呼び出し防止、Web上の権限・引用・保存設計を追います。",
+      "bodyEn": "Watch Web Retrieval APIs, WebGPU behavior, cleanup, overlap prevention, permissions, citations, and retention."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で順位差を10%未満に下げると、近い候補でも『候補を比較』へ戻ることを確認してください。次に派生でアーカイブを選び、類似度が高くても旧資料を現行手順として黙って採用しない見せ方を検討します。",
+      "bodyEn": "Lower the margin below 10%, then compare how archive scope changes the safe presentation."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式Web samplesとTasks Webの一次情報。設計: 検索・根拠・決定を分離。実装: Evidence LadderとScope Cards。次: 実SemanticRetriever、文書権限、引用、失効同期、アクセシビリティ評価、現場テスト。",
+      "bodyEn": "Research, separate retrieval/evidence/decision, prototype, then live retrieval, access control, citations, sync, accessibility, and field tests."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの検索では、速く一件を返すより、利用者が『これはどこから来て、今も使えるか』を判断できる方が価値になります。推論の不確かさは隠す欠点でなく、比較と確認を設計する入口です。",
+      "bodyEn": "Useful Web ML retrieval preserves the user's ability to judge origin and validity rather than merely returning one fast answer."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Retrieval Evidence Ladder（outputs/2026-12-05_retrieval_evidence_ladder.html）は、疑似Retrieval結果を類似度・順位差・根拠・鮮度で評価し、比較・確認・明示選択へ導きます。館内案内、手順書、学習支援の設計者が、似た候補の早合点を避ける役に立ちます。実用化には実UniversalEmbedder／SemanticRetriever、権限、引用、失効同期、利用者試験が必要です。派生 Retrieval Scope Cards（outputs/2026-12-05_retrieval_scope_cards.html）は、端末内・共有現行・アーカイブを切り替えて範囲と更新日を見せます。ナレッジ運営者が検索対象の境界を説明する助けになります。次は実データのアクセス制御と削除同期を足します。",
+      "bodyEn": "Evidence Ladder gates retrieval by evidence; Scope Cards exposes the result boundary and recency.",
+      "links": [
+        {
+          "label": "Open Retrieval Evidence Ladder",
+          "url": "../outputs/2026-12-05_retrieval_evidence_ladder.html"
+        },
+        {
+          "label": "Open Retrieval Scope Cards",
+          "url": "../outputs/2026-12-05_retrieval_scope_cards.html"
+        }
+      ]
+    }
+  ]
+}
