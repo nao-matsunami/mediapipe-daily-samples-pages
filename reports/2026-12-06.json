@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-06",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "追跡の切替と欠落を、利用者に見える方針にする",
+  "headlineEn": "Make tracking transitions and gaps visible policies",
+  "summary": "解像度変更と空ランドマークを、黙って補間せず明示的に扱う自作の最小サンプル2本です。",
+  "summaryEn": "Two original minimal prototypes make resolution transitions and empty landmarks explicit policies.",
+  "keyTopics": [
+    "MediaPipe v1.2.2はTasks Web SDKから非SIMD WebAssembly buildを除去しており、Web配布時は対応環境とWASM資産を確認する必要がある。",
+    "公式リリースはHand LandmarkerとGesture RecognizerのLeft/Rightを被写体基準とし、水平反転入力では結果が反転する契約を明記している。",
+    "MediaPipe v0.10.35は、平滑化calculatorの空ランドマーク処理を設定可能にした。",
+    "解像度変更と一時的な未検出を、同じ平滑化履歴で覆い隠すと、表示位置と利用者の意図がずれる。"
+  ],
+  "keyTopicsEn": [
+    "Tasks Web now expects SIMD-capable WASM environments.",
+    "Handedness is subject-relative and flips for mirrored input.",
+    "Empty-landmark smoothing policy is configurable.",
+    "Resolution changes and gaps must not be silently hidden by old smoothing history."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Resolution Transition Lab",
+      "url": "../outputs/2026-12-06_resolution_transition_lab.html"
+    },
+    {
+      "label": "Today's derivative: Empty Landmark Policy Cards",
+      "url": "../outputs/2026-12-06_empty_landmark_policy_cards.html"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe repository",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式リリースでは、Web向けWASM資産、左右判定の入力契約、空ランドマークの平滑化方針が継続的に更新されています。検出精度だけでなく、入力条件が変わった時に古い結果をどう扱うかが、実際の操作感を決めます。本命は解像度変更を明示的な再評価の契機にし、派生は未検出を用途別の方針として比較可能にしました。",
+      "bodyEn": "Official changes make input contracts and transition policies as important as nominal detection quality.",
+      "links": [
+        {
+          "label": "Official releases",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命では入力点と表示点を分け、解像度・移動速度・平滑化の組合せから継続、減速、再キャリブレーションを返します。派生ではFADE、HOLD、PREDICTを選び、欠落を無かったことにしない画面表現にします。高リスクの確定操作は常に止め、案内だけを連続させます。",
+      "bodyEn": "Separate raw and displayed points, then expose fade, hold, and prediction instead of hiding gaps."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "最小ログは、入力サイズ、フレーム時刻、presence、欠落時間、表示方針、表示ずれ、再開理由に絞れます。Hand/Pose/Gesture Landmarker、Web Performance API、WebHIDの代替入力、Web Audioの状態音、IndexedDBの端末別キャリブレーション、WebXRの空間ガイドと組み合わせると、追跡品質を利用者の判断に変換できます。カメラ画像や生ランドマークを保存しない設計も取りやすくなります。",
+      "bodyEn": "Small transition logs can connect live Tasks with performance, accessible fallback, audio, local calibration, and XR guidance."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "VIDEOモードでは時刻の単調増加、videoの実寸変化、Task生成世代を記録します。入力サイズ、ミラー、カメラ、モデル、delegateが変わったら、平滑化状態を引き継ぐか明示的に決めます。空ランドマークは用途別に保持上限を設け、予測表示をクリック・決済・安全操作の根拠にしません。SIMD必須化に合わせ、初期化失敗時は説明と代替UIを用意します。",
+      "bodyEn": "Track timestamps and input changes; bound gap policies and never use predictions for high-risk commits."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのWASM配布と初期化失敗の実例、Hand/Gestureのミラー契約、空ランドマーク設定のAPI露出、Vite WorkerでのTask資産、解像度変更時のOneEuroFilter挙動、アクセシビリティ評価を追います。",
+      "bodyEn": "Watch WASM deployment, mirror contracts, empty-landmark APIs, worker assets, filters, and accessibility."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で解像度を切り替えた直後に、再キャリブレーション前の表示ずれを見てください。次に派生でPREDICTを選び、欠落中でも表示を動かせる一方で、確定操作を止める必要があることを比較します。",
+      "bodyEn": "Switch resolution, then compare a prediction policy with a frozen high-risk action."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式リリースとWeb sample。設計: 入力遷移と欠落を状態として分離。実装: Resolution Transition LabとEmpty Landmark Policy Cards。次: 実Landmarker、端末別計測、キャリブレーション保存、代替操作、ユーザーテスト。",
+      "bodyEn": "Research, separate transitions and gaps, prototype, then add live data, calibration, fallback, and user tests."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの信頼性は、モデルが返す座標の精度だけでは足りません。入力条件が変わった時や何も返らない時に、画面が何を知っていて何を知らないかを示すことが、使いやすさと安全性の両方を支えます。",
+      "bodyEn": "Reliable Web ML exposes what the UI knows and does not know during transitions and gaps."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Resolution Transition Lab（outputs/2026-12-06_resolution_transition_lab.html）は、疑似ランドマークの解像度変更・速度・平滑化を操作し、追跡継続か再キャリブレーションかを表示します。リハビリ補助、展示操作、作業支援の設計者が、入力変更後の誤操作を減らす役に立ちます。実用化には実Hand/Poseデータ、時刻、presence、端末別許容値、代替入力が必要です。派生 Empty Landmark Policy Cards（outputs/2026-12-06_empty_landmark_policy_cards.html）は、欠落をFADE/HOLD/PREDICTとして比べます。アクセシブルな案内画面の設計者が、未検出を隠さず説明するのに役立ちます。次は実データの欠落時間と用途別の保持上限を足します。",
+      "bodyEn": "Resolution Transition Lab exposes recalibration; Empty Landmark Policy Cards makes missing-data policies comparable.",
+      "links": [
+        {
+          "label": "Open Resolution Transition Lab",
+          "url": "../outputs/2026-12-06_resolution_transition_lab.html"
+        },
+        {
+          "label": "Open Empty Landmark Policy Cards",
+          "url": "../outputs/2026-12-06_empty_landmark_policy_cards.html"
+        }
+      ]
+    }
+  ]
+}
