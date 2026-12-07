@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-07",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "WebGPUの失敗と終了を、入力の安全な境界にする",
+  "headlineEn": "Make WebGPU fallback and shutdown safe input boundaries",
+  "summary": "MediaPipe 1.3.0のWebGPUフォールバックと遅延closeを題材に、自作の最小試作2本で準備と終了の状態を可視化します。",
+  "summaryEn": "Two original minimal prototypes visualize startup fallback and deferred shutdown inspired by MediaPipe 1.3.0 Web updates.",
+  "keyTopics": [
+    "MediaPipe 1.3.0はWeb AudioTranscriberにWebGPUからCPUへのフォールバック、事前オプション検証、deferred close、VFS cleanupを追加した。",
+    "同リリースはAudioTranscriber、TextToSpeech、DecisionMakerのWebGPUデバイス初期化を共通化している。",
+    "WebGPUが使えないことは機能不全ではなく、性能・待ち時間・入力許可を変える実行経路である。",
+    "画面遷移時は進行中の推論、Worker、メディア入力、古い結果を境界付きで終了させる必要がある。"
+  ],
+  "keyTopicsEn": [
+    "MediaPipe 1.3.0 adds WebGPU-to-CPU fallback and deferred close for Web AudioTranscriber.",
+    "WebGPU device setup is shared across Web audio and decision tasks.",
+    "Fallback changes latency and admission policy, not just performance.",
+    "Shutdown needs explicit boundaries for work, media, workers, and stale results."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Delegate Fallback Conductor",
+      "url": "../outputs/2026-12-07_delegate_fallback_conductor.html"
+    },
+    {
+      "label": "Today's derivative: Deferred Close Timeline",
+      "url": "../outputs/2026-12-07_deferred_close_timeline.html"
+    },
+    {
+      "label": "Official MediaPipe 1.3.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe repository",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "MediaPipe 1.3.0では、Web AudioTranscriberにWebGPU→CPUフォールバック、入力前の検証、遅延close、VFS cleanupが入りました。高速化の話に見えて、実際には「まだ受け付けない」「代替経路で続ける」「完了してから閉じる」をAPI側へ持ち込む更新です。本命は準備経路、派生は終了境界を自作UIとして比較します。",
+      "bodyEn": "The release turns fallback and cleanup into explicit lifecycle states, not hidden implementation details.",
+      "links": [
+        {
+          "label": "Official MediaPipe releases",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命はWebGPU成功、CPUフォールバック、モデル検証失敗を同じ段階表示で扱い、Taskが準備できるまで入力を保留します。派生はcloseを赤い失敗ではなく、推論の終端まで待つ予約として表示します。高リスク操作はCPU時や終了予約中に確定させず、テキスト・キーボード・録音停止などの代替手段を残します。",
+      "bodyEn": "Expose startup and shutdown as understandable states while keeping high-risk commits gated."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存するなら、delegate選択、初期化段階、失敗分類、入力の待機時間、処理時間、close要求と完了時刻だけで十分です。AudioTranscriber/TextToSpeech/DecisionMaker、Performance API、AbortController、Web Worker、Web Audio、IndexedDBの端末別性能設定、WebXRの代替UIと結ぶと、カメラ・音声本文・生推論結果を残さず品質を改善できます。",
+      "bodyEn": "Lifecycle logs can combine with Tasks, performance, workers, audio, local settings, and XR without retaining raw content."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "Taskの準備前は入力をキューに無制限保存しません。delegate・モデル・Taskのepochを結果と一緒に持ち、遷移後の結果は破棄します。closeはAbortController、Worker、media track、Task.closeの責務を分け、進行中処理に上限時間を設けます。CPUフォールバック時は遅延上限を超える連続推論を間引き、同意・進捗・代替入力を明示します。",
+      "bodyEn": "Bound queues, tag epochs, discard stale results, and split cleanup responsibilities."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "1.3.0のWeb AudioTranscriber/DecisionMaker API・サンプル、WebGPU初期化共有ヘルパー、CPUフォールバック時の計測、deferred closeの実装契約、VFS cleanup、Tasks Web WASM資産更新、ブラウザごとのWebGPU失敗理由を追います。",
+      "bodyEn": "Watch Web API examples, fallback metrics, deferred-close contracts, VFS cleanup, WASM assets, and browser failures."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「WebGPUなし」を選んで初期化し、CPUで利用可能になるまで入力が保留される様子を見てください。次に派生で推論の途中にcloseを押し、即時破棄ではなく終端で閉じる理由を確認します。",
+      "bodyEn": "Compare CPU fallback admission with a close request during an active run."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式1.3.0リリースとWeb sample。設計: delegate選択と終了を状態として分離。実装: Delegate Fallback ConductorとDeferred Close Timeline。次: 実AudioTranscriber、Worker、計測、アクセシブルな失敗表示、端末別性能閾値、利用者テスト。",
+      "bodyEn": "Research, separate lifecycle states, prototype, then add live tasks, workers, metrics, accessibility, and tests."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの品質は最高速の経路だけで決まりません。使えないdelegate、遅い端末、閉じる途中という普通の状況で、入力をどこまで受け入れ、何を破棄し、いつ完了を伝えるかが、プライバシーと信頼を支えます。",
+      "bodyEn": "Trust comes from honest behavior on ordinary fallback and shutdown paths."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Delegate Fallback Conductor（outputs/2026-12-07_delegate_fallback_conductor.html）は、WebGPU・CPU・モデル失敗の準備経路と入力許可を比較します。ローカル音声案内や会議補助の設計者が、端末差を無応答にしないために役立ちます。実用化には実Tasks、性能計測、同意、代替入力が必要です。派生 Deferred Close Timeline（outputs/2026-12-07_deferred_close_timeline.html）は、推論中の画面遷移を遅延closeとして表示します。カメラ・録音画面の実装者が、古い結果とリソースリークを減らすのに役立ちます。次は実Task.close、AbortController、Worker、media track停止を接続します。",
+      "bodyEn": "Delegate Fallback Conductor compares startup paths; Deferred Close Timeline makes shutdown boundaries visible.",
+      "links": [
+        {
+          "label": "Open Delegate Fallback Conductor",
+          "url": "../outputs/2026-12-07_delegate_fallback_conductor.html"
+        },
+        {
+          "label": "Open Deferred Close Timeline",
+          "url": "../outputs/2026-12-07_deferred_close_timeline.html"
+        }
+      ]
+    }
+  ]
+}
