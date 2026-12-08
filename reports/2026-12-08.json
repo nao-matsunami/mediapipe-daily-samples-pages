@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-08",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "マスクの意味と映像の時間を、UIの契約にする",
+  "headlineEn": "Turn mask meaning and video time into UI contracts",
+  "summary": "MediaPipe 1.3.0のカテゴリーマスク修正とTasks Webの映像入力契約を手がかりに、自作の最小試作2本でクラス整合性とフレーム予算を可視化します。",
+  "summaryEn": "Two original minimal prototypes make class-mask integrity and video frame budgets visible, inspired by MediaPipe 1.3.0 and Tasks Web guidance.",
+  "keyTopics": [
+    "MediaPipe 1.3.0はGPU Image Segmenterのカテゴリーマスクで、class indexの切り詰めとlive-stream float32処理を修正した。",
+    "Hand Landmarker WebのVIDEO経路は、単調なタイムスタンプでフレームを順番に処理する契約を示している。",
+    "ライブカメラのrequestAnimationFrameでは、video.currentTimeが変わった時だけ推論する公式パターンがある。",
+    "Web SamplesはVision、Audio、Decision、Retrieval、Textをブラウザ上のオンデバイスMLとして横断している。"
+  ],
+  "keyTopicsEn": [
+    "MediaPipe 1.3.0 fixes class-index and float32 category-mask handling in GPU Image Segmenter.",
+    "Tasks Web VIDEO calls use monotonic timestamps and ordered frames.",
+    "The Web loop gates inference on changed video.currentTime.",
+    "Official Web samples span browser-native on-device task families."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Mask Class Contract Lab",
+      "url": "../outputs/2026-12-08_mask_class_contract_lab.html"
+    },
+    {
+      "label": "Today's derivative: Frame Budget Pacer",
+      "url": "../outputs/2026-12-08_frame_budget_pacer.html"
+    },
+    {
+      "label": "Official MediaPipe 1.3.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official Hand Landmarker for Web",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "Official MediaPipe Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "1.3.0はGPU Image Segmenterのカテゴリーマスクでclass indexとfloat32 live-stream処理を修正しました。これは描画の小さな不具合ではなく、「どの番号が何を意味するか」と「その値をどう読むか」が体験に直結する話です。同じくWebのVIDEO処理は順序と単調時刻を求めます。本命ではマスクの意味、派生では時間順を利用者にも見える契約として試します。",
+      "bodyEn": "Mask labels and ordered video time are user-facing correctness contracts, not hidden rendering details.",
+      "links": [
+        {
+          "label": "Official MediaPipe releases",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は人物クラス、背景外れ値、不確実を別扱いにし、低信頼やクラス不一致では効果を外します。派生は1回の推論時間が予算を超えたら古い結果を見せず、最新フレーム待ちにします。どちらも、色や動きで推論の不確かさを飾るのでなく、キーボード・大きなボタン・元映像という代替へ確実に戻します。",
+      "bodyEn": "Show uncertainty as a safe fallback, not a decorative effect."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存候補はモデル版、ラベル表のhash、採用クラス、信頼度帯、フレーム時刻、推論時間、保留理由だけです。Image Segmenter、Hand/Pose Landmarker、Performance API、Web Worker、WebCodecs、Canvas/WebGPU、WebXRの代替UI、IndexedDBの端末別設定と組み合わせると、画像や生ランドマークを残さず品質を改善できます。",
+      "bodyEn": "Small local integrity and timing logs can improve quality without retaining camera content."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "実装時はモデルのラベル表と描画パレットを一緒に版管理し、maskの形式（category/confidence、RGBA/float32）を境界で正規化します。VIDEOはvideo.currentTimeの変更を検出してからperformance.now()の単調時刻で呼び、結果にframe/Task epochを付けます。処理超過時はキューを伸ばさず、最新フレーム優先・古い結果破棄・高リスク操作の保留を徹底します。",
+      "bodyEn": "Version label maps, normalize mask formats, tag epochs, bound queues, and prefer latest frames."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "1.3.0のImage Segmenter/Pose/HolisticのGPUマスク契約、Tasks Webのmodel/wasm資産、Web SamplesのVision実装、WebGPU画像変換、実機でのフレーム時間分布、WebCodecs/Workerへの切出し、カメラ終了とTask.closeの順序を追います。",
+      "bodyEn": "Watch GPU mask contracts, web assets, frame-time distributions, workers, and cleanup order."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「クラス番号を入替」を押すと、見た目がもっともらしくても効果を止める理由が分かります。次に派生で推論時間を34ms以上にして10フレーム流し、古い結果を積まず最新待ちへ移る様子を見てください。",
+      "bodyEn": "Trigger a class mismatch, then exceed the frame budget to compare safe holds."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 1.3.0リリース、Hand Landmarker Web、公式Web samples。設計: マスク意味と映像時間を別々の契約に分離。実装: Mask Class Contract LabとFrame Budget Pacer。次: 実Image Segmenter/Hand Landmarker、Worker、計測、ラベル自動検証、アクセシビリティ評価、端末テスト。",
+      "bodyEn": "Research, separate contracts, prototype, then connect live tasks, validation, metrics, and testing."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLは精度の数値だけでは完成しません。モデル出力の意味がずれた時、端末が遅い時、映像が止まった時に、何を表示せず何へ戻すかが信頼を決めます。マスクとフレームは、どちらも推論結果を人の操作へ渡す手前の境界です。",
+      "bodyEn": "Trust depends on what the UI refuses to show or commit under ordinary uncertainty."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Mask Class Contract Lab（outputs/2026-12-08_mask_class_contract_lab.html）は、疑似カテゴリーマスクのラベル整合性・信頼度・非表示を比較します。背景効果や安全ガイドを作る人が、誤った色付けを防ぐのに役立ちます。実用化には実Image Segmenter、ラベル表、形式正規化、描画計測、同意が必要です。派生 Frame Budget Pacer（outputs/2026-12-08_frame_budget_pacer.html）は、新規フレームだけを予算内で受理し、超過時は最新待ちへ切替えます。ジェスチャー/姿勢UIの実装者が古い結果による誤操作を減らすのに役立ちます。次は実VIDEO入力、epoch、Worker、代替操作を接続します。",
+      "bodyEn": "Mask Class Contract Lab protects semantic mask integrity; Frame Budget Pacer makes stale-frame avoidance tangible.",
+      "links": [
+        {
+          "label": "Open Mask Class Contract Lab",
+          "url": "../outputs/2026-12-08_mask_class_contract_lab.html"
+        },
+        {
+          "label": "Open Frame Budget Pacer",
+          "url": "../outputs/2026-12-08_frame_budget_pacer.html"
+        }
+      ]
+    }
+  ]
+}
