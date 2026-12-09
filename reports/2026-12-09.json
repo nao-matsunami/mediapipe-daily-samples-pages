@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-09",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "端末内音声を、同意と改訂可能な短い窓で扱う",
+  "headlineEn": "Handle on-device audio through consented, revisable short windows",
+  "summary": "MediaPipe Tasks Webの音声・WebGPU/CPU実行に関する一次情報を手がかりに、自作試作2本で入力同意と途中結果の確定を分離して可視化します。",
+  "summaryEn": "Two original prototypes separate consented audio admission from incremental-result commitment, informed by first-party MediaPipe Tasks Web material.",
+  "keyTopics": [
+    "MediaPipeの現行リリースでは、Web LLMのGemma 3N向け.wav音声入力と、Web AudioTranscriberのGPU/CPUフォールバックに関する更新が追える。",
+    "MediaPipe TasksのWebセットアップは、WebAssembly対応のモダンブラウザと、重い生成・検索・判断モデルにはWebGPU推奨という実行条件を示している。",
+    "MediaPipe TasksはVision、Text、Audio、Retrieval、Decisionを横断するため、音声の入力同意と出力確定をTask固有でなくUIの共通契約にできる。",
+    "公式リポジトリは、入力データをGoogleサーバーへ送らず端末上で処理する説明を掲載している。"
+  ],
+  "keyTopicsEn": [
+    "Current releases track Web audio input and GPU/CPU fallback work.",
+    "Tasks Web requires modern WebAssembly browsers and recommends WebGPU for heavier models.",
+    "Audio admission and output commitment can be shared UI contracts across task families.",
+    "MediaPipe documents on-device processing for task inputs."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Audio Consent Window",
+      "url": "../outputs/2026-12-09_audio_consent_window.html"
+    },
+    {
+      "label": "Today's derivative: Transcript Revision Latch",
+      "url": "../outputs/2026-12-09_transcript_revision_latch.html"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web setup",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/setup_web"
+    },
+    {
+      "label": "Official MediaPipe repository",
+      "url": "https://github.com/google-ai-edge/mediapipe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式リリースにはWeb LLMの音声入力、Web AudioTranscriberのGPU/CPU実行分岐、Tasks WebのWASM資産更新が並びます。音声を扱う時に重要なのは、モデルが動くかだけでなく、入力をいつ渡し、途中の文をいつ確定にしてよいかです。本命は入力側の短い同意窓、派生は出力側の改訂ラッチを試します。",
+      "bodyEn": "Audio UX needs both an admission boundary and a revision boundary.",
+      "links": [
+        {
+          "label": "Official releases",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は常時波形ではなく、許可→短い窓→端末内判定→終了を見える状態にします。派生は未確定語を黄色、確認済み部分を緑で表示し、低確信の途中文では保存・送信・操作を止めます。どちらも、音声を使えない時は字幕編集、キーボード、ボタンを同じ画面に残す設計です。",
+      "bodyEn": "Make temporary audio and draft words visibly temporary, with non-voice alternatives."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存候補は同意状態、窓の開始終了、VAD区間、Task/モデル版、実行delegate、処理時間、改訂回数、利用者の確定だけです。実音声を残さず、AudioTranscriber、LLM Inference、TextToSpeech、Performance API、Web Worker、WebGPU、IndexedDBの設定、Web Speechの代替入出力と組み合わせて、品質と説明責任を改善できます。",
+      "bodyEn": "Small local lifecycle logs can improve UX without retaining raw audio."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "実装ではgetUserMediaの許可とMediaStream停止をUI状態と一対一にし、VADで最小の音声区間だけをTaskへ渡します。WebGPU初期化・モデル取得・delegate失敗はCPUフォールバックや明示的な再試行に分けます。部分結果には時刻・発話区間・改訂番号を付け、確定は閾値だけでなく利用者の確認と取消可能性を持たせます。",
+      "bodyEn": "Bind mic lifecycle to UI state; tag partials and require reversible user confirmation."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "AudioTranscriberのWeb APIとdelegateフォールバック、Gemma 3N音声入力、Web TasksのWASM/モデル資産、公式samplesの音声UI、VADと音量正規化、Worker移送、Task.closeとMediaStream停止、字幕の多言語・アクセシビリティを追います。",
+      "bodyEn": "Watch audio APIs, fallback behavior, lifecycle cleanup, and accessible captions."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「入力を許可する」後に3秒の窓を開き、途中で許可を取り消してください。音声処理が状態として閉じるべき理由が見えます。次に派生で確信度を82%以下にして、もっともらしい部分結果が確定操作に使えないことを試してください。",
+      "bodyEn": "Open then revoke a short input window; then hold a plausible low-confidence partial."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式release、Tasks Web setup、公式repository。設計: 入力同意と出力確定を別境界にする。実装: Audio Consent WindowとTranscript Revision Latch。次: 実マイク/VAD/Task、delegate計測、訂正UI、削除方針、アクセシビリティ評価、実機テスト。",
+      "bodyEn": "Research, split boundaries, prototype, then connect live Tasks, metrics, review, and device tests."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "端末内処理は重要な選択肢ですが、利用者が理解できる境界を自動では作りません。音声を取得する境界と、言葉を確定させる境界の両方を操作可能にすると、低遅延・プライバシー・訂正可能性を一緒に扱えます。",
+      "bodyEn": "On-device processing still needs user-legible boundaries for capture and commitment."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Audio Consent Window（outputs/2026-12-09_audio_consent_window.html）は、明示的な許可、3秒の疑似音声窓、端末内判定、取消・消去を比較します。議事録、発話練習、補助音声コマンドを作る人が、入力範囲を利用者と共有するのに役立ちます。実用化には実マイク、VAD、AudioTranscriber/LLM、delegateフォールバック、字幕、保持期限が必要です。派生 Transcript Revision Latch（outputs/2026-12-09_transcript_revision_latch.html）は、部分結果の改訂と明示的な確定を分けます。字幕・音声メモ・補助会話で、途中語を誤送信しないのに役立ちます。次は実区間信頼度、編集、取消、言語切替を足します。",
+      "bodyEn": "Audio Consent Window scopes input; Transcript Revision Latch prevents premature output commitment.",
+      "links": [
+        {
+          "label": "Open Audio Consent Window",
+          "url": "../outputs/2026-12-09_audio_consent_window.html"
+        },
+        {
+          "label": "Open Transcript Revision Latch",
+          "url": "../outputs/2026-12-09_transcript_revision_latch.html"
+        }
+      ]
+    }
+  ]
+}
