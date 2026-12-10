@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-10",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "手の左右を、表示ではなく明示的な契約として扱う",
+  "headlineEn": "Treat hand laterality as an explicit contract, not a display detail",
+  "summary": "MediaPipe Tasks WebのHand Landmarkerと公式Webサンプルを参考に、推論入力・鏡像表示・左右コマンドを切り分けて検査する自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes separate inference input, mirrored display, and laterality commands, informed by MediaPipe Tasks Web hand examples.",
+  "keyTopics": [
+    "MediaPipeの公式Webサンプル群は、ブラウザ内でVision・Audio・TextなどのTasksを動かし、Hand Landmarkerでは両手の21個の3Dランドマークを扱う。",
+    "公式Webサンプル実装では、WebカメラのフレームをTaskへは非反転で渡し、ビデオとオーバーレイをCSSで鏡像表示する構成が参照できる。",
+    "左右ラベルは入力フレームが反転されたかで意味が変わり得るため、身体側・Task出力・画面側を別の概念として記録・説明する必要がある。",
+    "MediaPipe 1.3.0のJavaScript更新にはWeb Tasks関連のWASMと公開APIの変更が含まれ、ブラウザ実装の入力・表示・後始末の契約を継続確認する価値がある。"
+  ],
+  "keyTopicsEn": [
+    "Official web samples run Tasks in-browser and Hand Landmarker tracks 21 3D landmarks per hand.",
+    "The web samples can mirror the display in CSS while feeding non-mirrored frames to the Task.",
+    "Body side, Task output, and screen side need separate names when frames may be flipped.",
+    "MediaPipe 1.3.0 includes web-facing changes worth tracking with input/display lifecycle contracts."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Handedness Contract Console",
+      "url": "../outputs/2026-12-10_handedness_contract_console.html"
+    },
+    {
+      "label": "Today's derivative: Mirrored Command Preview",
+      "url": "../outputs/2026-12-10_mirrored_command_preview.html"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official Hand Landmarker Web sample README",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples/tree/main/examples/hand_landmarker/js"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    },
+    {
+      "label": "MediaPipe issue on handedness and mirroring",
+      "url": "https://github.com/google-ai-edge/mediapipe/issues/6376"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式のmediapipe-samples-webは、Taskをブラウザ内で実行する実装としてHand Landmarkerを含みます。公開実装ではWebカメラの入力自体を反転せず、表示用のvideoとoverlayをCSSで反転し得ます。この分離は自然な自撮り表示には便利ですが、UIが「画面左の手」だけを根拠にTaskのLeft/Rightを操作へ結びつけると意味がずれる余地を残します。",
+      "bodyEn": "A mirrored presentation can be useful without defining the semantics of model laterality.",
+      "links": [
+        {
+          "label": "Official Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        },
+        {
+          "label": "Handedness discussion",
+          "url": "https://github.com/google-ai-edge/mediapipe/issues/6376"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は身体側、推論入力、画面表示を三段に並べ、反転によって何が変わったかを一行で表示します。派生は「左手」よりも開く/閉じるなど左右を使わないジェスチャーの選択肢を見せ、左右を使う場合も大きなキーボード操作可能ボタンを同時に置きます。",
+      "bodyEn": "Show the contract and preserve a non-gesture route."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "実装時に蓄積する候補は、カメラの向き・回転・crop、入力反転、表示反転、Hand Landmarkerのhandedness/score、ランドマーク時刻、採用した操作、校正の結果だけです。生映像を保存せずに、Gesture Recognizer、Pose Landmarker、WebHIDのスイッチ、Web Speechの代替、IndexedDBの利用者設定、Performance API、Web Worker、XRの手空間へ組み合わせ、誤操作率を比較できます。",
+      "bodyEn": "Small configuration and outcome logs enable safer evaluation without retaining video."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "実装では推論へ渡す画像とCSS transformを別変数として保持し、結果にframe timestamp、入力の向き、表示の向き、利用者が確認した身体側を添えます。カメラ切替・resize・rotate時は校正を無効化し、低いscoreや未検出では前回の左右を推測で操作に使いません。Task.close、MediaStream停止、canvas消去も画面遷移と対にします。",
+      "bodyEn": "Treat input orientation and display transform as separate state; invalidate calibration at transitions."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Hand/Gesture LandmarkerのWeb APIと公式sample実装、左右・mirroringのドキュメント修正、カメラ切替、landmark score、RunningMode VIDEOの時刻、Task.closeとWorker cleanup、Safari/Firefox差、アクセシビリティと誤操作テストを追います。",
+      "bodyEn": "Watch handedness documentation, transitions, browser differences, and accessible fallback behavior."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で身体側を左手のまま、表示だけを鏡像に切り替えてください。画面の側とモデルラベルを混同する危険が見えます。次に派生で「身体側」と「画面側」を切り替え、鏡像変更後も操作の意味を説明できるか確かめます。",
+      "bodyEn": "Toggle display mirroring while holding the body-side assumption fixed, then compare command contracts."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式release、公式Web samples、Hand Landmarker sample、左右の課題議論。設計: 身体側/Task/画面側の分離。実装: Contract ConsoleとCommand Preview。次: 実Task・実カメラ、校正、信頼度ゲート、代替入力、端末テスト、利用者評価。",
+      "bodyEn": "Research, split the coordinate contract, prototype, then connect live tasks and evaluate."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "ランドマークは数値でも、利用者が受け取る「左」は画面・身体・カメラの三者で異なります。低遅延な端末内推論の価値を操作の安心につなげるには、推論精度だけでなく、この翻訳規則をUIに出す必要があります。",
+      "bodyEn": "Reliable interaction depends on making coordinate translation legible, not only accurate."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Handedness Contract Console（outputs/2026-12-10_handedness_contract_console.html）は、身体側・推論入力・表示反転を分け、Taskラベルと画面位置の一致を疑似検査します。左右の操作を持つ手順UIの制作者に役立ち、実用化には実Hand Landmarker、カメラ校正、端末別検証、誤操作の取消、代替操作が必要です。派生 Mirrored Command Preview（outputs/2026-12-10_mirrored_command_preview.html）は、左右を使う/使わないコマンド契約と大きなボタン代替を比較します。運動・料理・支援UIで、鏡像や利き手の差に強い操作を探るのに役立ちます。次は実Gesture Recognizer、信頼度ゲート、利用者設定、アクセシビリティ評価を足します。",
+      "bodyEn": "The main prototype checks laterality contracts; the derivative compares laterality-dependent and neutral commands.",
+      "links": [
+        {
+          "label": "Open Handedness Contract Console",
+          "url": "../outputs/2026-12-10_handedness_contract_console.html"
+        },
+        {
+          "label": "Open Mirrored Command Preview",
+          "url": "../outputs/2026-12-10_mirrored_command_preview.html"
+        }
+      ]
+    }
+  ]
+}
