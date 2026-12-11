@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-11",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "クリック指定を、マスク出力の前に利用者の意図として検査する",
+  "headlineEn": "Review click intent before treating a mask as output",
+  "summary": "MediaPipe Interactive Segmenterの公式WebサンプルとTasks Webの一次情報を参考に、点指定の意図とマスク境界の確認を分ける自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes separate point-intent review from mask-boundary review, informed by official Interactive Segmenter and Tasks Web materials.",
+  "keyTopics": [
+    "公式のMediaPipe Tasks Webサンプルは、Vision・Audio・TextなどのTaskをブラウザ内で動かし、Interactive Segmentationを含む多数のTaskを検証している。",
+    "Interactive SegmenterのWeb実装はクリック位置を画像座標として扱うため、パディングや表示倍率と実画像の座標を混同しない変換設計が重要になる。",
+    "MediaPipe 1.3.0はWeb向けWASMの更新と、Web Audio Transcriberの遅延close・VFS cleanupなど、推論だけでなく資源の後始末を含む実装改善を含む。",
+    "セグメンテーションの利用価値はモデルのマスクだけで決まらず、利用者が指定した対象意図、境界の用途適合、書き出し前の確認をUIに残すことで上がる。"
+  ],
+  "keyTopicsEn": [
+    "Official Tasks Web demos exercise many browser-resident tasks, including interactive segmentation.",
+    "Click points must be transformed from displayed coordinates to image coordinates deliberately.",
+    "MediaPipe 1.3.0 includes web-facing WASM and lifecycle cleanup updates.",
+    "Intent review and boundary suitability make mask output more useful in production."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Intent Seed Canvas",
+      "url": "../outputs/2026-12-11_intent_seed_canvas.html"
+    },
+    {
+      "label": "Today's derivative: Mask Boundary Lens",
+      "url": "../outputs/2026-12-11_mask_boundary_lens.html"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official Interactive Segmenter Web implementation",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/interactive-segmenter.ts"
+    },
+    {
+      "label": "Official MediaPipe releases",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式のmediapipe-samples-webにはInteractive Segmentationが含まれ、ブラウザ上で点指定とマスク推論を試せます。公式実装でもoffset座標はpadding edge基準で誤りやすいと注意されており、クリックをモデルへの単なる数値入力ではなく、画像座標へ変換する利用者の意図として設計する余地があります。",
+      "bodyEn": "Official web demos make point-guided segmentation tangible; display coordinates still need an explicit contract.",
+      "links": [
+        {
+          "label": "Official Tasks Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        },
+        {
+          "label": "Interactive Segmenter implementation",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/interactive-segmenter.ts"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は「欲しい対象へ足す点」と「混ざってほしくない領域を除く点」を色と記号で分け、推論する前に意図を読めるようにします。派生は得られた境界を良好・柔らか過ぎ・背景混入の3状態で比較し、スコア一つでは決めない最終確認を提案します。",
+      "bodyEn": "Separate positive and negative seeds, then make boundary review actionable."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存候補は、生画像ではなくseedの正規化座標、追加/除外の種別、表示倍率、選んだ品質状態、再指定回数、最終承認だけです。実装時はInteractive Segmenterのconfidence mask、OffscreenCanvas/Web Worker、Pointer Events、IndexedDBのローカル履歴、Web Share用の書き出し、LLMによる素材名候補、WebXRの空間ポインタと組み合わせられます。",
+      "bodyEn": "Normalized intent and review data can support local, privacy-aware iteration without retaining source pixels."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "表示DOMのクリック位置を、画像のobject-fit・crop・CSS transform・devicePixelRatioを加味して入力画像座標へ変換します。推論中は連打を束ね、古い結果を捨て、画像変更時はseedを無効化します。WASM Taskのclose、Worker停止、canvas参照破棄、不要なMediaStream停止を画面遷移と対にします。",
+      "bodyEn": "Map display coordinates deliberately; cancel stale results and close task resources at transitions."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Interactive SegmenterのWeb API、公式サンプルの座標処理、maskの型と閾値、WebGPU/CPUの差、WASMの更新、CORS・画像プライバシー、Safari/FirefoxのPointer Events、キーボード操作とスクリーンリーダーの代替、モデル更新時の境界比較を追います。",
+      "bodyEn": "Watch API behavior, coordinate handling, browser input differences, lifecycle, and accessible alternatives."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で対象の内側を2点、境界近くの不要な領域を1点指定してから確認してください。次に派生で「背景へはみ出し」を選び、書き出しを自動化せず再指定へ戻す理由を画面から説明できるか試します。",
+      "bodyEn": "Place positive and negative seeds, then compare a spill case before allowing handoff."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式Tasks WebとInteractive Segmenter実装、release。設計: 点指定を意図ログ、マスクを別レビューに分離。実装: Intent Seed CanvasとMask Boundary Lens。次: 実Task、画像座標変換、マスク表示、Undo、非破壊書き出し、アクセシビリティ、端末検証、利用者評価。",
+      "bodyEn": "Research, split intent from output review, prototype, then connect live tasks and evaluate."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "端末内推論は、画像を外へ出さず即座に候補を返せる強みがあります。ただし「何を選びたいか」はモデルが代わりに決められません。点指定の意味と境界の確認を見える形にしておくと、速度を誤った自動化ではなく安心してやり直せる対話へ変えられます。",
+      "bodyEn": "On-device speed is most useful when it preserves a visible, reversible human decision."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Intent Seed Canvas（outputs/2026-12-11_intent_seed_canvas.html）は、追加/除外seedと意図の明瞭さを可視化する動く最小試作です。現場点検、商品素材、授業の画像選択で、操作者が切り抜く対象を誤解なく伝えるのに役立ちます。実用化には実Interactive Segmenter、座標変換、Undo、キーボード入力、画像プライバシー説明が必要です。派生 Mask Boundary Lens（outputs/2026-12-11_mask_boundary_lens.html）は、境界の状態ごとに再指定・確認の次手を示します。素材制作や点検の担当者が、マスクを自動採用せず用途に照らして確認する助けになります。次は実マスク、アルファ合成、品質しきい値、最終承認を足します。",
+      "bodyEn": "The main prototype reviews seed intent; the derivative reviews boundary suitability before handoff.",
+      "links": [
+        {
+          "label": "Open Intent Seed Canvas",
+          "url": "../outputs/2026-12-11_intent_seed_canvas.html"
+        },
+        {
+          "label": "Open Mask Boundary Lens",
+          "url": "../outputs/2026-12-11_mask_boundary_lens.html"
+        }
+      ]
+    }
+  ]
+}
