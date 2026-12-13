@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-13",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "揺れる映像とGPUの読み出しを、利用者に説明できる推論契約へ変える",
+  "headlineEn": "Turn unstable video and GPU readback into an explainable inference contract",
+  "summary": "MediaPipe 1.4.0の分数フレームレート対応と、WebGPUテクスチャreadback不能時の明確化を手がかりに、入力ケイデンスとGPU結果の復旧説明を触って検証する自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes make frame cadence and GPU readback recovery policies inspectable, informed by MediaPipe 1.4.0.",
+  "keyTopics": [
+    "MediaPipe 1.4.0は映像処理で分数フレームレートを扱い、WebGPUテクスチャを直接readbackできない場合を明確に失敗させる更新を含む。",
+    "MediaPipe Tasks Webの公式サンプルは、ブラウザ内でVision・Audio・Text・Decision・RetrievalをCPU/GPUアクセラレーションとともに検証できる。",
+    "ライブWeb MLでは、推論速度だけでなく、時間列の揺らぎ、古い結果、GPU結果を読み出せない状態を利用者向けの選択肢に翻訳する必要がある。",
+    "公開アーカイブは公式デモの一覧ではなく、実装前の判断を操作して学べる自作最小サンプルを中心にする。"
+  ],
+  "keyTopicsEn": [
+    "MediaPipe 1.4.0 handles fractional video frame rates and clarifies failed direct WebGPU texture readback.",
+    "Official Tasks Web samples cover browser-based Vision, Audio, Text, Decision, and Retrieval.",
+    "Live Web ML needs an understandable policy for timing, stale output, and unreadable GPU results.",
+    "The archive prioritizes original decision prototypes over external-demo cards."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Frame Cadence Contract",
+      "url": "../outputs/2026-12-13_frame_cadence_contract.html"
+    },
+    {
+      "label": "Today's derivative: Readback Explanation Lens",
+      "url": "../outputs/2026-12-13_readback_explanation_lens.html"
+    },
+    {
+      "label": "Official MediaPipe 1.4.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe Web Vision README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "MediaPipe 1.4.0は、映像入力を整数fpsと決め打ちしないこと、WebGPUテクスチャを直接読めないときに曖昧な成功扱いをしないことを示します。ライブ推論では、その内部条件を利用者の時間感覚と復旧操作へつなぐ設計が重要です。",
+      "bodyEn": "The release turns timing and GPU capability into explicit product behavior.",
+      "links": [
+        {
+          "label": "MediaPipe 1.4.0 release notes",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+        },
+        {
+          "label": "Official Tasks Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は安定・29.97fps・揺らぎ・欠落という4つの入力時間列を選び、毎フレーム推論、時刻整列、間引き＋補間、最後の確定値保持を切替えるボードです。派生はGPU結果のreadbackが通常・延期・不可の3状態で、利用者への説明と次の選択肢を更新します。",
+      "bodyEn": "The main prototype exposes timing policy; the derivative translates GPU readback state into a recovery choice."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存するなら映像そのものではなく、入力時刻、推論開始・完了時刻、採用・破棄・保持の判定、GPU readback状態、fallback理由、利用者が選んだ復旧手段に絞れます。Pose／Hand Landmarker、Performance API、WebCodecs、WebGPU、Web Worker、IndexedDB、WebXRの空間的な品質表示、LLMによる作業ログ要約と組み合わせると、端末別の遅延や説明の分かりやすさを比較できます。",
+      "bodyEn": "Timing and recovery telemetry can combine with Tasks, WebCodecs, workers, local history, XR, and summaries."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "実装では入力に単調増加の時刻を持たせ、Taskの結果時刻と照合して古い結果を描画しません。揺らぐ入力には推論間引きと表示補間を分離し、欠落時は最後の確定値と品質状態を同時に示します。WebGPUはreadback可否を初期化・実行・出力で分けて捕捉し、期限付きの再試行からCPU fallbackへ移ります。",
+      "bodyEn": "Use monotonic timestamps, reject stale results, split inference throttling from display interpolation, and classify readback recovery."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "MediaPipe 1.4.xのWeb Task配布物とWebGPUヘルパー、Vision Taskのvideo時刻処理、ブラウザ別のWebGPU readback、WebCodecsとの時刻整列、低fpsカメラ、長時間セッションのメモリ、アクセシブルな品質通知、録画・保存への同意を追います。",
+      "bodyEn": "Watch Web task assets, timestamp behavior, browser readback, WebCodecs, long sessions, and accessible quality notices."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「29.97 fps」と「混雑・欠落」を切替え、fps表示だけではなく時刻整列・確定値保持という違う約束になることを見比べてください。次に派生で「readback不可」を選び、失敗コードではなくCPU fallbackや保存なし表示を選ばせる文面を確認します。",
+      "bodyEn": "Compare fractional and dropped cadence, then select unreadable readback to inspect the recovery language."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 1.4.0 releaseと公式Webサンプル。設計: 時刻・表示・復旧の契約を分ける。実装: Frame Cadence ContractとReadback Explanation Lens。次: 実Pose／Hand Landmarker、video入力、時刻計測、WebGPU判定、CPU fallback、端末試験、同意、ログ保持期間、利用者評価。",
+      "bodyEn": "Research, separate timing/display/recovery contracts, prototype, then connect live Tasks and evaluate."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "端末内MLの信頼性は、推論が一度成功することではなく、映像が揺れたとき、結果が古いとき、GPU出力を読めないときに、何が起きているかと次に何を選べるかを隠さないことから生まれます。時刻と復旧をUIに出すと、技術上の制約が協働の判断材料になります。",
+      "bodyEn": "Trust comes from making time and recovery visible, so constraints become collaborative decisions."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Frame Cadence Contract（outputs/2026-12-13_frame_cadence_contract.html）は、4種類の入力間隔から推論・表示の約束を切替える動く最小試作です。手話学習、リハビリ支援、現場映像の注釈において、教育者や運用担当がカメラ差を認識失敗と取り違えずに説明する助けになります。現在は疑似時間列の可視化で、実用化には実MediaPipe Task、実映像時刻、結果整列、計測、同意が必要です。派生 Readback Explanation Lens（outputs/2026-12-13_readback_explanation_lens.html）は、GPU結果を読む状態を通常・延期・不可で説明する試作です。検査画像の注釈やライブ字幕の品質表示で、技術担当と利用者が復旧手段を選ぶ助けになります。次は実WebGPUエラー分類、CPU fallback、再試行、アクセシブルな通知を足します。",
+      "bodyEn": "The main prototype makes cadence policy visible; the derivative makes GPU recovery language actionable.",
+      "links": [
+        {
+          "label": "Open Frame Cadence Contract",
+          "url": "../outputs/2026-12-13_frame_cadence_contract.html"
+        },
+        {
+          "label": "Open Readback Explanation Lens",
+          "url": "../outputs/2026-12-13_readback_explanation_lens.html"
+        }
+      ]
+    }
+  ]
+}
