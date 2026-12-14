@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-14",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "音声の途中結果と保存判断を、端末内で利用者と組み立てる",
+  "headlineEn": "Compose streaming speech and retention decisions locally with the user",
+  "summary": "MediaPipe Tasks WebのAudio Transcriber／Text to Speechと、1.3.0のWeb音声タスク改善を手がかりに、途中文字起こしの確定方針と共有前の伏せ字確認を操作できる自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes make streaming transcript commitment and pre-sharing redaction inspectable, informed by official MediaPipe Web audio work.",
+  "keyTopics": [
+    "公式MediaPipe Tasks Webサンプルは、ブラウザ内でAudio Transcriberとストリーミング再生を含むText to Speechを検証できる。",
+    "MediaPipe 1.3.0はWeb Audio TranscriberでWebGPU-to-CPU fallback、遅延close、VFS cleanupを追加しており、音声体験には性能だけでなく終了・回復の設計も必要である。",
+    "音声文字起こしの途中結果は、速く見せる・句で確定する・本人が確定するという異なる利用契約になりうる。",
+    "公開アーカイブの中心は外部デモ一覧ではなく、保存前の判断を自分で操作できる最小試作にする。"
+  ],
+  "keyTopicsEn": [
+    "Official Tasks Web samples include Audio Transcriber and streaming Text to Speech.",
+    "MediaPipe 1.3.0 added fallback and cleanup work for Web Audio Transcriber.",
+    "Partial transcripts require an explicit commitment contract.",
+    "This archive prioritizes original decision prototypes over external-demo cards."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Local Speech Turn Composer",
+      "url": "../outputs/2026-12-14_local_speech_turn_composer.html"
+    },
+    {
+      "label": "Today's derivative: Transcript Retention Gate",
+      "url": "../outputs/2026-12-14_transcript_retention_gate.html"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe 1.3.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.3.0"
+    },
+    {
+      "label": "Official MediaPipe Web Audio README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/audio/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Tasks Webサンプルは、音声を端末内で扱うAudio Transcriber、語ハイライトとストリーミング再生を含むText to Speechを並べています。1.3.0ではAudio TranscriberにWebGPU-to-CPU fallback、遅延close、VFS cleanupも加わりました。つまり音声UXは認識精度だけでなく、途中結果、復旧、終了を利用者にどう約束するかまでが実装対象です。",
+      "bodyEn": "Official Web audio examples and 1.3.0 cleanup work show that streaming UX includes commitment, recovery, and teardown.",
+      "links": [
+        {
+          "label": "Official Tasks Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        },
+        {
+          "label": "MediaPipe 1.3.0 release notes",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.3.0"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は同じ6語の入力を、即時に見せる／句で確定する／利用者が確定するの3契約で切替えるタイムラインです。派生は、共有・保存の前に不要な語を押して端末内表示に残すゲートです。前者は時間、後者は境界を扱い、どちらも『推論できた』を『送ってよい』に自動変換しません。",
+      "bodyEn": "The main prototype changes transcript commitment timing; the derivative changes the sharing boundary."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "残すなら音声そのものより、確定方針、途中語から確定語までの時間、訂正、伏せた種別、共有同意、保存期限、削除操作を最小限のイベントとして保存できます。Audio Transcriber、Text to Speech、Web Speech Synthesis、VAD、Web Worker、IndexedDB、WebCrypto、端末内LLMの要約、WebXRの作業手順、分析基盤を組み合わせれば、速度・訂正率・安心感を用途別に比較できます。",
+      "bodyEn": "Minimal interaction telemetry can combine with audio Tasks, local storage, crypto, summaries, and accessibility tools."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "ストリーム結果には単調増加の時刻と暫定・確定の別を持たせ、遅れて到着した語で確定文を巻き戻しません。停止時はTask、Worker/WebGPU、VFS、MediaStreamを所有関係に沿って閉じます。共有は既定でオフにし、テキストを最小化して、送信直前の確認・削除・保存期間を同じ画面に置きます。",
+      "bodyEn": "Timestamp partial and final results, close owned resources, default sharing off, and keep retention controls adjacent to export."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "MediaPipe 1.4.x以降のWeb Audio配布物、Audio TranscriberのCPU/GPU経路とメモリ、ストリームText to Speech、ブラウザのマイク・出力デバイス権限、VADと話者交替、オフラインモデル容量、日本語の訂正UX、アクセシブルな途中結果、データ保持規則を追います。",
+      "bodyEn": "Watch Web audio assets, device behavior, VAD, offline size, Japanese correction UX, accessibility, and retention rules."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で『即時に見せる』と『利用者が確定する』を切替え、同じ語列でも表示と記録の約束が変わることを見比べてください。次に派生で『新宿』『倉庫』『午前』を伏せ、共有候補が最小化されることを確認します。",
+      "bodyEn": "Compare immediate versus user-confirmed transcript commitment, then redact specific details before sharing."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式Webサンプルと1.3.0 release。設計: 時間上の確定と保存境界を分離。実装: Local Speech Turn ComposerとTranscript Retention Gate。次: 実Audio Transcriber、マイク、VAD、訂正、WebGPU/CPU回復、暗号化、同意、削除、利用者テスト。",
+      "bodyEn": "Research, separate timing from retention, prototype, then connect live audio and evaluate with users."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "端末内音声MLの価値は、クラウドへ送らないことだけでは決まりません。途中の言葉を誰がいつ読めるか、何を確定し、何を残さないかを利用者が選べるとき、低遅延の推論は安心して使える共同作業になります。",
+      "bodyEn": "Local processing becomes trustworthy when users control who sees partial words, when they commit, and what remains."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Local Speech Turn Composer（outputs/2026-12-14_local_speech_turn_composer.html）は、音声メモ・支援的会話入力・点検記録で、途中文字起こしをいつ確定表示するかを比較する動く試作です。利用者、支援者、記録担当が速さと訂正可能性を合意する助けになります。現在は疑似語列で、実用化にはMediaPipe Audio Transcriber、マイク許可、VAD、訂正、同意、破棄処理が必要です。派生 Transcript Retention Gate（outputs/2026-12-14_transcript_retention_gate.html）は、共有前に語を伏せて端末内に残す試作です。訪問支援、教育面談、点検メモで、話者と記録者が必要最小限だけを共有する助けになります。次は実文字起こし、暗号化、保存先権限、削除・監査を足します。",
+      "bodyEn": "The main prototype compares commitment timing; the derivative limits sharing before retention.",
+      "links": [
+        {
+          "label": "Open Local Speech Turn Composer",
+          "url": "../outputs/2026-12-14_local_speech_turn_composer.html"
+        },
+        {
+          "label": "Open Transcript Retention Gate",
+          "url": "../outputs/2026-12-14_transcript_retention_gate.html"
+        }
+      ]
+    }
+  ]
+}
