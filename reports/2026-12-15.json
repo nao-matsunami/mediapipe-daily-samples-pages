@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-15",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "手勢の認識結果を、実行前に利用者と合意する",
+  "headlineEn": "Agree on a gesture result before it becomes an action",
+  "summary": "MediaPipe Gesture RecognizerのWeb仕様とMediaPipe 1.4.0を参照し、手勢を即時実行へ直結させず、実行契約と左右の解釈を操作できる自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes make gesture-command commitment and handedness interpretation inspectable before an action fires.",
+  "keyTopics": [
+    "Gesture Recognizer Webは手勢分類、画像・世界座標の手ランドマーク、被写体基準の左右を返す。",
+    "WebのカメラループはVIDEOモードと単調増加タイムスタンプで各フレームを処理する設計である。",
+    "MediaPipe 1.4.0はWebの時刻精度とWebGPU周辺を改善しており、結果をUIでいつ採用するかの設計が重要になる。",
+    "公開アーカイブには公式デモの一覧ではなく、認識後の利用契約を試せる自作試作を中心に置く。"
+  ],
+  "keyTopicsEn": [
+    "Gesture Recognizer returns gestures, landmarks, and subject-handedness.",
+    "Web camera loops use VIDEO mode and monotonic timestamps.",
+    "MediaPipe 1.4.0 improves Web timing and WebGPU foundations.",
+    "The archive centers original interaction prototypes, not demo listings."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Gesture Command Contract",
+      "url": "../outputs/2026-12-15_gesture_command_contract.html"
+    },
+    {
+      "label": "Today's derivative: Handedness Mirror Audit",
+      "url": "../outputs/2026-12-15_handedness_mirror_audit.html"
+    },
+    {
+      "label": "Official Gesture Recognizer for Web",
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer/web_js"
+    },
+    {
+      "label": "Official MediaPipe 1.4.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Gesture Recognizerは、手勢カテゴリに加えて21点の手ランドマーク、世界座標、左右を出力します。WebカメラではVIDEOモードでフレームを処理しますが、認識できたことと、装置操作を実行してよいことは別です。1.4.0のWeb時刻精度改善も踏まえると、結果の鮮度・連続性・中止をUIの契約として表す余地があります。",
+      "bodyEn": "Gesture outputs are rich, but recognition and authorization to act are different contracts.",
+      "links": [
+        {
+          "label": "Official Gesture Recognizer for Web",
+          "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer/web_js"
+        },
+        {
+          "label": "MediaPipe 1.4.0 release",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は承認・次へ・停止の擬似結果を、即時、2回連続、長押し相当の3契約で扱い分けます。派生は通常映像と鏡像プレビューを切替え、被写体基準の左右を画面方向へ誤訳しない確認レンズです。前者は時間、後者は座標系を扱い、どちらも分類ラベルを操作命令に直結させません。",
+      "bodyEn": "The main prototype changes the temporal commitment; the derivative checks the coordinate-system translation."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存するなら生映像より、手勢候補、信頼度、連続回数、反転フラグ、選ばれた契約、実行・取消、利用者の訂正を最小イベントとして残せます。Hand Landmarker、Pose Landmarker、WebHID/Web Serial、Web Audio、WebXR、端末内のルールエンジン、IndexedDB、WebCrypto、アクセシビリティ設定と組み合わせ、作業手順や支援入力の誤作動率を用途別に見直せます。",
+      "bodyEn": "Minimal decision events can combine with landmark tasks, device APIs, local storage, and accessible feedback."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "Webではカメラの新しいフレームだけをVIDEO推論へ渡し、単調増加時刻を使います。各手勢に信頼度だけでなく時間窓・連続フレーム・クールダウン・取消を持たせ、停止は別の優先経路にします。左右は被写体基準であり、CSSや前処理の反転を明示的なメタデータとして結果と一緒に扱います。",
+      "bodyEn": "Process new video frames with monotonic timestamps, add temporal gates and cancellation, and retain mirror metadata with handedness."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "1.4.xのTasks Web配布物と時刻精度、WebGPU/COSの読み込み経路、Gesture Recognizerの閾値・許可リスト、鏡像カメラの実装差、両手と遮蔽、WebHID等の実行先、非接触入力の誤作動、視覚・聴覚・触覚フィードバック、カメラ権限と映像保持を追います。",
+      "bodyEn": "Watch Web packages, loading paths, gesture thresholds, mirror behavior, devices, feedback, and privacy."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「高信頼なら即時」と「2回連続」を切替え、同じ承認・次へでも操作の重みが変わることを比べてください。次に派生を鏡像へ切替え、画面の左と本人の左が一致しない状況で、手順書の語を「あなたの左手」に変えてみます。",
+      "bodyEn": "Compare instant and consecutive-confirmation policies, then check how mirror mode changes wording."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式Web Gesture Recognizer、1.4.0、公式Tasks Webサンプル。設計: 実行の時間契約と左右の座標契約を分離。実装: Gesture Command ContractとHandedness Mirror Audit。次: 実カメラ、モデル、個人化、フィードバック、停止、保存最小化、現場テスト。",
+      "bodyEn": "Research, separate commitment from coordinates, prototype, then connect live input and evaluate."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "手勢認識の価値は手を見分けることだけではありません。低遅延の分類を、誰が、どの確からしさで、どのくらい待てば行動にできるかという共同の約束に変えれば、非接触UIは速さと安心を両立しやすくなります。",
+      "bodyEn": "Low-latency classification becomes useful when people can negotiate when it turns into action."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Gesture Command Contract（outputs/2026-12-15_gesture_command_contract.html）は、工場のハンズフリー手順、支援入力、展示操作で、認識後に即時・連続・長押しのどれで実行するかを比較する動く試作です。作業者、支援者、展示運営者が誤作動と速度を話し合う助けになり、現状は疑似結果です。実用化にはGesture Recognizer、カメラ権限、閾値、停止、監査、利用者テストが必要です。派生 Handedness Mirror Audit（outputs/2026-12-15_handedness_mirror_audit.html）は、通常／鏡像の表示で左右の意味を点検します。作業教育者、療法士、遠隔支援者が誤った左右指示を防ぐ助けになり、次は実ランドマーク、反転フラグ、両手・遮蔽・音声案内を足します。",
+      "bodyEn": "The main sample negotiates execution policy; the derivative audits handedness under mirroring.",
+      "links": [
+        {
+          "label": "Open Gesture Command Contract",
+          "url": "../outputs/2026-12-15_gesture_command_contract.html"
+        },
+        {
+          "label": "Open Handedness Mirror Audit",
+          "url": "../outputs/2026-12-15_handedness_mirror_audit.html"
+        }
+      ]
+    }
+  ]
+}
