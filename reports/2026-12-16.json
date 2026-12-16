@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-16",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "セグメンテーションのマスクを、用途ごとの受け渡し判断へ変える",
+  "headlineEn": "Turn segmentation masks into purpose-specific handoff decisions",
+  "summary": "MediaPipe Image Segmenterと公式Tasks Webサンプル、1.3.0のマスク出力改善を参照し、マスクを採用・保留・再取得へ翻訳する自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes translate post-inference mask quality into adoption and handoff decisions.",
+  "keyTopics": [
+    "MediaPipe Tasks Webの公式サンプルは、ブラウザ内で動くVision・Audio・Textタスクを扱う。",
+    "Image Segmenterの出力は、見た目のマスクだけでなく、用途別の許容条件として扱う必要がある。",
+    "MediaPipe 1.3.0ではPose／HolisticのGPU RGBA8セグメンテーションマスクを正規化float32へ変換する修正が入った。",
+    "公開アーカイブの中心は公式デモの転載ではなく、マスクを採用する前後の判断を試す自作UIに置く。"
+  ],
+  "keyTopicsEn": [
+    "Official Tasks Web samples run vision, audio, and text tasks inside the browser.",
+    "Segmentation output needs purpose-specific acceptance criteria.",
+    "MediaPipe 1.3.0 corrected normalized float mask handling for GPU segmentation paths.",
+    "This archive centers original decision UI rather than an external-demo index."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Mask Adoption Ledger",
+      "url": "../outputs/2026-12-16_mask_adoption_ledger.html"
+    },
+    {
+      "label": "Today's derivative: Mask Handoff Cards",
+      "url": "../outputs/2026-12-16_mask_handoff_cards.html"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe 1.3.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.3.0"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web Vision README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Tasks Webサンプルは、Image SegmentationとInteractive Segmentationを含むブラウザ内実行の入口を提供します。一方で、推論が返したマスクを商品切り抜き、背景ぼかし、支援表示のどれに使えるかは別の問いです。1.3.0ではGPU由来のセグメンテーションマスクの正規化表現にも修正が入り、結果を表示だけでなく、品質・用途・受け渡し条件として明示する価値があります。",
+      "bodyEn": "Official Web samples expose segmentation; production still needs an acceptance decision for each use.",
+      "links": [
+        {
+          "label": "Official MediaPipe Tasks Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        },
+        {
+          "label": "MediaPipe 1.3.0 release",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.3.0"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は、境界のやわらかさ、背景漏れ、フレーム間の安定性を動かし、背景ぼかし・商品切り抜き・支援強調の用途別に採用／保留／再取得を示します。派生は同じ判断を、本人プレビュー、編集、書き出しの誰へ渡すかというカードに置き換えます。数値を絶対的な真実にせず、用途と人によって必要な確認が変わることを表現します。",
+      "bodyEn": "The main prototype evaluates a mask by use; the derivative turns it into a human handoff checklist."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "残すなら生画像そのものではなく、マスクの対象クラス、モデル版、閾値、輪郭・漏れ・時系列安定の要約、用途、採用／差し戻し、本人確認を最小イベントとして扱えます。Image SegmenterやInteractive Segmenterの実マスクに、Canvas、WebCodecs、IndexedDB、WebCrypto、アクセシビリティの音声案内、編集ソフトへの注釈、WebXRの前景表現を組み合わせると、再編集と監査を両立しやすくなります。",
+      "bodyEn": "Minimal quality and decision events can combine with real masks, browser media APIs, local storage, and accessible feedback."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "本番ではTaskが返すconfidence/category maskを画像の向き・サイズと対応づけ、用途別に輪郭距離、背景混入、フレーム間IoU、処理遅延を測ります。GPUからCPUへ読む経路とマスクの型・範囲を固定し、プレビュー用の低い閾値と書き出し用の厳しい閾値を分けます。元画像とマスクは原則端末内で扱い、保存と共有は利用者の明示的な確認後に限定します。",
+      "bodyEn": "Bind mask outputs to image geometry, measure boundary/leak/temporal quality, and separate preview and export thresholds."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks Web配布物とVision APIの更新、GPU／WebGPUのreadbackとmask型、Image／Interactive Segmenterのモデル更新、複数人物・髪・半透明物・逆光での輪郭、縦横比・回転、フレーム落ち、端末内保存、同意の取り消し、アクセシビリティの説明を追います。",
+      "bodyEn": "Watch Web package changes, GPU readback, difficult boundaries, orientation, retention, consent, and accessibility."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「商品切り抜き」を選び、背景漏れを増やして採用から再取得へ変わる地点を見てください。次に「背景ぼかし」へ替え、同じマスクでも用途が違えば許容範囲が変わることを比べます。派生では本人確認だけを済ませてプレビューへ渡し、書き出しには輪郭・漏れ・時間的安定も必要になる差を確認します。",
+      "bodyEn": "Compare acceptance thresholds across cutout, blur, preview, and export paths."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 公式Tasks Webサンプル、Web Vision README、1.3.0リリース。設計: マスク品質を用途別採用と人への受け渡しへ分離。実装: Mask Adoption LedgerとMask Handoff Cards。次: 実Image Segmenter、実測、端末内プレビュー、編集差し戻し、同意、現場テスト。",
+      "bodyEn": "Research, separate acceptance from handoff, prototype, then connect real segmentation and evaluate."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "セグメンテーションは対象を切り出す技術ですが、実際に問われるのは「この輪郭で、誰が、何のために、次の工程へ進めてよいか」です。品質値を採点表で終わらせず、目的と責任のある小さな会話へ変えると、Web MLはより安全に制作や支援へ入れます。",
+      "bodyEn": "Mask quality becomes useful when it is tied to purpose, responsibility, and an explicit next step."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Mask Adoption Ledger（outputs/2026-12-16_mask_adoption_ledger.html）は、ECの商品切り抜き、オンライン講座の背景ぼかし、見やすさを補う強調表示で、マスクを採用・保留・再取得のどれにするかを比べる動く試作です。撮影・編集・支援の担当者が用途別の品質を説明できる点で役立ち、現状は擬似値です。実用化にはImage Segmenter、実画像での品質測定、用途別閾値、同意、保存制御が必要です。派生 Mask Handoff Cards（outputs/2026-12-16_mask_handoff_cards.html）は、本人プレビュー、編集、書き出しの受け渡しごとに必要な確認を可視化します。被写体本人と制作チームが次工程の不足を共有する助けになり、次は実マスク、フレーム番号、承認・差し戻し、端末内同意記録を足します。",
+      "bodyEn": "The main sample chooses adoption by use; the derivative makes requirements visible at each human handoff.",
+      "links": [
+        {
+          "label": "Open Mask Adoption Ledger",
+          "url": "../outputs/2026-12-16_mask_adoption_ledger.html"
+        },
+        {
+          "label": "Open Mask Handoff Cards",
+          "url": "../outputs/2026-12-16_mask_handoff_cards.html"
+        }
+      ]
+    }
+  ]
+}
