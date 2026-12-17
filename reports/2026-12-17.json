@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-17",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "Web MLの資産取得を、端末内の約束として設計する",
+  "headlineEn": "Design Web ML artifact loading as a local-device promise",
+  "summary": "MediaPipe 1.4.0のTasks Web向けCross-Origin Storageと公式Webサンプルを参照し、Wasm・モデルの取得、検証、保存、同意を説明する自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes make Web ML artifact loading, verification, local retention, and consent visible.",
+  "keyTopics": [
+    "MediaPipe 1.4.0は、Tasks WebのWasm・モデルローダーが大きな資産をクロスオリジンで確認・キャッシュできる、オプトインのCross-Origin Storage支援を追加した。",
+    "公式MediaPipe Tasks WebサンプルはVision、Audio、Textなどをブラウザ内で動かし、各タスクのUI検証も行っている。",
+    "Web Vision READMEは、入力処理が端末上で行われ、Googleサーバーへ入力を送らないと説明している。",
+    "公開アーカイブでは公式デモの一覧でなく、資産の取得・保存・削除を利用者へどう説明するかを試す自作UIを中心にする。"
+  ],
+  "keyTopicsEn": [
+    "MediaPipe 1.4.0 adds opt-in Cross-Origin Storage support for Tasks Web artifacts.",
+    "Official Web samples exercise browser-resident vision, audio, and text tasks.",
+    "Tasks Web Vision documentation describes on-device input processing.",
+    "This archive centers original loading and retention UI rather than an external-demo list."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Artifact Route Studio",
+      "url": "../outputs/2026-12-17_artifact_route_studio.html"
+    },
+    {
+      "label": "Today's derivative: Cache Consent Ledger",
+      "url": "../outputs/2026-12-17_cache_consent_ledger.html"
+    },
+    {
+      "label": "Official MediaPipe 1.4.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web Vision README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "MediaPipe 1.4.0は、Tasks WebのWasmとモデルローダーが大きな資産をクロスオリジンで確認・キャッシュするためのオプトイン機構を加えました。公式Webサンプルは実際のタスクをブラウザで試す入口ですが、現場では「今取得するのか」「端末に何を残すのか」「オフラインなら何を言うのか」が体験を決めます。推論前の資産経路も、利用者へ説明できるインタラクションとして扱うのが面白い点です。",
+      "bodyEn": "Tasks Web artifact caching makes the loading path itself a product decision.",
+      "links": [
+        {
+          "label": "MediaPipe 1.4.0 release",
+          "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+        },
+        {
+          "label": "Official Web samples",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は回線、容量、保存許可、完全性確認を変え、初回取得・検証済み再利用・オフライン待機のどれを選ぶかを即座に示します。派生はWasm、モデル、設定を別々に残す選択へ分解し、速さと保存を同時に可視化します。ローディングスピナーではなく、利用者が断れる約束を画面にします。",
+      "bodyEn": "Make loading a set of explicit choices rather than a spinner."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "残すのはカメラ映像ではなく、モデル版、Wasm版、ハッシュ照合結果、取得元、容量、保存・削除・再取得の同意イベント、delegate互換性、待機時間の要約に絞れます。MediaPipe FilesetResolver、Service Worker、Cache Storage／COS、StorageManager、WebCrypto、ネットワーク情報、IndexedDB、アクセシブルな音声案内、管理者向け監査ログを組み合わせると、端末内推論の透明性と復旧性を両立できます。",
+      "bodyEn": "Keep minimal artifact and consent events, then combine them with browser storage, integrity, and accessibility APIs."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "本番ではMediaPipeの実Wasm・モデルURLを固定し、版とSHA-256等の完全性情報、CORS、Cache-Control、ストレージ上限、失効・削除を設計します。取得失敗時はCPUフォールバックや機能を縮めた説明へ移り、無限リトライを避けます。入力は端末内で扱うという説明と、資産・設定の保存範囲を混同しないことが重要です。",
+      "bodyEn": "Pin artifacts, verify integrity, plan expiry and fallback, and distinguish local input processing from artifact retention."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks Web配布物とCOS APIの更新、Wasm・モデルのキャッシュ失効、WebGPU／CPU切替、オフライン時の失敗表示、容量圧迫、共有端末の削除、モデル更新時の互換性、ブラウザごとのストレージ制限、アクセシビリティ通知を追います。",
+      "bodyEn": "Watch artifact delivery, storage eviction, fallback, shared-device cleanup, and accessibility."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「初回取得」のまま回線を下げるか保存許可を外し、なぜ起動・保留・一時利用が変わるかを見てください。次に「検証済み再利用」を選び、完全性確認を外します。派生ではモデルだけを外して、何を残せば次回の速さが変わるかを比べます。",
+      "bodyEn": "Compare first load, verified reuse, and selective retention."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: 1.4.0リリース、Tasks Web公式サンプル、Web Vision README。設計: 推論前の資産経路と保存同意を分離。実装: Artifact Route StudioとCache Consent Ledger。次: 実FilesetResolver、実ストレージ、完全性照合、削除、失効、低速回線・共有端末テスト。",
+      "bodyEn": "Research, separate routing from retention, prototype, then attach real loaders and storage tests."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "端末内推論は、データが外に出ないという一文だけで終わりません。実行のために取得する資産、端末に残す版、次回の速さ、消せることまでを一つの約束として示せれば、Web MLは「勝手に重いページ」から、利用者が選べる道具へ近づきます。",
+      "bodyEn": "On-device ML earns trust when loading, retention, speed, and deletion are visible promises."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Artifact Route Studio（outputs/2026-12-17_artifact_route_studio.html）は、学校の共有端末、オフラインPWA、低速回線の支援ツールで、Wasm・モデルをいつ取得・照合・保存して推論を始めるかを説明する動く試作です。Web ML担当者と利用者が待機や保存を合意できる点で役立ち、現状は擬似条件です。実用化にはMediaPipe実資産、FilesetResolver、COSまたはService Worker、ハッシュ、削除・失効、同意撤回が必要です。派生 Cache Consent Ledger（outputs/2026-12-17_cache_consent_ledger.html）は、Wasm・モデル・設定をどこまで端末に残すかを選べます。共有端末の利用者と運用者が、次回の速さと残さない権利を比べる助けになり、次は実ストレージ容量、削除完了確認、モデル更新、アクセシブルな通知を足します。",
+      "bodyEn": "The main sample routes artifacts; the derivative makes selective local retention legible.",
+      "links": [
+        {
+          "label": "Open Artifact Route Studio",
+          "url": "../outputs/2026-12-17_artifact_route_studio.html"
+        },
+        {
+          "label": "Open Cache Consent Ledger",
+          "url": "../outputs/2026-12-17_cache_consent_ledger.html"
+        }
+      ]
+    }
+  ]
+}
