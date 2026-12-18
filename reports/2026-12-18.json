@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-18",
+  "category": "MediaPipe / Google AI Edge / MediaPipe Tasks / Web ML",
+  "headline": "顔の推定を、利用者が確かめられる意図に留める",
+  "headlineEn": "Keep facial inference as user-verifiable intent",
+  "summary": "Face Landmarkerのランドマーク・blendshape・変換行列を参考に、表情を感情として断定せず、候補表示と確認へ変換する自作試作2本を追加します。",
+  "summaryEn": "Two original prototypes turn Face Landmarker-like signals into confirmable intent rather than emotional claims.",
+  "keyTopics": [
+    "Face Landmarkerは3D顔ランドマーク、blendshapeスコア、エフェクト描画用の変換行列を返す。",
+    "WebではGPU delegate、VIDEOモード、requestAnimationFrameを組み合わせて連続入力を処理できる。",
+    "公式Tasks Webサンプルは、ブラウザ内で動くVision・Audio・Textのタスク群を公開している。",
+    "公開アーカイブの中心は外部デモでなく、推定をどう確認可能な操作へ変換するかを試す自作UIにする。"
+  ],
+  "keyTopicsEn": [
+    "Face Landmarker outputs 3D landmarks, blendshape scores, and transforms.",
+    "Web video uses VIDEO mode and requestAnimationFrame.",
+    "Official samples run Tasks in the browser.",
+    "The archive centers original interaction design."
+  ],
+  "links": [
+    {
+      "label": "Today's main sample: Expression Intent Console",
+      "url": "../outputs/2026-12-18_expression_intent_console.html"
+    },
+    {
+      "label": "Today's derivative: Intent Hold Strip",
+      "url": "../outputs/2026-12-18_intent_hold_strip.html"
+    },
+    {
+      "label": "Official Face Landmarker for Web",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker?tab=Web"
+    },
+    {
+      "label": "Official MediaPipe Tasks Web samples",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Official MediaPipe 1.4.0 release",
+      "url": "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "Face Landmarkerは478点の3Dランドマーク、52個のARKit expression blendshape、変換行列を返し、フィルタ、エフェクト、アバターに使えます。面白さは、数値そのものではなく、数値を何の表現に採用するかを設計できることです。笑顔らしい値を感情や本人属性の断定へ短絡させず、利用者が見て止められる候補へ留めると、創作と補助の両方に使いやすくなります。",
+      "bodyEn": "The value lies in designing how a signal becomes an accountable expression.",
+      "links": [
+        {
+          "label": "Face Landmarker Web documentation",
+          "url": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker?tab=Web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "本命は用途を字幕候補、アバター、操作提案に切り替え、同じ疑似blendshape値でも採用ルールを変えます。派生は直近12フレームを帯として見せ、短い揺れではなく連続した信号だけを確認候補にします。どちらも推定から自動実行へ直行させず、確認、保留、取り消しを表現の一部にします。",
+      "bodyEn": "Use confirmation, hold, and undo as parts of expression."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "保存対象は映像ではなく、短期のblendshape要約、採用した閾値、利用目的、確認・取消イベント、fps、顔検出の有無に絞れます。Face Landmarker、Web Audioの確認音、WebHIDやキーボードの明示決定、アクセシブルなライブリージョン、WebXRアバター、ローカル設定用IndexedDBを組み合わせると、個人に合わせつつデータを増やし過ぎない制作フローを試せます。",
+      "bodyEn": "Store small interaction summaries, then pair them with consentful local controls."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "Web実装ではFilesetResolverとFaceLandmarkerを初期化し、VIDEOモードで単調増加タイムスタンプを渡します。同期的な推論は描画を止め得るため、フレーム選択、低頻度化、delegate切替、顔なし時のクリアを設計します。blendshapeは確率や感情の真実値ではなくモデル出力として扱い、閾値を本人が調整・無効化できるようにします。",
+      "bodyEn": "Treat blendshapes as model outputs, not emotional truth, and make thresholds controllable."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "Tasks WebのFace Landmarker更新、WebGPU/CPUの挙動、カメラ権限、FPS低下、複数顔、鏡像と左右、照明・遮蔽時の復帰、個人校正、アクセシビリティの代替入力、保存しない設定、公式Webサンプルのテスト構成を追います。",
+      "bodyEn": "Watch performance, consent, multi-face behavior, calibration, and accessible alternatives."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "本命で「操作を提案」にし、口角の推定と連続フレームを上げてください。候補が出ても自動実行しないことを確かめられます。次に派生で保持フレームを増やし、揺れる入力を試すと、しきい値だけでは誤操作を避け切れない理由が見えます。",
+      "bodyEn": "Compare a high instantaneous value with a sustained, confirmable signal."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "調査: Face Landmarker Web、公式Tasks Webサンプル、1.4.0リリース。設計: 表情推定と意図の断定を分離。実装: Expression Intent ConsoleとIntent Hold Strip。次: 実カメラ入力、個人校正、顔なし復帰、確認入力、アクセシビリティ評価、低fps試験。",
+      "bodyEn": "Research, separate signal from claim, prototype, then attach camera and evaluation."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "Web MLの顔表現は、精度だけでなく、誰が何を意味づけ、いつ止められるかで信頼が決まります。ランドマークやblendshapeを創作の素材として楽しみながらも、利用者が確認できる時間と出口を残すことで、表現はより広い人に開かれます。",
+      "bodyEn": "Trust comes from who interprets a signal and how easily they can stop it."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 Expression Intent Console（outputs/2026-12-18_expression_intent_console.html）は、会議支援、配信アバター、補助UIで、表情らしい推定を字幕候補・アバター変化・操作提案にどう限定するかを試せます。設計者と利用者が誤解や意図しない操作を減らせる点で役立ちます。現在は疑似値と確認ルールのUIで、実用化にはFace Landmarker、カメラ許可、個人校正、オプトイン、代替入力が必要です。派生 Intent Hold Strip（outputs/2026-12-18_intent_hold_strip.html）は、短い揺れを12フレームで可視化して確認候補を出し、取り消せます。ハンズフリー補助やアバター操作でノイズを減らす助けになり、次は実結果、時間正規化、顔喪失時のクリア、明示確認を足します。",
+      "bodyEn": "The main routes expressive signals by use; the derivative tests temporal hold and undo.",
+      "links": [
+        {
+          "label": "Open Expression Intent Console",
+          "url": "../outputs/2026-12-18_expression_intent_console.html"
+        },
+        {
+          "label": "Open Intent Hold Strip",
+          "url": "../outputs/2026-12-18_intent_hold_strip.html"
+        }
+      ]
+    }
+  ]
+}
