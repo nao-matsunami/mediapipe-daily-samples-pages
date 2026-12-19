@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手の位置から確認操作までを設計する | 2026-12-19</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; color: #f4fbff; background: #071014; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, rgba(81, 214, 157, .14), transparent 38%), linear-gradient(315deg, rgba(95, 166, 255, .12), transparent 42%), #071014; }
+    main { width: min(1160px, 100%); margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; justify-content: space-between; gap: 18px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid rgba(194, 244, 224, .18); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: 0; }
+    h2, h3 { letter-spacing: 0; }
+    p, li { color: #b8c8c3; line-height: 1.7; }
+    a { color: #8df2c8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 22px; }
+    .card, .block { border: 1px solid rgba(194, 244, 224, .18); background: rgba(9, 18, 22, .78); padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+    .date { color: #8df2c8; font-size: .82rem; text-transform: uppercase; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+    .badge { border: 1px solid rgba(141, 242, 200, .32); color: #f4fbff; background: rgba(141, 242, 200, .09); padding: 4px 8px; font-size: .72rem; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .actions a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 11px; text-decoration: none; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
+    .sample-list { display: grid; gap: 8px; margin-top: 12px; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
+    .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
+    iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
+    .sample-frame { margin-top: 18px; }
+    .en { color: #8fa39d; }
+    .link-list { padding-left: 20px; }
+    @media (max-width: 700px) { header { align-items: start; flex-direction: column; } main { padding-inline: 14px; } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
+<body>
+  <main>
+    <header><div><p class="meta"><span class="date">2026-12-19</span><span class="badge">MediaPipe / Google AI Edge / Web ML</span></p><h1>手の位置から確認操作までを設計する</h1><p class="en">Designing hand position and confirmation</p><p>手の位置による案内と、つまみ開始の確認を試す自作サンプル。</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/2026-12-19_hand_zone_guide.html">代表サンプルを開く</a></div></header><section class="block" id="samples"><h2>この日のサンプル 2本</h2><p>選んで開けます。レポートはプレビューの下にあります。</p><div class="sample-list"><a href="../outputs/2026-12-19_hand_zone_guide.html"><span>MediaPipe</span>手の位置で選ぶ案内ボード</a><a href="../outputs/2026-12-19_pinch_confirmation.html"><span>MediaPipe</span>つまんで確認するカウンター</a></div></section><section class="sample-frame"><iframe src="../outputs/2026-12-19_hand_zone_guide.html" title="手の位置で選ぶ案内ボード"></iframe></section><section class="block"><h2>今日の重要トピック</h2><ol><li>Hand Landmarkerは手のランドマークを画像や動画から検出する。<p class="en">Hand Landmarker detects hand landmarks.</p></li><li>公式Webデモはブラウザ内で手や姿勢などを扱う。<p class="en">Official demos run in the browser.</p></li><li>領域選択と確認操作を分けると入力の意味を検討しやすい。<p class="en">Separate targeting and confirmation.</p></li></ol><ul class="link-list"><li><a href="../outputs/2026-12-19_hand_zone_guide.html" target="_blank" rel="noreferrer">手の位置で選ぶ案内ボード</a></li><li><a href="../outputs/2026-12-19_pinch_confirmation.html" target="_blank" rel="noreferrer">つまんで確認するカウンター</a></li><li><a href="https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md" target="_blank" rel="noreferrer">Official Vision Tasks README</a></li><li><a href="https://google-ai-edge.github.io/mediapipe-samples-web/" target="_blank" rel="noreferrer">Official Web demos</a></li><li><a href="https://github.com/google-ai-edge/mediapipe-samples-web" target="_blank" rel="noreferrer">Official samples source</a></li></ul></section><section class="block"><h2>注目事例と何が面白いか</h2><p class="en">Notable example and why it matters</p><p>公式Webデモは両手の21点を追跡します。点を描くだけでなく位置と確認を分けると、展示の案内操作を検討できます。</p><p class="en">See the Japanese description for the prototype and its next steps.</p><ul class="link-list"><li><a href="https://example.com" target="_blank" rel="noreferrer">Official source</a></li></ul></section><section class="block"><h2>表現・インタラクションのアイデア</h2><p class="en">Expression and interaction idea</p><p>位置で候補を示し、派生試作ではつまみの開始を確認に使います。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>サンプルデータの可能性と組み合わせ</h2><p class="en">Possibilities unlocked by sample data and combinations</p><p>位置と確認回数を匿名の集計に組み合わせれば、領域設計の改善に使えます。保存は実装していません。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>制作に使えそうな技術メモ</h2><p class="en">Production note</p><p>既存の live-hand-input.mjs はVIDEOモードで人差し指と親指の距離を取得します。モデルとWasmの取得、カメラ許可が必要です。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>明日以降ウォッチする対象</h2><p class="en">Watch next</p><p>手の遮蔽、端末性能、異なる手の大きさによる検出の安定性。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>試すならこれ</h2><p class="en">If you try one thing</p><p>まずクリックで動作を確かめ、次にカメラで手を映して試します。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>進行マップ</h2><p class="en">Progress map</p><p>位置選択→確認→個人差に応じた調整→実環境評価。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>俯瞰メモ</h2><p class="en">Bird's-eye memo</p><p>推論結果は操作の素材であり、利用者が確認できる表示と取り消しが必要です。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section><section class="block"><h2>今日のミニ試作候補</h2><p class="en">Today's mini prototype candidate</p><p>本命 outputs/2026-12-19_hand_zone_guide.html は展示案内の３領域を位置で選びます。案内担当者が非接触メニューの設計を試せます。次は境界の安定化と音声案内。派生 outputs/2026-12-19_pinch_confirmation.html はつまみ開始を数え、展示制作者が連続誤入力対策を検討できます。次は個人差に応じた閾値調整と確認音。どちらもクリックと実カメラに対応し、実用化には実環境評価が必要です。</p><p class="en">See the Japanese description for the prototype and its next steps.</p></section>
+  </main>
+</body>
+</html>

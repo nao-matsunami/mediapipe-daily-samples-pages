@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-19",
+  "category": "MediaPipe / Google AI Edge / Web ML",
+  "headline": "手の位置から確認操作までを設計する",
+  "headlineEn": "Designing hand position and confirmation",
+  "summary": "手の位置による案内と、つまみ開始の確認を試す自作サンプル。",
+  "summaryEn": "Two original hand interaction prototypes.",
+  "keyTopics": [
+    "Hand Landmarkerは手のランドマークを画像や動画から検出する。",
+    "公式Webデモはブラウザ内で手や姿勢などを扱う。",
+    "領域選択と確認操作を分けると入力の意味を検討しやすい。"
+  ],
+  "keyTopicsEn": [
+    "Hand Landmarker detects hand landmarks.",
+    "Official demos run in the browser.",
+    "Separate targeting and confirmation."
+  ],
+  "links": [
+    {
+      "label": "手の位置で選ぶ案内ボード",
+      "url": "../outputs/2026-12-19_hand_zone_guide.html"
+    },
+    {
+      "label": "つまんで確認するカウンター",
+      "url": "../outputs/2026-12-19_pinch_confirmation.html"
+    },
+    {
+      "label": "Official Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    },
+    {
+      "label": "Official Web demos",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "Official samples source",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Webデモは両手の21点を追跡します。点を描くだけでなく位置と確認を分けると、展示の案内操作を検討できます。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps.",
+      "links": [
+        {
+          "label": "Official source",
+          "url": "https://example.com"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "位置で候補を示し、派生試作ではつまみの開始を確認に使います。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "位置と確認回数を匿名の集計に組み合わせれば、領域設計の改善に使えます。保存は実装していません。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "既存の live-hand-input.mjs はVIDEOモードで人差し指と親指の距離を取得します。モデルとWasmの取得、カメラ許可が必要です。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "手の遮蔽、端末性能、異なる手の大きさによる検出の安定性。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "まずクリックで動作を確かめ、次にカメラで手を映して試します。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "位置選択→確認→個人差に応じた調整→実環境評価。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "推論結果は操作の素材であり、利用者が確認できる表示と取り消しが必要です。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 outputs/2026-12-19_hand_zone_guide.html は展示案内の３領域を位置で選びます。案内担当者が非接触メニューの設計を試せます。次は境界の安定化と音声案内。派生 outputs/2026-12-19_pinch_confirmation.html はつまみ開始を数え、展示制作者が連続誤入力対策を検討できます。次は個人差に応じた閾値調整と確認音。どちらもクリックと実カメラに対応し、実用化には実環境評価が必要です。",
+      "bodyEn": "See the Japanese description for the prototype and its next steps."
+    }
+  ]
+}
