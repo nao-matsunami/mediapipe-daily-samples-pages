@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-20",
+  "category": "MediaPipe",
+  "headline": "手のポインターの揺れと復帰を設計する",
+  "headlineEn": "Designing hand pointer stability and recovery",
+  "summary": "模擬入力で平滑化と追跡消失からの復帰を検証する自作試作２本。",
+  "summaryEn": "Two original prototypes explore smoothing and tracking recovery using simulated input.",
+  "keyTopics": [
+    "Hand Landmarkerの手の座標",
+    "平滑化と遅延のバランス",
+    "追跡消失時の復帰案内"
+  ],
+  "keyTopicsEn": [
+    "Hand landmarks",
+    "Smoothing and latency",
+    "Recovery after tracking loss"
+  ],
+  "links": [
+    {
+      "label": "手のポインター安定化ラボ",
+      "url": "../outputs/2026-12-20_pointer_smoothing.html"
+    },
+    {
+      "label": "追跡途切れの復帰ガイド",
+      "url": "../outputs/2026-12-20_tracking_recovery.html"
+    }
+  ],
+  "research": [
+    {
+      "label": "公式 Hand Landmarker Web sample",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/hand_landmarker/js/README.md"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "MediaPipe Tasks Web Vision",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式Web例は画像とカメラから手のランドマークを検出でき、入力条件を比較できる点が面白い。",
+      "bodyEn": "See the Japanese report for the prototype details.",
+      "links": [
+        {
+          "label": "公式 Hand Landmarker Web sample",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/hand_landmarker/js/README.md"
+        },
+        {
+          "label": "公式 Web デモ",
+          "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+        },
+        {
+          "label": "MediaPipe Tasks Web Vision",
+          "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "平滑化後の点と元の点を重ねて遅れと揺れを比較。派生案として追跡途切れの復帰案内を作った。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "模擬座標と状態の時系列を実機のHand Landmarker結果や可視化と組み合わせ、遅延と操作成功率を評価できる。保存は本人の同意と保持期間の設計が必要。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "平滑化は前回値に入力との差の一定割合を加える。実入力では座標系、フレーム間隔、検出消失時の処理を揃える。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "端末性能別の追従遅延、低照度、手の遮蔽時の検出安定性。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "ポインターを急に動かし、追従速度を変えて狙いやすさと遅れを比べる。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "模擬入力で操作案を確認→実ランドマーク接続→利用者テスト→端末別調整。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "平滑化は揺れを減らす一方で遅延を生む。消失中の操作を止め、復帰を分かりやすく伝える設計が必要。",
+      "bodyEn": "See the Japanese report for the prototype details."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命：outputs/2026-12-20_pointer_smoothing.html。展示制作者が手の座標の揺れを確かめ、狙いやすい案内画面を設計する。ポインターを動かすと生座標と平滑化座標を比較できる。実用化にはMediaPipeの実座標接続、端末別調整、アクセシビリティ検証が必要。 派生：outputs/2026-12-20_tracking_recovery.html。非接触案内の利用者が手を見失った際、状態と復帰方法を理解できる。検出・一時消失・復帰ボタンで案内表示と経過秒数を試せる。実用化には実際の検出結果、誤検出評価、多言語対応が必要。",
+      "bodyEn": "See the Japanese report for the prototype details.",
+      "links": [
+        {
+          "label": "手のポインター安定化ラボ",
+          "url": "../outputs/2026-12-20_pointer_smoothing.html"
+        },
+        {
+          "label": "追跡途切れの復帰ガイド",
+          "url": "../outputs/2026-12-20_tracking_recovery.html"
+        }
+      ]
+    }
+  ]
+}
