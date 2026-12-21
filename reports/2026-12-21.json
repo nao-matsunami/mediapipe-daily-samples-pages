@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-21",
+  "category": "MediaPipe",
+  "headline": "ジェスチャー候補の確認を設計する",
+  "headlineEn": "Designing gesture candidate confirmation",
+  "summary": "模擬スコアのしきい値と確認操作を２つの自作試作で検証。",
+  "summaryEn": "Two prototypes explore gesture thresholds and confirmation.",
+  "keyTopics": [
+    "Gesture Recognizerの分類結果",
+    "しきい値と候補表示",
+    "本人による確認と取り消し"
+  ],
+  "keyTopicsEn": [
+    "Gesture classification",
+    "Thresholds",
+    "User confirmation"
+  ],
+  "links": [
+    {
+      "label": "ジェスチャー候補のしきい値",
+      "url": "../outputs/2026-12-21_gesture_threshold.html"
+    },
+    {
+      "label": "候補の確認と取り消し",
+      "url": "../outputs/2026-12-21_gesture_confirm.html"
+    }
+  ],
+  "research": [
+    {
+      "label": "公式 Gesture Recognizer 実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/gesture-recognizer.ts"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "MediaPipe Tasks Web Vision",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式デモは手ごとのジェスチャー名とスコア、ランドマークを表示し、認識結果を操作に結び付ける際の観察に役立つ。",
+      "bodyEn": "See the Japanese report for details.",
+      "links": [
+        {
+          "label": "公式 Gesture Recognizer 実装",
+          "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/gesture-recognizer.ts"
+        },
+        {
+          "label": "公式 Web デモ",
+          "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+        },
+        {
+          "label": "MediaPipe Tasks Web Vision",
+          "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "スコアを候補として表示し、派生試作で本人の確認と取り消しを加える。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "スコアと確認結果を本人の同意のもとで集計し、実機のGesture Recognizerと組み合わせて誤操作率やしきい値を評価する。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "Gesture Recognizerは手のランドマークと分類結果を返す。スコアは確定操作と分け、入力条件ごとに検証する。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "Web版のモデル更新、対応ブラウザー、推論速度と誤認識の変化。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "まず模擬スコアを上下させ、候補表示がしきい値で切り替わる様子を確認する。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "模擬入力→候補表示→確認・取消→実モデル接続→利用者評価。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "認識精度と本人の意図は別物。カメラ使用時は同意や代替操作も設計する。",
+      "bodyEn": "See the Japanese report for details."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命 outputs/2026-12-21_gesture_threshold.html は会議の挙手向けに模擬スコアとしきい値を比較。次は実認識接続と個人調整。派生 outputs/2026-12-21_gesture_confirm.html は展示会の来場者向けに候補確認と取消を実装。次は実認識接続とアクセシビリティを追加する。",
+      "bodyEn": "See the Japanese report for details."
+    }
+  ]
+}
