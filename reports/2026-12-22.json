@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-22",
+  "category": "MediaPipe",
+  "headline": "複数の手の操作権と引き継ぎ",
+  "headlineEn": "Hand control ownership and handoff",
+  "summary": "複数人の展示操作を想定し、操作権の保持と確認付き引き継ぎを模擬する。",
+  "summaryEn": "Simulate hand control ownership and a confirmed handoff.",
+  "keyTopics": [
+    "複数の手の検出と操作権",
+    "追跡状態と識別の違い",
+    "確認付き引き継ぎ"
+  ],
+  "keyTopicsEn": [
+    "Multiple hands and control",
+    "Tracking versus identity",
+    "Confirmed handoff"
+  ],
+  "links": [
+    {
+      "label": "操作権セレクター",
+      "url": "outputs/2026-12-22_hand_owner.html"
+    },
+    {
+      "label": "引き継ぎ確認",
+      "url": "outputs/2026-12-22_handoff_gate.html"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/gesture-recognizer.ts"
+    },
+    {
+      "label": "公式 Hand Landmarker Web サンプル",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/hand_landmarker/js/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式デモは複数の手と信頼度を扱う。展示では検出できることに加え、誰が操作中かの共有が重要。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "操作中の手を明示し、他の手からの要求を確認して切り替える。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "模擬状態遷移を匿名の操作イベントとして記録し、Hand Landmarkerの結果と比較できる。保存には同意と保持期間の設計が必要。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "公式実装は手数と信頼度を設定しWorkerを使用する。配列順を永続的な個人IDとみなさず、追跡と再識別を設計する。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "手の遮蔽、交差時の識別、追跡喪失後の再取得。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "Aを表示しBを追加してからAを消す。操作権の変化を確認する。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "模擬状態 → 実ランドマーク接続 → 複数人で評価 → 同意と取消を設計。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "検出と操作権は別の状態。精度だけでなく利用者が切替を理解できることが重要。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命 outputs/2026-12-22_hand_owner.html は表示中の手と操作権を切替。派生 outputs/2026-12-22_handoff_gate.html は要求・承認・取消を操作。展示の来場者と制作者に切替を可視化する。両方とも模擬入力であり、実用化には実推論接続、同意、遮蔽対策、実機評価が必要。次は手の追跡と本人確認のUIを足す。",
+      "bodyEn": "See the Japanese description for this prototype and its limitations."
+    }
+  ]
+}
