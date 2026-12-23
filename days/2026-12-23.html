@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切り抜きマスクの手直しと境界確認 | 2026-12-23</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; color: #f4fbff; background: #071014; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, rgba(81, 214, 157, .14), transparent 38%), linear-gradient(315deg, rgba(95, 166, 255, .12), transparent 42%), #071014; }
+    main { width: min(1160px, 100%); margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; justify-content: space-between; gap: 18px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid rgba(194, 244, 224, .18); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: 0; }
+    h2, h3 { letter-spacing: 0; }
+    p, li { color: #b8c8c3; line-height: 1.7; }
+    a { color: #8df2c8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 22px; }
+    .card, .block { border: 1px solid rgba(194, 244, 224, .18); background: rgba(9, 18, 22, .78); padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+    .date { color: #8df2c8; font-size: .82rem; text-transform: uppercase; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+    .badge { border: 1px solid rgba(141, 242, 200, .32); color: #f4fbff; background: rgba(141, 242, 200, .09); padding: 4px 8px; font-size: .72rem; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .actions a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 11px; text-decoration: none; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
+    .sample-list { display: grid; gap: 8px; margin-top: 12px; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
+    .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
+    iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
+    .sample-frame { margin-top: 18px; }
+    .en { color: #8fa39d; }
+    .link-list { padding-left: 20px; }
+    @media (max-width: 700px) { header { align-items: start; flex-direction: column; } main { padding-inline: 14px; } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
+<body>
+  <main>
+    <header><div><p class="meta"><span class="date">2026-12-23</span><span class="badge">MediaPipe</span></p><h1>切り抜きマスクの手直しと境界確認</h1><p class="en">Mask retouching and boundary review</p><p>模擬マスクを手で修正し、異なる背景で輪郭を確認する2つの試作。</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/2026-12-23_mask_retouch.html">代表サンプルを開く</a></div></header><section class="block" id="samples"><h2>この日のサンプル 2本</h2><p>選んで開けます。レポートはプレビューの下にあります。</p><div class="sample-list"><a href="../outputs/2026-12-23_mask_retouch.html"><span>MediaPipe</span>切り抜き修正パレット</a><a href="../outputs/2026-12-23_boundary_contrast.html"><span>MediaPipe</span>境界コントラスト確認</a></div></section><section class="sample-frame"><iframe src="../outputs/2026-12-23_mask_retouch.html" title="切り抜き修正パレット"></iframe></section><section class="block"><h2>今日の重要トピック</h2><ol><li>Image Segmenterのカテゴリマスク<p class="en">Image Segmenter category masks</p></li><li>手描き修正と透過合成<p class="en">Manual correction and alpha composition</p></li><li>背景を変えた境界の確認<p class="en">Boundary review against backgrounds</p></li></ol><ul class="link-list"><li><a href="outputs/2026-12-23_mask_retouch.html" target="_blank" rel="noreferrer">本命：切り抜き修正パレット</a></li><li><a href="outputs/2026-12-23_boundary_contrast.html" target="_blank" rel="noreferrer">派生：境界コントラスト確認</a></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter?tab=Web" target="_blank" rel="noreferrer">Google AI Edge Image Segmenter</a></li><li><a href="https://google-ai-edge.github.io/mediapipe-samples-web/" target="_blank" rel="noreferrer">公式 Web デモ</a></li><li><a href="https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/interactive-segmenter.ts" target="_blank" rel="noreferrer">公式 Interactive Segmenter 実装</a></li></ul></section><section class="block"><h2>注目事例と何が面白いか</h2><p class="en">注目事例と何が面白いか</p><p>公式 Image Segmenter は人物と背景などを画素単位で分ける。モデルの出力を見て人が補正できると、写真の仕上げ工程につながる。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>表現・インタラクションのアイデア</h2><p class="en">表現・インタラクションのアイデア</p><p>残す・消すを同じ筆で切り替え、白い半透明の重ね表示で編集範囲を伝える。派生では背景色を切り替えて輪郭を観察する。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>サンプルデータの可能性と組み合わせ</h2><p class="en">サンプルデータの可能性と組み合わせ</p><p>手描きマスクと元画像をCanvasで合成できる。将来はImage Segmenterのカテゴリマスクと重ね、修正量をローカルで可視化できる。画像の保存・共有には利用者の選択が必要。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>制作に使えそうな技術メモ</h2><p class="en">制作に使えそうな技術メモ</p><p>公式WebガイドはIMAGEモードのsegmentとcategoryMask、VIDEOモードのsegmentForVideoを示す。Canvasのdestination-inは透過合成、destination-outは手描き消去に使える。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>明日以降ウォッチする対象</h2><p class="en">明日以降ウォッチする対象</p><p>モデルごとのカテゴリとマスクの解像度、細い髪や透明物の境界、Workerでの描画負荷。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>試すならこれ</h2><p class="en">試すならこれ</p><p>本命で画像を読み、消す筆でマスクを削ってPNGを保存する。派生で濃紺と白を切り替え、縁の見え方を比べる。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>進行マップ</h2><p class="en">進行マップ</p><p>手描き模擬マスク → 実推論の読込 → 拡大・取消 → 複数画像で品質と操作性を評価。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>俯瞰メモ</h2><p class="en">俯瞰メモ</p><p>自動分割の精度だけでなく、誤りを見つけ直せる操作が完成物の品質を左右する。今回は推論を実装していない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>今日のミニ試作候補</h2><p class="en">今日のミニ試作候補</p><p>本命 outputs/2026-12-23_mask_retouch.html は販売写真の担当者向けに画像読込、模擬マスクの追加・消去、透過PNG保存が動く。次は実推論と取消を追加。派生 outputs/2026-12-23_boundary_contrast.html は配信制作者向けに模擬境界の背景とぼかしを切替え、見落としを発見しやすくする。次は透過PNGを読込。両方の実用化には実画像・実マスクでの品質評価が必要。</p><p class="en">See the Japanese description for details and limitations.</p></section>
+  </main>
+</body>
+</html>

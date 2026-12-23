@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-23",
+  "category": "MediaPipe",
+  "headline": "切り抜きマスクの手直しと境界確認",
+  "headlineEn": "Mask retouching and boundary review",
+  "summary": "模擬マスクを手で修正し、異なる背景で輪郭を確認する2つの試作。",
+  "summaryEn": "Two prototypes for manually refining a simulated mask and reviewing its edge.",
+  "keyTopics": [
+    "Image Segmenterのカテゴリマスク",
+    "手描き修正と透過合成",
+    "背景を変えた境界の確認"
+  ],
+  "keyTopicsEn": [
+    "Image Segmenter category masks",
+    "Manual correction and alpha composition",
+    "Boundary review against backgrounds"
+  ],
+  "links": [
+    {
+      "label": "本命：切り抜き修正パレット",
+      "url": "outputs/2026-12-23_mask_retouch.html"
+    },
+    {
+      "label": "派生：境界コントラスト確認",
+      "url": "outputs/2026-12-23_boundary_contrast.html"
+    },
+    {
+      "label": "Google AI Edge Image Segmenter",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter?tab=Web"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Interactive Segmenter 実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/interactive-segmenter.ts"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式 Image Segmenter は人物と背景などを画素単位で分ける。モデルの出力を見て人が補正できると、写真の仕上げ工程につながる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "残す・消すを同じ筆で切り替え、白い半透明の重ね表示で編集範囲を伝える。派生では背景色を切り替えて輪郭を観察する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "手描きマスクと元画像をCanvasで合成できる。将来はImage Segmenterのカテゴリマスクと重ね、修正量をローカルで可視化できる。画像の保存・共有には利用者の選択が必要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "公式WebガイドはIMAGEモードのsegmentとcategoryMask、VIDEOモードのsegmentForVideoを示す。Canvasのdestination-inは透過合成、destination-outは手描き消去に使える。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "モデルごとのカテゴリとマスクの解像度、細い髪や透明物の境界、Workerでの描画負荷。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "本命で画像を読み、消す筆でマスクを削ってPNGを保存する。派生で濃紺と白を切り替え、縁の見え方を比べる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "手描き模擬マスク → 実推論の読込 → 拡大・取消 → 複数画像で品質と操作性を評価。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "自動分割の精度だけでなく、誤りを見つけ直せる操作が完成物の品質を左右する。今回は推論を実装していない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命 outputs/2026-12-23_mask_retouch.html は販売写真の担当者向けに画像読込、模擬マスクの追加・消去、透過PNG保存が動く。次は実推論と取消を追加。派生 outputs/2026-12-23_boundary_contrast.html は配信制作者向けに模擬境界の背景とぼかしを切替え、見落としを発見しやすくする。次は透過PNGを読込。両方の実用化には実画像・実マスクでの品質評価が必要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
