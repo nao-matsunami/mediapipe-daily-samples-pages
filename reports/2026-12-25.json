@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-25",
+  "category": "MediaPipe",
+  "headline": "指先距離を見てピンチ判定を校正する",
+  "headlineEn": "Inspect fingertip distance and calibrate a pinch threshold",
+  "summary": "手の静止画像を実推論して距離を表示し、派生画面でしきい値の候補を調整する。",
+  "summaryEn": "Inspect actual hand landmarks in a still image and explore a threshold in a companion tool.",
+  "keyTopics": [
+    "Hand Landmarkerの静止画像推論と21点",
+    "指先距離を手幅で正規化",
+    "個人差に合わせたしきい値の検討",
+    "実用化に必要な安定化と代替操作"
+  ],
+  "keyTopicsEn": [
+    "Hand Landmarker image inference",
+    "Fingertip distance normalized by palm width",
+    "Personal threshold calibration",
+    "Stability and alternative input"
+  ],
+  "links": [
+    {
+      "label": "本命：指先距離の観察室",
+      "url": "outputs/2026-12-25_fingertip_distance.html"
+    },
+    {
+      "label": "派生：ピンチ判定の校正メモ",
+      "url": "outputs/2026-12-25_pinch_calibration.html"
+    },
+    {
+      "label": "Google AI Edge Hand Landmarker",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Web サンプル実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式 Hand Landmarker は手の21点、左右判定、画像座標とワールド座標を出力する。指先同士の距離を手幅で割ることで、画像内の見かけの大きさに左右されにくい操作の入り口を試せる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "指先を黄色い点、距離を線で示し、しきい値を動かすと状態を即時更新する。派生では閉じた値と開いた値の中間を校正候補として表示する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "将来、本人が許可した複数回の手幅比と状態をブラウザ内に保持すれば個人差を確認できる。VIDEOモードと組み合わせる場合は時間的な安定確認も必要。現在は画像も結果も保存しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "IMAGEモードの detect で得た4番と8番の画素距離を5番と17番の画素距離で割る。縦横比が異なる画像では正規化座標を画像の幅と高さでそれぞれ戻す。VIDEOでは単調増加タイムスタンプが必要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "画像の向き、隠れた指、手の回転による手幅比の変動と、実利用者ごとの距離分布を確認する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "手全体が写った画像を本命に読み込み、線と手幅比を確認。派生で閉じた・開いた値を動かして候補を比べる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "静止画の実推論 → 個人ごとの複数回校正 → 動画での安定化 → 代替入力を備えた操作へ。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "幾何学的な距離は操作意図そのものではない。単一フレームでの比較は試作であり、誤判定の影響を検証してから操作に結び付ける。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命 outputs/2026-12-25_fingertip_distance.html は写真から実推論し指先距離を表示。非接触UIの設計者が判定を視覚的に検討できる。次は動画・個人校正・誤検出対策を追加。派生 outputs/2026-12-25_pinch_calibration.html は模擬値から中間しきい値を示し、設計者と利用者の校正相談に役立つ。次は実測の複数回取得と再校正を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}

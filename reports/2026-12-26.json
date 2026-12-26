@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-26",
+  "category": "MediaPipe",
+  "headline": "人差し指の角度を可視化して判定境界を探る",
+  "headlineEn": "Inspect an index finger angle and its threshold",
+  "summary": "静止画の手ランドマークから画像上の角度を表示し、派生画面で判定境界を試す。",
+  "summaryEn": "Inspect a projected finger angle and explore a threshold.",
+  "keyTopics": [
+    "Hand Landmarkerの静止画推論と21点",
+    "画像座標から関節の投影角を計算",
+    "しきい値の境界を模擬値で比較",
+    "個人差と3D投影誤差への注意"
+  ],
+  "keyTopicsEn": [
+    "Hand landmarks",
+    "Projected finger angle",
+    "Threshold exploration",
+    "Individual variation"
+  ],
+  "links": [
+    {
+      "label": "本命：人差し指の曲がり観察室",
+      "url": "outputs/2026-12-26_index_angle.html"
+    },
+    {
+      "label": "派生：角度の判定ラボ",
+      "url": "outputs/2026-12-26_angle_threshold_lab.html"
+    },
+    {
+      "label": "Google AI Edge Hand Landmarker",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Web サンプル実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式Hand Landmarkerは手の21点を返す。点を結んで画像上の角度を可視化すると、認識の根拠を人が確認できる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "人差し指の3点を線で結び、角度としきい値を並べる。派生画面では模擬値を動かして判定境界を確認する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "将来、同意のもとで角度と本人の意図を複数回記録し、VIDEOモードと組み合わせて個人校正や時間的安定性を検討できる。現在は画像や測定値を保存しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "IMAGEモードで5・6・8番の座標を画像幅と高さで画素に戻し、6番を頂点とする2本のベクトルの内積から角度を求める。2D投影角であり実際の関節角ではない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "手の向きや隠れによる角度の変化、本人ごとの分布、連続画像での誤検出を調べる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "手全体が写った写真を本命画面で選び、線と角度を確認。派生画面で模擬角度としきい値を比較する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "静止画で可視化 → 本人の実測値で校正 → 動画の安定化 → 取り消しと代替入力を備えた操作。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "画像上の角度は指の3D形状や操作意図そのものではない。誤検出の影響を調べる前に重要な操作へ直結しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命 outputs/2026-12-26_index_angle.html は写真から実推論し人差し指の画像上の角度を表示。非接触スライド操作を設計する人が判定の根拠を確かめられる。次は動画、個人校正、投影誤差と代替操作の検証を追加。派生 outputs/2026-12-26_angle_threshold_lab.html は模擬角度としきい値を比較し、利用者と設計者が反応の境界を相談できる。次は実測値の取り込みと連続フレームの安定化を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
