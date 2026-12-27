@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-27",
+  "category": "MediaPipe",
+  "headline": "手のひらの傾きと判定の揺れを観察する",
+  "headlineEn": "Inspect palm orientation and threshold stability",
+  "summary": "静止画から手のひらの画像上の方向を求め、派生画面で判定の揺れを比較する。",
+  "summaryEn": "Measure projected palm orientation and compare threshold stability.",
+  "keyTopics": [
+    "Hand Landmarkerによる手の21点の推論",
+    "手首と中指付け根から画像上の方向を計算",
+    "ヒステリシスによる境界付近の状態保持",
+    "投影誤差と個人校正"
+  ],
+  "keyTopicsEn": [
+    "Hand landmarks",
+    "Projected orientation",
+    "Threshold hysteresis",
+    "Calibration"
+  ],
+  "links": [
+    {
+      "label": "本命：手のひらの傾き観察室",
+      "url": "outputs/2026-12-27_palm_orientation.html"
+    },
+    {
+      "label": "派生：傾き判定の揺れラボ",
+      "url": "outputs/2026-12-27_orientation_hysteresis.html"
+    },
+    {
+      "label": "公式 Hand Landmarker ガイド",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "公式Webデモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式サンプル実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/hand_landmarker/js/README.md"
+    },
+    {
+      "label": "Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "注目事例と何が面白いか",
+      "body": "公式Hand Landmarkerは手の21点を返し、公式Webデモでは画像やカメラを使える。2点の方向線を重ねると、判定の根拠を本人が見て確かめられる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "表現・インタラクションのアイデア",
+      "body": "手首から中指付け根への線と画像上の角度を示す。派生版では単一境界とヒステリシスを比較し、境界付近の揺れを体験する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "サンプルデータの可能性と組み合わせ",
+      "body": "将来は同意のもとで角度と本人の意図を記録し、VIDEOモードの時系列と組み合わせて個人校正を検討できる。現在は画像や結果を保存しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "制作に使えそうな技術メモ",
+      "body": "IMAGEモードで0番と9番の正規化座標を画像の幅・高さで画素に戻し、atan2(dx,-dy)で上向きを0°にする。画像上の投影であり3D姿勢ではない。派生版は35°でオン、25°以下でオフにする。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "明日以降ウォッチする対象",
+      "body": "遮蔽・手の向き・画像回転による誤差と、動画における時間的な揺れを調べる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "試すならこれ",
+      "body": "手全体の写真で本命の線を確認し、派生版で25〜35°を往復して状態保持を比べる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "進行マップ",
+      "body": "静止画の可視化 → 実測分布の確認 → 動画と個人校正 → 代替入力と取り消しを備えた操作。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "俯瞰メモ",
+      "body": "画像平面の角度は実際の3D姿勢や本人の意図そのものではない。誤検出を調べる前に重要な操作へ直結しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "今日のミニ試作候補",
+      "body": "本命 outputs/2026-12-27_palm_orientation.html は手の写真を実推論して画像上の手のひら方向を表示。非接触UIの設計者が根拠を確認できる。次は動画・個人校正・投影誤差の検証を追加。派生 outputs/2026-12-27_orientation_hysteresis.html は模擬角度で単一境界とヒステリシスを比較し、利用者と設計者が判定の揺れを相談できる。次は実測値の接続・時間平滑化・代替操作を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}

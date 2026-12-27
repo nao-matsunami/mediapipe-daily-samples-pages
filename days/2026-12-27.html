@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手のひらの傾きと判定の揺れを観察する | 2026-12-27</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; color: #f4fbff; background: #071014; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, rgba(81, 214, 157, .14), transparent 38%), linear-gradient(315deg, rgba(95, 166, 255, .12), transparent 42%), #071014; }
+    main { width: min(1160px, 100%); margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; justify-content: space-between; gap: 18px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid rgba(194, 244, 224, .18); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: 0; }
+    h2, h3 { letter-spacing: 0; }
+    p, li { color: #b8c8c3; line-height: 1.7; }
+    a { color: #8df2c8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 22px; }
+    .card, .block { border: 1px solid rgba(194, 244, 224, .18); background: rgba(9, 18, 22, .78); padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+    .date { color: #8df2c8; font-size: .82rem; text-transform: uppercase; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+    .badge { border: 1px solid rgba(141, 242, 200, .32); color: #f4fbff; background: rgba(141, 242, 200, .09); padding: 4px 8px; font-size: .72rem; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .actions a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 11px; text-decoration: none; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
+    .sample-list { display: grid; gap: 8px; margin-top: 12px; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
+    .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
+    iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
+    .sample-frame { margin-top: 18px; }
+    .en { color: #8fa39d; }
+    .link-list { padding-left: 20px; }
+    @media (max-width: 700px) { header { align-items: start; flex-direction: column; } main { padding-inline: 14px; } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
+<body>
+  <main>
+    <header><div><p class="meta"><span class="date">2026-12-27</span><span class="badge">MediaPipe</span></p><h1>手のひらの傾きと判定の揺れを観察する</h1><p class="en">Inspect palm orientation and threshold stability</p><p>静止画から手のひらの画像上の方向を求め、派生画面で判定の揺れを比較する。</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/2026-12-27_palm_orientation.html">代表サンプルを開く</a></div></header><section class="block" id="samples"><h2>この日のサンプル 2本</h2><p>選んで開けます。レポートはプレビューの下にあります。</p><div class="sample-list"><a href="../outputs/2026-12-27_palm_orientation.html"><span>MediaPipe</span>手のひらの傾き観察室</a><a href="../outputs/2026-12-27_orientation_hysteresis.html"><span>MediaPipe</span>傾き判定の揺れラボ</a></div></section><section class="sample-frame"><iframe src="../outputs/2026-12-27_palm_orientation.html" title="手のひらの傾き観察室"></iframe></section><section class="block"><h2>今日の重要トピック</h2><ol><li>Hand Landmarkerによる手の21点の推論<p class="en">Hand landmarks</p></li><li>手首と中指付け根から画像上の方向を計算<p class="en">Projected orientation</p></li><li>ヒステリシスによる境界付近の状態保持<p class="en">Threshold hysteresis</p></li><li>投影誤差と個人校正<p class="en">Calibration</p></li></ol><ul class="link-list"><li><a href="outputs/2026-12-27_palm_orientation.html" target="_blank" rel="noreferrer">本命：手のひらの傾き観察室</a></li><li><a href="outputs/2026-12-27_orientation_hysteresis.html" target="_blank" rel="noreferrer">派生：傾き判定の揺れラボ</a></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web" target="_blank" rel="noreferrer">公式 Hand Landmarker ガイド</a></li><li><a href="https://google-ai-edge.github.io/mediapipe-samples-web/" target="_blank" rel="noreferrer">公式Webデモ</a></li><li><a href="https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/hand_landmarker/js/README.md" target="_blank" rel="noreferrer">公式サンプル実装</a></li><li><a href="https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md" target="_blank" rel="noreferrer">Vision Tasks README</a></li></ul></section><section class="block"><h2>注目事例と何が面白いか</h2><p class="en">注目事例と何が面白いか</p><p>公式Hand Landmarkerは手の21点を返し、公式Webデモでは画像やカメラを使える。2点の方向線を重ねると、判定の根拠を本人が見て確かめられる。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>表現・インタラクションのアイデア</h2><p class="en">表現・インタラクションのアイデア</p><p>手首から中指付け根への線と画像上の角度を示す。派生版では単一境界とヒステリシスを比較し、境界付近の揺れを体験する。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>サンプルデータの可能性と組み合わせ</h2><p class="en">サンプルデータの可能性と組み合わせ</p><p>将来は同意のもとで角度と本人の意図を記録し、VIDEOモードの時系列と組み合わせて個人校正を検討できる。現在は画像や結果を保存しない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>制作に使えそうな技術メモ</h2><p class="en">制作に使えそうな技術メモ</p><p>IMAGEモードで0番と9番の正規化座標を画像の幅・高さで画素に戻し、atan2(dx,-dy)で上向きを0°にする。画像上の投影であり3D姿勢ではない。派生版は35°でオン、25°以下でオフにする。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>明日以降ウォッチする対象</h2><p class="en">明日以降ウォッチする対象</p><p>遮蔽・手の向き・画像回転による誤差と、動画における時間的な揺れを調べる。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>試すならこれ</h2><p class="en">試すならこれ</p><p>手全体の写真で本命の線を確認し、派生版で25〜35°を往復して状態保持を比べる。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>進行マップ</h2><p class="en">進行マップ</p><p>静止画の可視化 → 実測分布の確認 → 動画と個人校正 → 代替入力と取り消しを備えた操作。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>俯瞰メモ</h2><p class="en">俯瞰メモ</p><p>画像平面の角度は実際の3D姿勢や本人の意図そのものではない。誤検出を調べる前に重要な操作へ直結しない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>今日のミニ試作候補</h2><p class="en">今日のミニ試作候補</p><p>本命 outputs/2026-12-27_palm_orientation.html は手の写真を実推論して画像上の手のひら方向を表示。非接触UIの設計者が根拠を確認できる。次は動画・個人校正・投影誤差の検証を追加。派生 outputs/2026-12-27_orientation_hysteresis.html は模擬角度で単一境界とヒステリシスを比較し、利用者と設計者が判定の揺れを相談できる。次は実測値の接続・時間平滑化・代替操作を追加。</p><p class="en">See the Japanese description for details and limitations.</p></section>
+  </main>
+</body>
+</html>
