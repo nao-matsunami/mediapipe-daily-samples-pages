@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>指の開きと個人差を見える化する | 2026-12-28</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; color: #f4fbff; background: #071014; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, rgba(81, 214, 157, .14), transparent 38%), linear-gradient(315deg, rgba(95, 166, 255, .12), transparent 42%), #071014; }
+    main { width: min(1160px, 100%); margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; justify-content: space-between; gap: 18px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid rgba(194, 244, 224, .18); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: 0; }
+    h2, h3 { letter-spacing: 0; }
+    p, li { color: #b8c8c3; line-height: 1.7; }
+    a { color: #8df2c8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 22px; }
+    .card, .block { border: 1px solid rgba(194, 244, 224, .18); background: rgba(9, 18, 22, .78); padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+    .date { color: #8df2c8; font-size: .82rem; text-transform: uppercase; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+    .badge { border: 1px solid rgba(141, 242, 200, .32); color: #f4fbff; background: rgba(141, 242, 200, .09); padding: 4px 8px; font-size: .72rem; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .actions a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 11px; text-decoration: none; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
+    .sample-list { display: grid; gap: 8px; margin-top: 12px; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
+    .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
+    iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
+    .sample-frame { margin-top: 18px; }
+    .en { color: #8fa39d; }
+    .link-list { padding-left: 20px; }
+    @media (max-width: 700px) { header { align-items: start; flex-direction: column; } main { padding-inline: 14px; } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
+<body>
+  <main>
+    <header><div><p class="meta"><span class="date">2026-12-28</span><span class="badge">MediaPipe</span></p><h1>指の開きと個人差を見える化する</h1><p class="en">Visualize finger spread and individual calibration</p><p>静止画の手から指先間隔を手のひら幅で正規化し、個人差に応じた基準を模擬する。</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/2026-12-28_finger_spread.html">代表サンプルを開く</a></div></header><section class="block" id="samples"><h2>この日のサンプル 2本</h2><p>選んで開けます。レポートはプレビューの下にあります。</p><div class="sample-list"><a href="../outputs/2026-12-28_finger_spread.html"><span>MediaPipe</span>指の開き観察室</a><a href="../outputs/2026-12-28_opening_calibration.html"><span>MediaPipe</span>手の開き・個人基準ラボ</a></div></section><section class="sample-frame"><iframe src="../outputs/2026-12-28_finger_spread.html" title="指の開き観察室"></iframe></section><section class="block"><h2>今日の重要トピック</h2><ol><li>Hand Landmarkerの21点と静止画像推論<p class="en">Hand landmarks</p></li><li>画像上の指先間隔を手のひら幅で正規化<p class="en">Normalized spread</p></li><li>固定境界と個人別基準の比較<p class="en">Personal calibration</p></li><li>遮蔽と投影による測定の限界<p class="en">Projection limits</p></li></ol><ul class="link-list"><li><a href="outputs/2026-12-28_finger_spread.html" target="_blank" rel="noreferrer">本命：指の開き観察室</a></li><li><a href="outputs/2026-12-28_opening_calibration.html" target="_blank" rel="noreferrer">派生：手の開き・個人基準ラボ</a></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web" target="_blank" rel="noreferrer">公式 Hand Landmarker ガイド</a></li><li><a href="https://google-ai-edge.github.io/mediapipe-samples-web/" target="_blank" rel="noreferrer">公式 Web デモ</a></li><li><a href="https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/hand-landmarker.ts" target="_blank" rel="noreferrer">公式 Web 実装</a></li><li><a href="https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md" target="_blank" rel="noreferrer">Vision Tasks README</a></li></ul></section><section class="block"><h2>注目事例と何が面白いか</h2><p class="en">Notable example and why it matters</p><p>公式Webデモは画像・動画で手のランドマークを確認できる。指先と手のひら幅を別色の線で示すと、手の開きの指標がどこから来たかを確認できる。</p><p class="en">See the Japanese description for details and limitations.</p><ul class="link-list"><li><a href="https://example.com" target="_blank" rel="noreferrer">Official source</a></li></ul></section><section class="block"><h2>表現・インタラクションのアイデア</h2><p class="en">Expression and interaction idea</p><p>指先の緑線を手のひらの黄色線で割り、開き具合として表示。派生試作では個人基準の中間点と固定境界を比較する。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>サンプルデータの可能性と組み合わせ</h2><p class="en">Possibilities unlocked by sample data and combinations</p><p>将来、本人の同意のもとで開閉時の比率と判定訂正を記録し、動画の時系列や可視化と組み合わせて校正できる。現在は入力画像や結果を保存しない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>制作に使えそうな技術メモ</h2><p class="en">Production note</p><p>IMAGEモードのランドマーク8・20間距離を5・17間距離で割る。正規化座標は幅と高さで画素に戻す。小さい手は測定を中止する。2D投影で実寸や手指機能の評価ではない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>明日以降ウォッチする対象</h2><p class="en">Watch next</p><p>手の回転、遮蔽、端末ごとの検出精度、時系列の安定性と公式Webモデルの更新。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>試すならこれ</h2><p class="en">If you try one thing</p><p>手を広げた写真で2色の線と比率を確認し、派生版で開閉基準を動かして固定境界との差を比べる。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>進行マップ</h2><p class="en">Progress map</p><p>静止画の根拠表示 → 個人校正と誤差検証 → 動画入力 → 取り消しと代替操作を備える展示。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>俯瞰メモ</h2><p class="en">Bird's-eye memo</p><p>比率は距離による見かけの大きさをある程度打ち消すが、向きや隠れの影響は残る。医療用途や重要な操作の判定には使わない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>今日のミニ試作候補</h2><p class="en">Today's mini prototype candidate</p><p>本命 outputs/2026-12-28_finger_spread.html は写真の手を実推論し、指先間隔と手のひら幅の比率を表示。非接触展示の制作者が判定根拠を検討できる。次は動画、遮蔽評価、個人校正を追加。派生 outputs/2026-12-28_opening_calibration.html は模擬値で固定境界と個人基準を比較し、利用者と設計者が使いやすい基準を相談できる。次は実測値接続、校正、代替入力を追加。</p><p class="en">See the Japanese description for details and limitations.</p></section>
+  </main>
+</body>
+</html>

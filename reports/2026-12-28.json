@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-28",
+  "category": "MediaPipe",
+  "headline": "指の開きと個人差を見える化する",
+  "headlineEn": "Visualize finger spread and individual calibration",
+  "summary": "静止画の手から指先間隔を手のひら幅で正規化し、個人差に応じた基準を模擬する。",
+  "summaryEn": "Measure projected finger spread and explore personal calibration.",
+  "keyTopics": [
+    "Hand Landmarkerの21点と静止画像推論",
+    "画像上の指先間隔を手のひら幅で正規化",
+    "固定境界と個人別基準の比較",
+    "遮蔽と投影による測定の限界"
+  ],
+  "keyTopicsEn": [
+    "Hand landmarks",
+    "Normalized spread",
+    "Personal calibration",
+    "Projection limits"
+  ],
+  "links": [
+    {
+      "label": "本命：指の開き観察室",
+      "url": "outputs/2026-12-28_finger_spread.html"
+    },
+    {
+      "label": "派生：手の開き・個人基準ラボ",
+      "url": "outputs/2026-12-28_opening_calibration.html"
+    },
+    {
+      "label": "公式 Hand Landmarker ガイド",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Web 実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/hand-landmarker.ts"
+    },
+    {
+      "label": "Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Webデモは画像・動画で手のランドマークを確認できる。指先と手のひら幅を別色の線で示すと、手の開きの指標がどこから来たかを確認できる。",
+      "bodyEn": "See the Japanese description for details and limitations.",
+      "links": [
+        {
+          "label": "Official source",
+          "url": "https://example.com"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "指先の緑線を手のひらの黄色線で割り、開き具合として表示。派生試作では個人基準の中間点と固定境界を比較する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "将来、本人の同意のもとで開閉時の比率と判定訂正を記録し、動画の時系列や可視化と組み合わせて校正できる。現在は入力画像や結果を保存しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "IMAGEモードのランドマーク8・20間距離を5・17間距離で割る。正規化座標は幅と高さで画素に戻す。小さい手は測定を中止する。2D投影で実寸や手指機能の評価ではない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "手の回転、遮蔽、端末ごとの検出精度、時系列の安定性と公式Webモデルの更新。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "手を広げた写真で2色の線と比率を確認し、派生版で開閉基準を動かして固定境界との差を比べる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "静止画の根拠表示 → 個人校正と誤差検証 → 動画入力 → 取り消しと代替操作を備える展示。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "比率は距離による見かけの大きさをある程度打ち消すが、向きや隠れの影響は残る。医療用途や重要な操作の判定には使わない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 outputs/2026-12-28_finger_spread.html は写真の手を実推論し、指先間隔と手のひら幅の比率を表示。非接触展示の制作者が判定根拠を検討できる。次は動画、遮蔽評価、個人校正を追加。派生 outputs/2026-12-28_opening_calibration.html は模擬値で固定境界と個人基準を比較し、利用者と設計者が使いやすい基準を相談できる。次は実測値接続、校正、代替入力を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
