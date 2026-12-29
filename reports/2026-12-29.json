@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-29",
+  "category": "MediaPipe",
+  "headline": "指先の選択領域と確定時間を試す",
+  "headlineEn": "Explore fingertip zones and dwell confirmation",
+  "summary": "静止画の指先位置を3領域に重ね、派生版で保持時間による確定を模擬する。",
+  "summaryEn": "Map a fingertip in a still image to three zones and simulate dwell confirmation.",
+  "keyTopics": [
+    "Hand Landmarker の画像座標と21点",
+    "指先位置から3領域への対応",
+    "保持時間による意図的な確定",
+    "遮蔽・画像向き・代替操作の検証"
+  ],
+  "keyTopicsEn": [
+    "Hand landmarks in image coordinates",
+    "Fingertip zone mapping",
+    "Dwell confirmation",
+    "Occlusion and accessible alternatives"
+  ],
+  "links": [
+    {
+      "label": "本命：指先エリア・プレビュー",
+      "url": "outputs/2026-12-29_fingertip_zones.html"
+    },
+    {
+      "label": "派生：境界と確定時間ラボ",
+      "url": "outputs/2026-12-29_boundary_dwell.html"
+    },
+    {
+      "label": "公式 Hand Landmarker ガイド",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式サンプルの実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/hand-landmarker.ts"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式Webデモは画像・動画の手の21点を可視化する。画像座標を単純な3領域と重ねると、座標から選択候補へ変換される過程を目で追える。",
+      "bodyEn": "See the Japanese description for details and limitations.",
+      "links": [
+        {
+          "label": "公式 Hand Landmarker",
+          "url": "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web"
+        }
+      ]
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "候補領域を緑、指先を黄色で表示する。境界上の小さな揺れで候補が変わる問題を、派生版の保持時間で検討する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Possibilities unlocked by sample data and combinations",
+      "body": "将来は同意を得た上で候補の変化・確定までの時間・訂正を集計し、動画のランドマークと組み合わせて使いやすい時間を比較できる。現在は画像や操作履歴を保存しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "IMAGEモードのランドマーク8のx座標を3分割し、0〜1の範囲外を除外する。画像の向きそのままであり、表示を鏡像にする場合は座標変換も必要。モデルとWASMは初回ネットワーク取得。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "動画モードの時間単調性、手の遮蔽・照明・左右差、検出喪失時の状態解除、公式Web実装の更新。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "手の写真で点と候補領域を確認し、派生版で境界の両側を行き来しながら保持時間を変える。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "静止画像で候補の根拠を確認 → 模擬入力で確定時間を検討 → 動画と検出喪失に対応 → 利用者と代替操作を検証。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird's-eye memo",
+      "body": "静止画の座標は押したい意図を示さない。保持時間は誤確定を減らす設計候補だが、実利用者による検証が必要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Today's mini prototype candidate",
+      "body": "本命 outputs/2026-12-29_fingertip_zones.html は手の写真を実推論し指先と3領域の候補を表示。非接触展示の制作者が選択根拠を検討できる。次は動画、遮蔽対策、確定と代替操作を追加。派生 outputs/2026-12-29_boundary_dwell.html は模擬位置と保持時間で候補と確定を表示。利用者と設計者が待ち時間を相談できる。次は実測接続、校正、検出喪失時の解除を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
