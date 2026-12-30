@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-30",
+  "category": "MediaPipe",
+  "headline": "手の形の候補とスコアの境界を試す",
+  "headlineEn": "Explore gesture labels and score thresholds",
+  "summary": "静止画の手の形を実推論し、派生版で表示しきい値を模擬する。",
+  "summaryEn": "Recognize gestures in a still image and simulate a score gate.",
+  "keyTopics": [
+    "Gesture Recognizer の手の形分類と21点",
+    "静止画の分類名とスコア",
+    "候補表示しきい値と保留",
+    "動画・個人差・代替操作の検証"
+  ],
+  "keyTopicsEn": [
+    "Gesture categories and landmarks",
+    "Still-image scores",
+    "Threshold and hold",
+    "Accessibility and robustness"
+  ],
+  "links": [
+    {
+      "label": "本命：手の形ラベル・フォト",
+      "url": "outputs/2026-12-30_gesture_photo.html"
+    },
+    {
+      "label": "派生：スコアの境界ラボ",
+      "url": "outputs/2026-12-30_score_gate.html"
+    },
+    {
+      "label": "公式 Gesture Recognizer ガイド",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer?tab=Web"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Web サンプル GitHub",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web"
+    },
+    {
+      "label": "公式 Web セットアップ",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/setup_web"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example and why it matters",
+      "body": "公式 Gesture Recognizer は手の形の分類と21点を同時に返す。位置だけでなく形を候補表示に使える点が面白い。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Expression and interaction idea",
+      "body": "分類名とスコアを見せ、しきい値未満は保留にする。派生版で境界を動かし、利用者と表示条件を相談する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Data possibilities",
+      "body": "将来は同意を得て分類スコアと訂正を集計し、動画の安定化や Web Audio による候補通知と組み合わせられる。現状は画像・履歴を保存しない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "IMAGE モードの recognize はランドマークとジェスチャーを返す。モデルと WASM は初回取得が必要。しきい値は用途と利用者に合わせ評価し、スコアを意図の確定と扱わない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "VIDEO モードの時間管理、遮蔽・照明・左右差、検出喪失、公式 Web サンプルの更新。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "If you try one thing",
+      "body": "手全体が写る写真を選び、分類候補と点を確認してから、派生版でしきい値の境界を動かす。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "静止画で分類を確認 → 模擬スコアで境界を検討 → 動画と検出喪失に対応 → 利用者と代替入力を評価。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Bird’s-eye memo",
+      "body": "認識した形と操作意図は別。分類の見える化と明示的な確認で誤操作の検討を始める。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Mini prototype",
+      "body": "本命 outputs/2026-12-30_gesture_photo.html は静止画を実推論し、手の点と分類名・スコアを表示。展示制作者が操作候補を検討できる。次は動画、意図確認、代替操作と個人差検証を追加。派生 outputs/2026-12-30_score_gate.html は模擬スコアとしきい値を調整し候補表示を比較。制作者と利用者が境界を相談できる。次は実推論結果、連続性、利用者評価を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}

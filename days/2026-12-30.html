@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手の形の候補とスコアの境界を試す | 2026-12-30</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; color: #f4fbff; background: #071014; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, rgba(81, 214, 157, .14), transparent 38%), linear-gradient(315deg, rgba(95, 166, 255, .12), transparent 42%), #071014; }
+    main { width: min(1160px, 100%); margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; justify-content: space-between; gap: 18px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid rgba(194, 244, 224, .18); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: 0; }
+    h2, h3 { letter-spacing: 0; }
+    p, li { color: #b8c8c3; line-height: 1.7; }
+    a { color: #8df2c8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 22px; }
+    .card, .block { border: 1px solid rgba(194, 244, 224, .18); background: rgba(9, 18, 22, .78); padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+    .date { color: #8df2c8; font-size: .82rem; text-transform: uppercase; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+    .badge { border: 1px solid rgba(141, 242, 200, .32); color: #f4fbff; background: rgba(141, 242, 200, .09); padding: 4px 8px; font-size: .72rem; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .actions a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 11px; text-decoration: none; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .pagination a { border: 1px solid rgba(141, 242, 200, .34); padding: 9px 14px; text-decoration: none; }
+    .sample-list { display: grid; gap: 8px; margin-top: 12px; }
+    .sample-list a { border: 1px solid rgba(194, 244, 224, .22); min-height: 44px; padding: 10px 12px; text-decoration: none; color: #f4fbff; }
+    .sample-list span { display: inline-block; color: #8df2c8; font-size: .72rem; text-transform: uppercase; margin-right: 8px; }
+    iframe { width: 100%; height: min(720px, 80vh); border: 1px solid rgba(194, 244, 224, .18); background: #05080b; }
+    .sample-frame { margin-top: 18px; }
+    .en { color: #8fa39d; }
+    .link-list { padding-left: 20px; }
+    @media (max-width: 700px) { header { align-items: start; flex-direction: column; } main { padding-inline: 14px; } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GD2PHJX65F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GD2PHJX65F');</script></head>
+<body>
+  <main>
+    <header><div><p class="meta"><span class="date">2026-12-30</span><span class="badge">MediaPipe</span></p><h1>手の形の候補とスコアの境界を試す</h1><p class="en">Explore gesture labels and score thresholds</p><p>静止画の手の形を実推論し、派生版で表示しきい値を模擬する。</p></div><div class="actions"><a href="../index.html">一覧</a><a href="../outputs/2026-12-30_gesture_photo.html">代表サンプルを開く</a></div></header><section class="block" id="samples"><h2>この日のサンプル 2本</h2><p>選んで開けます。レポートはプレビューの下にあります。</p><div class="sample-list"><a href="../outputs/2026-12-30_gesture_photo.html"><span>MediaPipe</span>手の形ラベル・フォト</a><a href="../outputs/2026-12-30_score_gate.html"><span>MediaPipe</span>スコアの境界ラボ</a></div></section><section class="sample-frame"><iframe src="../outputs/2026-12-30_gesture_photo.html" title="手の形ラベル・フォト"></iframe></section><section class="block"><h2>今日の重要トピック</h2><ol><li>Gesture Recognizer の手の形分類と21点<p class="en">Gesture categories and landmarks</p></li><li>静止画の分類名とスコア<p class="en">Still-image scores</p></li><li>候補表示しきい値と保留<p class="en">Threshold and hold</p></li><li>動画・個人差・代替操作の検証<p class="en">Accessibility and robustness</p></li></ol><ul class="link-list"><li><a href="outputs/2026-12-30_gesture_photo.html" target="_blank" rel="noreferrer">本命：手の形ラベル・フォト</a></li><li><a href="outputs/2026-12-30_score_gate.html" target="_blank" rel="noreferrer">派生：スコアの境界ラボ</a></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer?tab=Web" target="_blank" rel="noreferrer">公式 Gesture Recognizer ガイド</a></li><li><a href="https://google-ai-edge.github.io/mediapipe-samples-web/" target="_blank" rel="noreferrer">公式 Web デモ</a></li><li><a href="https://github.com/google-ai-edge/mediapipe-samples-web" target="_blank" rel="noreferrer">公式 Web サンプル GitHub</a></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/setup_web" target="_blank" rel="noreferrer">公式 Web セットアップ</a></li></ul></section><section class="block"><h2>注目事例と何が面白いか</h2><p class="en">Notable example and why it matters</p><p>公式 Gesture Recognizer は手の形の分類と21点を同時に返す。位置だけでなく形を候補表示に使える点が面白い。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>表現・インタラクションのアイデア</h2><p class="en">Expression and interaction idea</p><p>分類名とスコアを見せ、しきい値未満は保留にする。派生版で境界を動かし、利用者と表示条件を相談する。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>サンプルデータの可能性と組み合わせ</h2><p class="en">Data possibilities</p><p>将来は同意を得て分類スコアと訂正を集計し、動画の安定化や Web Audio による候補通知と組み合わせられる。現状は画像・履歴を保存しない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>制作に使えそうな技術メモ</h2><p class="en">Production note</p><p>IMAGE モードの recognize はランドマークとジェスチャーを返す。モデルと WASM は初回取得が必要。しきい値は用途と利用者に合わせ評価し、スコアを意図の確定と扱わない。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>明日以降ウォッチする対象</h2><p class="en">Watch next</p><p>VIDEO モードの時間管理、遮蔽・照明・左右差、検出喪失、公式 Web サンプルの更新。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>試すならこれ</h2><p class="en">If you try one thing</p><p>手全体が写る写真を選び、分類候補と点を確認してから、派生版でしきい値の境界を動かす。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>進行マップ</h2><p class="en">Progress map</p><p>静止画で分類を確認 → 模擬スコアで境界を検討 → 動画と検出喪失に対応 → 利用者と代替入力を評価。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>俯瞰メモ</h2><p class="en">Bird’s-eye memo</p><p>認識した形と操作意図は別。分類の見える化と明示的な確認で誤操作の検討を始める。</p><p class="en">See the Japanese description for details and limitations.</p></section><section class="block"><h2>今日のミニ試作候補</h2><p class="en">Mini prototype</p><p>本命 outputs/2026-12-30_gesture_photo.html は静止画を実推論し、手の点と分類名・スコアを表示。展示制作者が操作候補を検討できる。次は動画、意図確認、代替操作と個人差検証を追加。派生 outputs/2026-12-30_score_gate.html は模擬スコアとしきい値を調整し候補表示を比較。制作者と利用者が境界を相談できる。次は実推論結果、連続性、利用者評価を追加。</p><p class="en">See the Japanese description for details and limitations.</p></section>
+  </main>
+</body>
+</html>
