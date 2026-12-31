@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-31",
+  "category": "MediaPipe",
+  "headline": "顔の動きを数値とアバターで試す",
+  "headlineEn": "Explore face motion and avatar mapping",
+  "summary": "静止画の顔を実推論し、派生版で模擬値から表現を調整する。",
+  "summaryEn": "Inspect face blendshapes in a still image and explore a simulated avatar mapping.",
+  "keyTopics": [
+    "Face Landmarker のランドマークとブレンドシェイプ",
+    "静止画の口と瞬きの数値",
+    "アバターへの模擬マッピング",
+    "左右の鏡像と本人同意"
+  ],
+  "keyTopicsEn": [
+    "Face landmarks and blendshapes",
+    "Still-image motion values",
+    "Simulated avatar mapping",
+    "Mirroring and consent"
+  ],
+  "links": [
+    {
+      "label": "本命：顔の動き・フォトメーター",
+      "url": "outputs/2026-12-31_face_motion_photo.html"
+    },
+    {
+      "label": "派生：アバター表現ミックス",
+      "url": "outputs/2026-12-31_avatar_mix.html"
+    },
+    {
+      "label": "公式 Face Landmarker Web ガイド",
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/face-landmarker.ts"
+    },
+    {
+      "label": "左右・鏡像に関する公式リポジトリの issue",
+      "url": "https://github.com/google-ai-edge/mediapipe/issues/6368"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example",
+      "body": "公式 Web デモは顔のランドマークに加え、ブレンドシェイプの出力を有効にできる。顔の形の数値をアバター描画へつなぐ入口になる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Interaction idea",
+      "body": "口と左右の目を個別のスライダーで動かし、描画への対応を先に体験する。値は感情の推定や意思決定に使わない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Data possibilities",
+      "body": "同意のある利用者の値を一時的に WebGL アバターに渡し、調整可能な変換を検討できる。現状は画像・値を保存せず、サンプル間の受け渡しもない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "FaceLandmarker の IMAGE モードで detect、outputFaceBlendshapes を有効にする。初回はモデルと WASM の取得が必要。左右ラベルと画面上の左右は鏡像により混同し得るので実機で確認する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "公式実装の更新、鏡像と左右の扱い、動画処理の負荷と個人差。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "Try this",
+      "body": "本人が使用に同意した顔写真を選び3値を確認し、派生版のスライダーで表示範囲を比較する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "静止画で値を確認 → 模擬値で描画を調整 → 実推論と動画を接続 → 利用者と操作性を検証。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Overview",
+      "body": "モデル出力は顔の形の近似であり、感情や意図を表す確定値ではない。本人の同意と調整可能な表現が重要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Mini prototypes",
+      "body": "本命 outputs/2026-12-31_face_motion_photo.html：アバター制作者向けに写真を実推論し点と口・瞬きの3値を表示。次は動画、左右の鏡像検証と個人調整を追加。派生 outputs/2026-12-31_avatar_mix.html：制作者と利用者が模擬値のスライダーで顔の描画を比較。次は実推論接続、安定化と利用者評価を追加。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
