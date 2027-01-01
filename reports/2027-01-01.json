@@ -1,0 +1,102 @@
+{
+  "date": "2027-01-01",
+  "category": "MediaPipe",
+  "headline": "顔写真の傾きと許容範囲を試す",
+  "headlineEn": "Explore face-photo tilt and tolerance",
+  "summary": "顔の点を静止画から実推論し、派生版で傾きの許容範囲を試す。",
+  "summaryEn": "Measure an image-plane eye-line angle and explore simulated tolerance.",
+  "keyTopics": [
+    "Face Landmarker の静止画推論",
+    "目付近の点から画像上の傾きを算出",
+    "許容角度のインタラクション",
+    "画像の同意と撮影条件による誤差"
+  ],
+  "keyTopicsEn": [
+    "Face Landmarker on still images",
+    "Image-plane eye-line angle",
+    "Interactive tolerance",
+    "Consent and measurement limitations"
+  ],
+  "links": [
+    {
+      "label": "本命：写真の傾きメーター",
+      "url": "outputs/2027-01-01_face_level_photo.html"
+    },
+    {
+      "label": "派生：傾きの許容範囲ラボ",
+      "url": "outputs/2027-01-01_tilt_tolerance.html"
+    },
+    {
+      "label": "公式 Face Landmarker Web ガイド",
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Web 実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/face-landmarker.ts"
+    },
+    {
+      "label": "公式 Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example",
+      "body": "公式 Face Landmarker Web デモは顔のランドマークを画像上に示す。多数の点から目付近の2点だけを取り出すと、写真の水平確認という具体的な操作につながる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Interaction idea",
+      "body": "見かけの傾きを線で示し、許容角度を操作できるようにする。判定を強制せず、手動補正の手がかりにする。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Data possibilities",
+      "body": "同意のある写真の点と算出角度を一時的に Canvas へ重ねられる。将来は回転・クロップ UI と組み合わせられる。現状は画像や結果を保存せず、試作間のデータ転送もない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "IMAGE モードの FaceLandmarker.detect で点33・263を取得。正規化座標を画像の幅・高さに戻してから atan2 で角度を算出。右下が正。顔の奥行きやカメラの傾きとは区別できず、モデル・WASM の初回取得には通信が必要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "公式 Web 実装とモデルの更新、横顔・遮蔽の誤差、動画時の値の揺れを追う。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "Try this",
+      "body": "本人が使用を許可した顔写真で線の重なりを確認し、派生版で許容角度を変えて案内の切り替わりを試す。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "静止画から実推論 → 模擬値で基準を検討 → 推論値との接続 → 動画の安定化と利用者評価。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Overview",
+      "body": "画面上の目の線の角度は姿勢や健康の診断ではない。写り方や個人差があるため、自動評価や強制補正に使わず手動調整を残す。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Mini prototypes",
+      "body": "本命 outputs/2027-01-01_face_level_photo.html：プロフィール写真を整えたい人向けに静止画を実推論し、目付近の線と角度を表示。次は回転・クロップと誤差検証。派生 outputs/2027-01-01_tilt_tolerance.html：撮影画面の設計者向けに模擬角度と許容範囲を比較。次は実推論接続、値の安定化と利用者評価。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
