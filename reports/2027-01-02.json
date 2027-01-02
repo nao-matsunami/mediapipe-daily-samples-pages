@@ -1,0 +1,102 @@
+{
+  "date": "2027-01-02",
+  "category": "MediaPipe",
+  "headline": "顔写真の構図と余白を試す",
+  "headlineEn": "Explore face-photo composition and margins",
+  "summary": "顔の点から構図を確認し、派生版でクロップ余白を試す。",
+  "summaryEn": "Inspect face landmarks and explore simulated crop margins.",
+  "keyTopics": [
+    "Face Landmarker の静止画推論",
+    "正規化点から画像上の外接枠を算出",
+    "正方形クロップと余白の関係",
+    "顔の点と髪・耳の境界の違い"
+  ],
+  "keyTopicsEn": [
+    "Face Landmarker on still images",
+    "Landmark bounds in image coordinates",
+    "Square crop margins",
+    "Limits of landmark bounds"
+  ],
+  "links": [
+    {
+      "label": "本命：顔写真の構図ガイド",
+      "url": "outputs/2027-01-02_face_composition.html"
+    },
+    {
+      "label": "派生：顔まわりの余白ラボ",
+      "url": "outputs/2027-01-02_crop_margin_lab.html"
+    },
+    {
+      "label": "公式 Face Landmarker Web ガイド",
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js"
+    },
+    {
+      "label": "公式 Web デモ",
+      "url": "https://google-ai-edge.github.io/mediapipe-samples-web/"
+    },
+    {
+      "label": "公式 Web 実装",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/face-landmarker.ts"
+    },
+    {
+      "label": "公式 Vision Tasks README",
+      "url": "https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md"
+    }
+  ],
+  "sections": [
+    {
+      "title": "注目事例と何が面白いか",
+      "titleEn": "Notable example",
+      "body": "公式 Web デモは顔の点を描画する。多数の点の範囲を構図確認に転用すれば、写真編集の手がかりになる。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "表現・インタラクションのアイデア",
+      "titleEn": "Interaction idea",
+      "body": "顔の点の外接枠と画像中央を重ね、別画面で正方形の余白を動かす。自動的な良し悪しの判定はしない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "サンプルデータの可能性と組み合わせ",
+      "titleEn": "Data possibilities",
+      "body": "顔の点と外接枠を Canvas の手動クロップ UI に組み合わせられる。現在は保存や試作間の転送は行わない。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "制作に使えそうな技術メモ",
+      "titleEn": "Production note",
+      "body": "Face Landmarker の IMAGE モードで最初の顔の正規化点を画像座標に変換し、最小・最大値を取る。外接枠は髪や耳の境界ではない。モデルと WASM の初回取得に通信が必要。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "明日以降ウォッチする対象",
+      "titleEn": "Watch next",
+      "body": "公式 Web サンプルの更新、横顔・遮蔽・複数人での枠のずれと、画像外クロップの扱い。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "試すならこれ",
+      "titleEn": "Try this",
+      "body": "使用許可のある顔写真で黄色い枠を確認し、派生版の余白を変えて正方形の変化を比較する。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "進行マップ",
+      "titleEn": "Progress map",
+      "body": "静止画の実推論と模擬余白 → 二画面の接続 → 手動クロップ → 多様な写真と端末で検証。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "俯瞰メモ",
+      "titleEn": "Overview",
+      "body": "顔の点の範囲は本人の外見の評価ではなく、写真を整えるための参考。写り方や個人差を踏まえ、手動調整を残す。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    },
+    {
+      "title": "今日のミニ試作候補",
+      "titleEn": "Mini prototypes",
+      "body": "本命 outputs/2027-01-02_face_composition.html：プロフィール写真を整える人向けに実推論した顔の点の範囲と画像中央を表示。次は手動クロップ、髪や耳の扱いと多様な写真の検証。派生 outputs/2027-01-02_crop_margin_lab.html：写真編集画面の設計者向けに模擬顔枠からの余白と画像外はみ出しを表示。次は実推論値との接続と手動移動。",
+      "bodyEn": "See the Japanese description for details and limitations."
+    }
+  ]
+}
